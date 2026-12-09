@@ -9,7 +9,7 @@
 # 依赖目录
 node_modules/
 uni_modules/
-/.git.bak/
+.git.bak/
 # 构建产物
 dist/
 /yongyou/target/
