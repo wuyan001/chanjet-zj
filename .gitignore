@@ -8,6 +8,8 @@
 # ---------- 全局规则：所有模块通用（任意层级生效）----------
 # 依赖目录
 node_modules/
+uni_modules/
+/.git.bak/
 # 构建产物
 dist/
 /yongyou/target/
