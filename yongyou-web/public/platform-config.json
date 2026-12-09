@@ -1,0 +1,34 @@
+{
+  "Version": "6.0.0",
+  "Title": "分拣管理",
+  "FixedHeader": true,
+  "HiddenSideBar": false,
+  "MultiTagsCache": false,
+  "KeepAlive": true,
+  "Layout": "vertical",
+  "Theme": "light",
+  "DarkMode": false,
+  "OverallStyle": "light",
+  "Grey": false,
+  "Weak": false,
+  "HideTabs": true,
+  "HideFooter": false,
+  "Stretch": false,
+  "SidebarStatus": true,
+  "EpThemeColor": "#409EFF",
+  "ShowLogo": true,
+  "ShowModel": "smart",
+  "MenuArrowIconNoTransition": false,
+  "CachingAsyncRoutes": false,
+  "TooltipEffect": "light",
+  "ResponsiveStorageNameSpace": "responsive-",
+  "MenuSearchHistory": 6,
+  "MapConfigure": {
+    "amapKey": "e924f352c1ca1fa597b57f38e80dc41b",
+    "amapCode": "636ce5600b4d6d7aa625d09fc0b68a2b",
+    "options": {
+      "resizeEnable": true,
+      "viewMode": "2D"
+    }
+  }
+}

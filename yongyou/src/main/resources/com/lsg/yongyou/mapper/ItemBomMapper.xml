@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.ItemBomMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.ItemBomBean">
+            <id property="id" column="id" />
+            <result property="goodsName" column="goodsName" />
+            <result property="goodsCode" column="goodsCode" />
+            <result property="uomId" column="uomId" />
+            <result property="uomName" column="uomName" />
+            <result property="productionQty" column="productionQty" />
+            <result property="requiredQty" column="requiredQty" />
+            <result property="warehouseCode" column="warehouseCode" />
+            <result property="warehouseName" column="warehouseName" />
+            <result property="orderId" column="orderId" />
+            <result property="updateTime" column="updateTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,goodsName,goodsCode,uomId,uomName,productionQty,
+        requiredQty,warehouseCode,warehouseName,orderId,updateTime
+    </sql>
+</mapper>

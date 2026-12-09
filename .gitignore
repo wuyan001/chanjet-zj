@@ -1,0 +1,14 @@
+# ==========================================================
+# 仓库根 .gitignore
+#   xcx-sort-zj : uni-app 小程序，本地不使用 → 整体忽略
+#   yongyou     : Spring Boot 3.3.1 + Maven（JDK 17）后端
+#   yongyou-web : Vue3 + Vite + pnpm（pure-admin-thin）前端
+# ==========================================================
+
+# ---------- 全局规则：所有模块通用（任意层级生效）----------
+# 依赖目录
+node_modules/
+# 构建产物
+dist/
+/yongyou/target/
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.customerOrg//DTD Mapper 3.0//EN"
+        "http://mybatis.customerOrg/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.TokenMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.Token">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="createTime" column="createTime" jdbcType="BIGINT"/>
+            <result property="token" column="token" jdbcType="VARCHAR"/>
+            <result property="refreshToken" column="refreshToken" jdbcType="VARCHAR"/>
+            <result property="expiresIn" column="expiresIn" jdbcType="BIGINT"/>
+            <result property="refreshExpiresIn" column="refreshExpiresIn" jdbcType="BIGINT"/>
+            <result property="userName" column="userName" jdbcType="VARCHAR"/>
+            <result property="appKey" column="appKey" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="updateTime" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,createTime,token,
+        refreshToken,expiresIn,refreshExpiresIn,
+        userName,appKey,updateTime
+    </sql>
+</mapper>

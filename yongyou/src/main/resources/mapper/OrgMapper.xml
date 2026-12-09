@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.customerOrg//DTD Mapper 3.0//EN"
+        "http://mybatis.customerOrg/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.OrgMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.CustomerOrg">
+            <result property="id" column="id" jdbcType="BIGINT"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="code" column="code" jdbcType="VARCHAR"/>
+            <result property="ps" column="ps" jdbcType="VARCHAR"/>
+            <result property="appkey" column="appkey" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,code,
+        ps,appkey
+    </sql>
+</mapper>

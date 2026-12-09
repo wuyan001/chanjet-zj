@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.OrderItemPurchaseMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.OrderItemPurchase">
+            <id property="id" column="id" />
+            <result property="productName" column="productName" />
+            <result property="productSpecNo" column="productSpecNo" />
+            <result property="productCode" column="productCode" />
+            <result property="price" column="price" />
+            <result property="transQty" column="transQty" />
+            <result property="transUomName" column="transUomName" />
+            <result property="trans2Qty" column="trans2Qty" />
+            <result property="trans2UomName" column="trans2UomName" />
+            <result property="netPriceWithTax" column="netPriceWithTax" />
+            <result property="netAmountWithTax" column="netAmountWithTax" />
+            <result property="supplierName" column="supplierName" />
+            <result property="supplierCode" column="supplierCode" />
+            <result property="bizDate" column="bizDate" />
+            <result property="warehouseCode" column="warehouseCode" />
+            <result property="warehouseName" column="warehouseName" />
+            <result property="comments" column="comments" />
+            <result property="taxPct" column="taxPct" />
+            <result property="orderId" column="orderId" />
+            <result property="appKey" column="appKey" />
+            <result property="actualQuantity" column="actualQuantity" />
+            <result property="actualWeight" column="actualWeight" />
+            <result property="hasDoubleUnit" column="hasDoubleUnit" />
+            <result property="isWeigh" column="isWeigh" />
+            <result property="finishTime" column="finishTime" />
+            <result property="otherKey" column="otherKey" />
+            <result property="ratio" column="ratio" />
+            <result property="floatRate" column="floatRate" />
+            <result property="goodsCategory" column="goodsCategory" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,productName,productSpecNo,productCode,price,transQty,
+        transUomName,trans2Qty,trans2UomName,netPriceWithTax,netAmountWithTax,
+        supplierName,supplierCode,bizDate,warehouseCode,warehouseName,
+        comments,taxPct,orderId,appKey,actualQuantity,
+        actualWeight,hasDoubleUnit,isWeigh,finishTime,otherKey,
+        ratio,floatRate,goodsCategory
+    </sql>
+</mapper>

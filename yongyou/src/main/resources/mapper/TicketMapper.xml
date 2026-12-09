@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.customerOrg//DTD Mapper 3.0//EN"
+        "http://mybatis.customerOrg/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.TicketMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.Ticket">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="updateTime" column="updateTime" jdbcType="VARCHAR"/>
+            <result property="ticket" column="ticket" jdbcType="VARCHAR"/>
+            <result property="appKey" column="appKey" jdbcType="VARCHAR"/>
+            <result property="secret" column="secret" jdbcType="VARCHAR"/>
+            <result property="certificate" column="certificate" jdbcType="VARCHAR"/>
+            <result property="userName" column="userName" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,updateTime,ticket,
+        appKey,secret,certificate,
+        userName
+    </sql>
+</mapper>

@@ -1,0 +1,40 @@
+server:
+
+  #5001----普通分拣的基类-------5003----白条分拣的基类
+  #5001----湘阴县仓配---新启航
+  #5002----湖南仁和
+  #5003----湖南伟大农业--白条
+  #5004----中山T+
+  #5005----干仓/湿仓--中山
+  #5006----哈尔滨--盛木原----好业财
+  port: 5001
+#  ssl:
+#    key-store-type: PKCS12
+#    key-store: classpath:sort.lansdata.online.pfx
+#    key-store-password: 968nn72dl494tq
+
+spring:
+  application:
+    name: yongyoue
+
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+
+
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/yongyou?characterEncoding=utf-8&allowMultiQueries=true&autoCommit=false
+
+#    username: root2
+#    password: 123456
+#    url: jdbc:mysql://49.232.144.146:3306/yongyou?characterEncoding=utf-8&allowMultiQueries=true&autoCommit=false
+
+
+
+mybatis-plus:
+  type-aliases-package: com.lsg.yongyou.bean
+  global-config:
+    db-config:
+      logic-delete-field: deleteStatus
+      logic-delete-value: 1
+      logic-not-delete-value: 0

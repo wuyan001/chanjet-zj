@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.GoodsMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.Goods">
+            <id property="id" column="id" />
+            <result property="otherId" column="otherId" />
+            <result property="code" column="code" />
+            <result property="name" column="name" />
+            <result property="specNo" column="specNo" />
+            <result property="baseUomName" column="baseUomName" />
+            <result property="baseUomCode" column="baseUomCode" />
+            <result property="defaultWarehouseName" column="defaultWarehouseName" />
+            <result property="defaultWarehouseCode" column="defaultWarehouseCode" />
+            <result property="parentName" column="parentName" />
+            <result property="parentCode" column="parentCode" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,otherId,code,name,specNo,baseUomName,
+        baseUomCode,defaultWarehouseName,defaultWarehouseCode,parentName,parentCode
+    </sql>
+</mapper>

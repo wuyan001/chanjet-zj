@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.OrderItemAssemblyMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.OrderItemAssembly">
+            <id property="id" column="id" />
+            <result property="goodsName" column="goodsName" />
+            <result property="goodsCode" column="goodsCode" />
+            <result property="goodsId" column="goodsId" />
+            <result property="uomId" column="uomId" />
+            <result property="uomName" column="uomName" />
+            <result property="productionQty" column="productionQty" />
+            <result property="requiredQty" column="requiredQty" />
+            <result property="requiredQty2" column="requiredQty2" />
+            <result property="warehouseCode" column="warehouseCode" />
+            <result property="warehouseName" column="warehouseName" />
+            <result property="updateTime" column="updateTime" />
+            <result property="appKey" column="appKey" />
+            <result property="amount" column="amount" />
+            <result property="unitCost" column="unitCost" />
+            <result property="pid" column="pid" />
+            <result property="isWeigh" column="isWeigh" />
+            <result property="actualWeight" column="actualWeight" />
+            <result property="actualCount" column="actualCount" />
+            <result property="createTime" column="createTime" />
+            <result property="orderId" column="orderId" />
+            <result property="pushedTime" column="pushedTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,goodsName,goodsCode,goodsId,uomId,uomName,
+        productionQty,requiredQty,requiredQty2,warehouseCode,warehouseName,
+        updateTime,appKey,amount,unitCost,pid,
+        isWeigh,actualWeight,actualCount,createTime,orderId,
+        pushedTime
+    </sql>
+</mapper>

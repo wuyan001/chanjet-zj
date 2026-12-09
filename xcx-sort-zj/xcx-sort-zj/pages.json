@@ -1,0 +1,118 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/home/home",
+			"style": {
+				"navigationStyle": "custom"
+			}
+
+		}, {
+			"path": "pages/service/service"
+		}, {
+			"path": "pages/my/my",
+			"style": {
+				"navigationBarTitleText": "服务手册",
+				"enablePullDownRefresh": false
+			}
+		}, {
+			"path": "pages/instruction/instruction"
+		}, {
+			"path": "pages/articleList/articleList",
+			"style": {
+				"navigationBarTitleText": "文章介绍",
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 150
+
+			}
+
+		}, {
+			"path": "pages/bttools/bttools",
+			"style": {
+				"navigationBarTitleText": "蓝牙工具",
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#01aefa",
+				"navigationBarTextStyle": "white"
+
+			}
+		}
+	],
+	"tabBar": {
+		"selectedColor": "#13227a",
+		"color": "#838B8B",
+		"backgroundColor": "#fff",
+		"list": [{
+				"pagePath": "pages/home/home",
+				"text": "首页",
+				"iconPath": "static/home1.png",
+				"selectedIconPath": "static/home2.png"
+
+
+			},
+			{
+				"pagePath": "pages/service/service",
+				"text": "服务",
+				"iconPath": "static/wenti1.png",
+				"selectedIconPath": "static/wenti2.png"
+			},
+			{
+				"pagePath": "pages/my/my",
+				"text": "我的",
+				"iconPath": "static/my1.png",
+				"selectedIconPath": "static/my2.png"
+			}
+		]
+	},
+	"subPackages": [{
+		"root": "subpkg",
+		"pages": [{
+				"path": "driverhome/driverhome",
+				"style": {
+					"navigationBarTitleText": "任务列表",
+					"enablePullDownRefresh": true
+				}
+			},
+			{
+				"path": "saleorderdetail/saleorderdetail",
+				"style": {
+					"navigationBarTitleText": "",
+					"enablePullDownRefresh": true
+				}
+			},
+			{
+				"path": "home/home",
+				"style": {
+					"navigationBarTitleText": "订单管理"
+				}
+			},
+			{
+				"path": "purchaseorder/purchaseorder",
+				"style": {
+					"navigationBarTitleText": "采购订单",
+					"enablePullDownRefresh": true
+				}
+
+			},
+			{
+				"path": "purchaseitem/purchaseitem",
+				"style": {
+					"navigationBarTitleText": "明细",
+					"enablePullDownRefresh": true
+				}
+			},
+			{
+				"path": "setting/setting",
+				"style": {
+					"navigationBarTitleText": "系统设置"
+				}
+			}
+
+		]
+	}],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "蓝石数链",
+		"navigationBarBackgroundColor": "#4f6c7a",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}

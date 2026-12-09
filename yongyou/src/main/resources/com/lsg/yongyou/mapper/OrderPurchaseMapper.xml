@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lsg.yongyou.mapper.OrderPurchaseMapper">
+
+    <resultMap id="BaseResultMap" type="com.lsg.yongyou.bean.OrderPurchase">
+            <id property="id" column="id" />
+            <result property="code" column="code" />
+            <result property="bizDate" column="bizDate" />
+            <result property="synced" column="synced" />
+            <result property="supplierName" column="supplierName" />
+            <result property="supplierCode" column="supplierCode" />
+            <result property="origTotalTaxAmount" column="OrigTotalTaxAmount" />
+            <result property="count" column="count" />
+            <result property="memo" column="Memo" />
+            <result property="finishCount" column="finishCount" />
+            <result property="uploadTime" column="uploadTime" />
+            <result property="createTime" column="createTime" />
+            <result property="otherKey" column="otherKey" />
+            <result property="warehouseCode" column="warehouseCode" />
+            <result property="warehouseName" column="warehouseName" />
+            <result property="retryCount" column="retryCount" />
+            <result property="code2" column="code2" />
+            <result property="id2" column="id2" />
+            <result property="externalCode" column="externalCode" />
+            <result property="appKey" column="appKey" />
+            <result property="splitOrderTime" column="splitOrderTime" />
+            <result property="pid" column="pid" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,code,bizDate,synced,supplierName,supplierCode,
+        OrigTotalTaxAmount,count,Memo,finishCount,uploadTime,
+        createTime,otherKey,warehouseCode,warehouseName,retryCount,
+        code2,id2,externalCode,appKey,splitOrderTime,
+        pid
+    </sql>
+</mapper>
