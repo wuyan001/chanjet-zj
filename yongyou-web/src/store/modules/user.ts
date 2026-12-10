@@ -27,6 +27,8 @@ export const useUserStore = defineStore("pure-user", {
     appName2: storageLocal().getItem<DataInfo<number>>(userKey)?.appName2 ?? "",
     orderTransType:
       storageLocal().getItem<DataInfo<number>>(userKey)?.orderTransType ?? 1,
+    userType:
+      storageLocal().getItem<DataInfo<number>>(userKey)?.userType ?? undefined,
     // 页面级别权限
     roles: storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? [],
     // 按钮级别权限
@@ -68,6 +70,12 @@ export const useUserStore = defineStore("pure-user", {
     SET_ORDERTRANSTYPE(orderTransType?: number) {
       if (orderTransType !== undefined && orderTransType !== null) {
         this.orderTransType = orderTransType;
+      }
+    },
+    /** 存储产品类型（1:好业财 2:T+） */
+    SET_USERTYPE(userType?: number) {
+      if (userType !== undefined && userType !== null) {
+        this.userType = userType;
       }
     },
     /** 存储是否勾选了登录页的免登录 */

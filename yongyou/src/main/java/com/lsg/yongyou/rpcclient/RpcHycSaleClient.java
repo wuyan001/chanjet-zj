@@ -9,6 +9,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.lsg.yongyou.bean.*;
+import com.lsg.yongyou.common.DocumentOrigin;
 import com.lsg.yongyou.common.OrderTransType;
 import com.lsg.yongyou.config.Constant;
 import com.lsg.yongyou.dto.*;
@@ -19,15 +20,21 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -58,6 +65,8 @@ public class RpcHycSaleClient {
     OrderItemAssemblyService orderItemAssemblyService;
     @Autowired
     OrderAssemblyService orderAssemblyService;
+    @Autowired
+    CustomerOrgService customerOrgService;
 
 //    public RpcHycSaleClient(RestClient restClient, OrderSaleService orderSaleService, OrderItemSaleService orderItemSaleService, TokenService tokenService) {
 //        this.restClient = restClient;
@@ -153,12 +162,15 @@ public class RpcHycSaleClient {
                     String data_json = json_result.toString().replaceAll("voucherDetailList", "list_items");
                     List<OrderSaleBean> list = JSON.parseArray(data_json, OrderSaleBean.class);
                     List<Long> list_order_ids_request = list.stream().map(OrderSaleBean::getId).toList();
-                    //1.查找当前时间段内--本地所有单据---可删除的--只能是没有开始的
+                    //1.查找当前时间段内--本地所有好业财拉取的单据---可删除的--只能是没有开始的（排除手工建单，避免误删）
                     List<OrderSaleBean> list_range_local_order = orderSaleService.lambdaQuery()
                             .between(OrderSaleBean::getBizDate, start_date, end_date)
                             .eq(OrderSaleBean::getFinishCount, 0) //要删除只能是已完成数量是0的---失败的,已上传的,---进行中的---都不能删除
                             .isNull(OrderSaleBean::getSplitOrderTime)//不能查询---已拆弹的母单
                             .isNull(OrderSaleBean::getPid)//不能查询子单
+                            .and(w -> w.eq(OrderSaleBean::getDocumentOrigin, DocumentOrigin.HYC_PULL)
+                                    .or()
+                                    .isNull(OrderSaleBean::getDocumentOrigin))
                             .eq(OrderSaleBean::getAppKey, appKey).list();
 
                     //2.已删除的单据
@@ -189,12 +201,21 @@ public class RpcHycSaleClient {
 
 
                         if (order_Sale_local != null) {
+                            if (DocumentOrigin.isManual(order_Sale_local.getDocumentOrigin())) {
+                                // 手工单绝不删除重建，仅在缺失好业财编码或明细otherKey时静默补齐
+                                reconcileManualOrderFromHyc(order_Sale_local, newOrder);
+                                continue;
+                            }
                             if (!StrUtil.isEmptyIfStr(order_Sale_local.getSplitOrderTime())) {
                                 continue;
                             }
                             if (order_Sale_local.getFinishCount() == 0) {
                                 //2.计算总额是否相等----相等的话,跳过---不相等的话,那么删除掉------减少重建的次数
-                                BigDecimal total_tax_money = newOrder.getList_items().stream().map(item -> new BigDecimal(item.getNetAmountWithTax())).reduce(BigDecimal::add).orElse(BigDecimal.ZERO).setScale(2, RoundingMode.DOWN);
+                                BigDecimal total_tax_money = newOrder.getList_items().stream()
+                                        .map(item -> StrUtil.isEmptyIfStr(item.getNetAmountWithTax()) ? BigDecimal.ZERO : new BigDecimal(item.getNetAmountWithTax()))
+                                        .reduce(BigDecimal::add)
+                                        .orElse(BigDecimal.ZERO)
+                                        .setScale(2, RoundingMode.DOWN);
                                 if (total_tax_money.compareTo(new BigDecimal(order_Sale_local.getNetAmountWithTax())) != 0) {
                                     orderSaleService.removeById(order_Sale_local.getId());
                                     addSaleItem(appKey, newOrder, systemSettingBean, list_cut_goods_code);
@@ -206,6 +227,7 @@ public class RpcHycSaleClient {
                                 continue;
                             }
                         } else {
+                            newOrder.setDocumentOrigin(DocumentOrigin.HYC_PULL);
                             addSaleItem(appKey, newOrder, systemSettingBean, list_cut_goods_code);
                         }
                     }
@@ -234,9 +256,14 @@ public class RpcHycSaleClient {
     }
 
     private void addSaleItem(String appKey, OrderSaleBean newOrder, SystemSettingBean systemSettingBean, List<String> list_cut_goods_code) {
-        newOrder.setOtherKey(newOrder.getId());
+        if (newOrder.getOtherKey() == null && newOrder.getId() != null) {
+            newOrder.setOtherKey(newOrder.getId());
+        }
         newOrder.setId(null);
         newOrder.setAppKey(appKey);
+        if (StrUtil.isEmptyIfStr(newOrder.getDocumentOrigin())) {
+            newOrder.setDocumentOrigin(DocumentOrigin.HYC_PULL);
+        }
         newOrder.setCount(newOrder.getList_items().size());
         orderSaleService.handlerWeightCountAndPath(newOrder, appKey);
         orderSaleService.handlerVehicleAndDriver(newOrder, appKey);
@@ -245,7 +272,9 @@ public class RpcHycSaleClient {
 
 
         for (OrderItemSaleBean item : newOrder.getList_items()) {
-            item.setOtherKey(item.getId());
+            if (item.getOtherKey() == null && item.getId() != null) {
+                item.setOtherKey(item.getId());
+            }
             item.setId(null);
             item.setOrderId(newOrder.getId());
 
@@ -281,6 +310,9 @@ public class RpcHycSaleClient {
             item.setCutProduct(list_cut_goods_code.contains(item.getProductCode()));
 
 
+            if (StrUtil.isEmptyIfStr(item.getNetAmountWithTax())) {
+                item.setNetAmountWithTax("0.00");
+            }
             bg_orderNetAmount = bg_orderNetAmount.add(new BigDecimal(item.getNetAmountWithTax()));
             //这里会处理价格与双单位---比例
             orderItemSaleService.handlerWeightPrice(item, systemSettingBean.isOpenDoubleUnit());
@@ -289,6 +321,572 @@ public class RpcHycSaleClient {
 
         //更新order的总金额
         orderSaleService.update(new LambdaUpdateWrapper<OrderSaleBean>().set(OrderSaleBean::getNetAmountWithTax, bg_orderNetAmount.setScale(2, RoundingMode.HALF_DOWN).toPlainString()).eq(OrderSaleBean::getId, newOrder.getId()));
+        newOrder.setNetAmountWithTax(bg_orderNetAmount.setScale(2, RoundingMode.HALF_DOWN).toPlainString());
+    }
+
+    /**
+     * 拉取同步命中手工单时：不删除不重建，仅补齐可能缺失的好业财单号及明细 otherKey
+     */
+    private void reconcileManualOrderFromHyc(OrderSaleBean localOrder, OrderSaleBean hycOrder) {
+        if (localOrder == null || hycOrder == null) {
+            return;
+        }
+        // 若好业财自动编码生成了真实 code，补齐本地 code
+        if (!StrUtil.isEmptyIfStr(hycOrder.getCode()) && !hycOrder.getCode().equals(localOrder.getCode())) {
+            orderSaleService.lambdaUpdate()
+                    .set(OrderSaleBean::getCode, hycOrder.getCode())
+                    .eq(OrderSaleBean::getId, localOrder.getId())
+                    .update();
+            localOrder.setCode(hycOrder.getCode());
+        }
+        // 若存在明细缺失 otherKey，按 productCode + transUomName 顺序匹配补齐
+        List<OrderItemSaleBean> localItems = orderItemSaleService.lambdaQuery()
+                .eq(OrderItemSaleBean::getOrderId, localOrder.getId())
+                .orderByAsc(OrderItemSaleBean::getId)
+                .list();
+        List<OrderItemSaleBean> hycItems = hycOrder.getList_items();
+        if (localItems == null || localItems.isEmpty() || hycItems == null || hycItems.isEmpty()) {
+            return;
+        }
+        boolean anyMissingOtherKey = localItems.stream().anyMatch(i -> i.getOtherKey() == null);
+        if (!anyMissingOtherKey) {
+            return;
+        }
+        Set<Integer> matchedHycIndexes = new HashSet<>();
+        List<OrderItemSaleBean> toUpdate = new ArrayList<>();
+        for (OrderItemSaleBean localItem : localItems) {
+            if (localItem.getOtherKey() != null) {
+                continue;
+            }
+            for (int i = 0; i < hycItems.size(); i++) {
+                if (matchedHycIndexes.contains(i)) {
+                    continue;
+                }
+                OrderItemSaleBean hycItem = hycItems.get(i);
+                boolean codeMatch = Objects.equals(localItem.getProductCode(), hycItem.getProductCode());
+                boolean uomMatch = Objects.equals(localItem.getTransUomName(), hycItem.getTransUomName());
+                if (codeMatch && (uomMatch || hycItems.size() == localItems.size())) {
+                    if (hycItem.getId() != null) {
+                        localItem.setOtherKey(hycItem.getId());
+                        if (!StrUtil.isEmptyIfStr(hycItem.getHierarchyPkgQtysText())) {
+                            localItem.setHierarchyPkgQtysText(hycItem.getHierarchyPkgQtysText());
+                        }
+                        if (!StrUtil.isEmptyIfStr(hycItem.getVAvailSalesBaseQty())) {
+                            localItem.setVAvailSalesBaseQty(hycItem.getVAvailSalesBaseQty());
+                        }
+                        toUpdate.add(localItem);
+                        matchedHycIndexes.add(i);
+                        break;
+                    }
+                }
+            }
+        }
+        if (!toUpdate.isEmpty()) {
+            orderItemSaleService.updateBatchById(toUpdate);
+        }
+    }
+
+    /**
+     * 手工创建销售订单（仅好业财产品使用；Web 端与 Android 端共用规范契约）
+     * 流程：校验 & 重算 -> 幂等校验 -> 写回好业财 salesorder/add -> 反查补齐明细ID -> 落本地库
+     */
+    public Result createSaleOrder(String appKey, CreateSaleOrderRequest req) {
+        if (req == null) {
+            return Result.error("请求参数不能为空");
+        }
+        if (StrUtil.isEmptyIfStr(req.getSoldToCustCode())) {
+            return Result.error("请选择客户");
+        }
+        if (req.getItems() == null || req.getItems().isEmpty()) {
+            return Result.error("请至少添加一条商品明细");
+        }
+
+        // 1. 幂等校验：相同 appKey + clientRequestId 直接返回已有订单
+        String clientRequestId = StrUtil.isEmptyIfStr(req.getClientRequestId()) ? null : req.getClientRequestId().trim();
+        if (clientRequestId != null) {
+            OrderSaleBean existing = orderSaleService.lambdaQuery()
+                    .eq(OrderSaleBean::getAppKey, appKey)
+                    .eq(OrderSaleBean::getClientRequestId, clientRequestId)
+                    .oneOpt()
+                    .orElse(null);
+            if (existing != null) {
+                List<OrderItemSaleBean> existingItems = orderItemSaleService.lambdaQuery()
+                        .eq(OrderItemSaleBean::getOrderId, existing.getId())
+                        .list();
+                existing.setList_items(existingItems);
+                return Result.success(existing, "已返回既有订单");
+            }
+        }
+
+        // 2. 校验客户档案
+        CustomerOrg customer = customerOrgService.lambdaQuery()
+                .eq(CustomerOrg::getAppkey, appKey)
+                .eq(CustomerOrg::getCode, req.getSoldToCustCode())
+                .oneOpt()
+                .orElse(null);
+        if (customer == null) {
+            return Result.error("客户不存在或未同步: " + req.getSoldToCustCode());
+        }
+
+        String bizDate = StrUtil.isEmptyIfStr(req.getBizDate()) ? DateUtils.get_ymd() : req.getBizDate().trim();
+        String expectedDeliveryDate = StrUtil.isEmptyIfStr(req.getExpectedDeliveryDate()) ? bizDate : req.getExpectedDeliveryDate().trim();
+        String noteTypeEnum = normalizeNoteTypeEnum(req.getExpenseNoteTypeEnum());
+        String documentOrigin = DocumentOrigin.fromSourceChannel(req.getSourceChannel());
+        String externalOrderCode = buildStableOrderCode(bizDate, clientRequestId);
+
+        // 预加载本租户仓库编码->名称映射，方便补全 warehouseName
+        Map<String, String> warehouseNameMap = buildWarehouseNameMap(appKey);
+
+        // 3. 逐行校验货品、单位、换算与价格，并构建好业财请求 DTO
+        HycSaleOrderAddDto addDto = new HycSaleOrderAddDto();
+        addDto.setBizDate(bizDate);
+        addDto.setCode(externalOrderCode);
+        addDto.setBizTypeId(100001); // 100001: 普通销售
+        addDto.setIsNeedRecommendPrice(false);
+        addDto.setExternalVoucherId(externalOrderCode);
+        addDto.setRedBlueFlagEnum("BLUE");
+        addDto.setCustVendorCode(customer.getCode());
+        addDto.setExpectedDeliveryDate(expectedDeliveryDate);
+        addDto.setNoteTypeEnum(noteTypeEnum);
+        addDto.setComments(req.getComments());
+        addDto.setDataSource("LANSDATA_SORT");
+
+        List<HycSaleOrderAddDto.ItemDto> dtoItems = new ArrayList<>();
+        List<OrderItemSaleBean> fallbackItems = new ArrayList<>();
+        String resolvedHeaderWhCode = req.getWarehouseCode();
+        String resolvedHeaderWhName = req.getWarehouseName();
+
+        for (int i = 0; i < req.getItems().size(); i++) {
+            CreateSaleOrderRequest.ItemRequest itemReq = req.getItems().get(i);
+            if (itemReq == null || StrUtil.isEmptyIfStr(itemReq.getProductCode())) {
+                return Result.error("第" + (i + 1) + "行商品编码不能为空");
+            }
+            if (itemReq.getTransQty() == null || itemReq.getTransQty().compareTo(BigDecimal.ZERO) <= 0) {
+                return Result.error("第" + (i + 1) + "行订货数量必须大于0");
+            }
+
+            Goods goods = goodsService.lambdaQuery()
+                    .eq(Goods::getAppKey, appKey)
+                    .eq(Goods::getCode, itemReq.getProductCode())
+                    .oneOpt()
+                    .orElse(null);
+            if (goods == null) {
+                return Result.error("第" + (i + 1) + "行货品不存在或未同步: " + itemReq.getProductCode());
+            }
+
+            // 仓库解析（行仓库 -> 表头仓库 -> 货品默认仓库）
+            String rowWhCode = !StrUtil.isEmptyIfStr(itemReq.getWarehouseCode())
+                    ? itemReq.getWarehouseCode().trim()
+                    : (!StrUtil.isEmptyIfStr(req.getWarehouseCode()) ? req.getWarehouseCode().trim() : goods.getDefaultWarehouseCode());
+            if (StrUtil.isEmptyIfStr(rowWhCode)) {
+                return Result.error("货品[" + goods.getName() + "]缺少仓库编码，请先选择仓库");
+            }
+            String rowWhName = !StrUtil.isEmptyIfStr(itemReq.getWarehouseName())
+                    ? itemReq.getWarehouseName().trim()
+                    : (Objects.equals(rowWhCode, goods.getDefaultWarehouseCode()) && !StrUtil.isEmptyIfStr(goods.getDefaultWarehouseName())
+                    ? goods.getDefaultWarehouseName()
+                    : warehouseNameMap.getOrDefault(rowWhCode, !StrUtil.isEmptyIfStr(req.getWarehouseName()) ? req.getWarehouseName() : rowWhCode));
+            if (StrUtil.isEmptyIfStr(resolvedHeaderWhCode)) {
+                resolvedHeaderWhCode = rowWhCode;
+                resolvedHeaderWhName = rowWhName;
+            }
+
+            // 多计量单位与换算校验
+            boolean isMultiUom = Boolean.TRUE.equals(goods.getIsMultiUomEnabled());
+            boolean isFloating = isMultiUom && Boolean.TRUE.equals(goods.getAuxUomIsFloating());
+            String transUomName;
+            GoodsUomOption selectedOpt;
+            if (!isMultiUom) {
+                transUomName = goods.getBaseUomName();
+                if (!StrUtil.isEmptyIfStr(itemReq.getTransUomName()) && !itemReq.getTransUomName().equals(transUomName)) {
+                    return Result.error("货品[" + goods.getName() + "]为单计量商品，仅允许使用主单位[" + transUomName + "]");
+                }
+                selectedOpt = HycGoodsUomUtils.findUomOption(goods, transUomName);
+            } else {
+                transUomName = !StrUtil.isEmptyIfStr(itemReq.getTransUomName())
+                        ? itemReq.getTransUomName().trim()
+                        : (!StrUtil.isEmptyIfStr(goods.getSalesUomName()) ? goods.getSalesUomName() : goods.getBaseUomName());
+                selectedOpt = HycGoodsUomUtils.findUomOption(goods, transUomName);
+                if (selectedOpt == null) {
+                    return Result.error("货品[" + goods.getName() + "]不支持计量单位[" + transUomName + "]");
+                }
+            }
+
+            // 价格与金额计算
+            boolean isFreeGift = itemReq.getIsFreeGift() != null && itemReq.getIsFreeGift() == 1;
+            BigDecimal unitPrice;
+            BigDecimal lineAmount;
+            if (isFreeGift) {
+                unitPrice = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+                lineAmount = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+            } else {
+                if (itemReq.getPrice() != null && itemReq.getPrice().compareTo(BigDecimal.ZERO) >= 0) {
+                    unitPrice = itemReq.getPrice().setScale(2, RoundingMode.HALF_UP);
+                } else {
+                    unitPrice = HycGoodsUomUtils.resolveUnitPrice(goods, transUomName);
+                }
+                lineAmount = unitPrice.multiply(itemReq.getTransQty()).setScale(2, RoundingMode.HALF_UP);
+            }
+
+            String lineExternalId = externalOrderCode + "-" + (i + 1);
+            HycSaleOrderAddDto.ItemDto dtoItem = new HycSaleOrderAddDto.ItemDto();
+            dtoItem.setProductCode(goods.getCode());
+            dtoItem.setProductName(goods.getName());
+            dtoItem.setSpec(goods.getSpecNo());
+            dtoItem.setWarehouseCode(rowWhCode);
+            dtoItem.setExternalCode(lineExternalId);
+            dtoItem.setExternalVoucherDetailId(lineExternalId);
+            dtoItem.setIsFreeGift(isFreeGift ? "1" : "0");
+            if (goods.getTaxRate() != null) {
+                dtoItem.setTaxPct(goods.getTaxRate());
+            }
+            dtoItem.setQuantity(itemReq.getTransQty());
+            dtoItem.setUnit(transUomName);
+            dtoItem.setPrice(unitPrice.toPlainString());
+            dtoItem.setAmount(lineAmount);
+            dtoItem.setComments(itemReq.getComments());
+
+            // 计算双单位辅助量（本地兜底和浮动写回使用）
+            String resolvedTrans2Uom = null;
+            BigDecimal resolvedTrans2Qty = null;
+            BigDecimal baseQty = itemReq.getTransQty();
+            if (isMultiUom) {
+                boolean selectedIsBase = selectedOpt != null && selectedOpt.isBase();
+                BigDecimal convRate = (selectedOpt != null && selectedOpt.getConversionRate() != null && selectedOpt.getConversionRate().compareTo(BigDecimal.ZERO) > 0)
+                        ? selectedOpt.getConversionRate()
+                        : (goods.getConversionRate() != null && goods.getConversionRate().compareTo(BigDecimal.ZERO) > 0 ? goods.getConversionRate() : BigDecimal.ONE);
+
+                if (selectedIsBase) {
+                    baseQty = itemReq.getTransQty();
+                    if (!StrUtil.isEmptyIfStr(goods.getAuxUomName())) {
+                        resolvedTrans2Uom = !StrUtil.isEmptyIfStr(itemReq.getTrans2UomName()) ? itemReq.getTrans2UomName() : goods.getAuxUomName();
+                        if (isFloating && itemReq.getTrans2Qty() != null && itemReq.getTrans2Qty().compareTo(BigDecimal.ZERO) > 0) {
+                            resolvedTrans2Qty = itemReq.getTrans2Qty();
+                        } else if (goods.getConversionRate() != null && goods.getConversionRate().compareTo(BigDecimal.ZERO) > 0) {
+                            resolvedTrans2Qty = itemReq.getTransQty().divide(goods.getConversionRate(), 4, RoundingMode.HALF_UP);
+                        }
+                    }
+                } else {
+                    resolvedTrans2Uom = !StrUtil.isEmptyIfStr(itemReq.getTrans2UomName()) ? itemReq.getTrans2UomName() : goods.getBaseUomName();
+                    if (isFloating && itemReq.getTrans2Qty() != null && itemReq.getTrans2Qty().compareTo(BigDecimal.ZERO) > 0) {
+                        resolvedTrans2Qty = itemReq.getTrans2Qty();
+                        baseQty = itemReq.getTrans2Qty();
+                    } else {
+                        resolvedTrans2Qty = itemReq.getTransQty().multiply(convRate).setScale(4, RoundingMode.HALF_UP);
+                        baseQty = resolvedTrans2Qty;
+                    }
+                }
+
+                // 仅浮动换算且调用方传入了有效数量2时，才向好业财传 trans2Qty/trans2Uom；固定换算由好业财自动推算
+                if (isFloating && resolvedTrans2Qty != null && resolvedTrans2Qty.compareTo(BigDecimal.ZERO) > 0 && !StrUtil.isEmptyIfStr(resolvedTrans2Uom)) {
+                    dtoItem.setTrans2Qty(resolvedTrans2Qty.stripTrailingZeros().toPlainString());
+                    dtoItem.setTrans2Uom(resolvedTrans2Uom);
+                }
+            }
+            dtoItems.add(dtoItem);
+
+            // 同步构建本地兜底明细行（当好业财刚建完暂未进入 EFFECTIVE 列表时使用）
+            OrderItemSaleBean fallbackItem = new OrderItemSaleBean();
+            fallbackItem.setProductCode(goods.getCode());
+            fallbackItem.setProductName(goods.getName());
+            fallbackItem.setProductSpecNo(goods.getSpecNo());
+            fallbackItem.setProductBaseUomName(goods.getBaseUomName());
+            fallbackItem.setTransUomName(transUomName);
+            fallbackItem.setTransQty(itemReq.getTransQty());
+            fallbackItem.setTrans2UomName(resolvedTrans2Uom);
+            fallbackItem.setTrans2Qty(resolvedTrans2Qty != null ? resolvedTrans2Qty : BigDecimal.ZERO);
+            fallbackItem.setVAvailSalesBaseQty(baseQty.stripTrailingZeros().toPlainString());
+            fallbackItem.setNetPriceWithTax(unitPrice);
+            fallbackItem.setNetAmountWithTax(lineAmount.toPlainString());
+            fallbackItem.setListPrice(unitPrice.doubleValue());
+            fallbackItem.setDiscount(BigDecimal.ONE);
+            fallbackItem.setTaxPct(goods.getTaxRate() != null ? goods.getTaxRate().doubleValue() : 0.0);
+            fallbackItem.setIsFreeGift(isFreeGift ? 1 : 0);
+            fallbackItem.setWarehouseCode(rowWhCode);
+            fallbackItem.setWarehouseName(rowWhName);
+            fallbackItem.setComments(itemReq.getComments());
+            if (isMultiUom && isFloating && resolvedTrans2Qty != null && !StrUtil.isEmptyIfStr(resolvedTrans2Uom)) {
+                fallbackItem.setHierarchyPkgQtysText(
+                        itemReq.getTransQty().stripTrailingZeros().toPlainString() + transUomName + "/"
+                                + resolvedTrans2Qty.stripTrailingZeros().toPlainString() + resolvedTrans2Uom);
+            } else {
+                fallbackItem.setHierarchyPkgQtysText(itemReq.getTransQty().stripTrailingZeros().toPlainString() + transUomName);
+            }
+            fallbackItems.add(fallbackItem);
+        }
+
+        addDto.setWarehouseCode(resolvedHeaderWhCode);
+        addDto.setGoodsItem(dtoItems);
+
+        // 4. 调用好业财新增销售订单接口
+        Result result_token = tokenService.getToken(appKey);
+        if (result_token.getCode() != 200) {
+            return result_token;
+        }
+        Token token = (Token) result_token.getData();
+        String uri = "accounting/openapi/cc/salesorder/add/" + token.getBookid();
+
+        Long hycOrderId = null;
+        String respBody;
+        try {
+            ResponseEntity<String> response = restClient.post()
+                    .uri(uri)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .header("openToken", token.getToken())
+                    .header("appKey", token.getAppKey())
+                    .header("appSecret", token.getAppSecret())
+                    .header("Content-Type", "application/json")
+                    .body(addDto)
+                    .retrieve()
+                    .toEntity(String.class);
+            respBody = response.getBody();
+        } catch (RestClientResponseException ex) {
+            respBody = ex.getResponseBodyAsString();
+            if (respBody != null && respBody.contains("openToken已失效")) {
+                tokenService.getToken_rpc(appKey);
+            }
+            // 处理幂等重试遇到 sale.e1005（单据编号重复）的恢复逻辑
+            if (respBody != null && respBody.contains("sale.e1005")) {
+                OrderSaleBean recovered = fetchHycOrderByIdOrCode(token, bizDate, null, externalOrderCode);
+                if (recovered != null) {
+                    OrderSaleBean localAlready = orderSaleService.getOriOrderByOtherKey(recovered.getId(), appKey);
+                    if (localAlready != null) {
+                        localAlready.setList_items(orderItemSaleService.lambdaQuery().eq(OrderItemSaleBean::getOrderId, localAlready.getId()).list());
+                        return Result.success(localAlready, "订单已存在，已返回对应单据");
+                    }
+                    return saveCreatedHycOrderLocally(appKey, recovered, documentOrigin, clientRequestId, externalOrderCode);
+                }
+            }
+            return Result.error("好业财创建销售订单失败: " + extractHycErrorMessage(respBody, ex.getMessage()));
+        } catch (Exception e) {
+            if (e.toString().contains("openToken已失效")) {
+                tokenService.getToken_rpc(appKey);
+            }
+            return Result.error("调用好业财新增销售订单异常: " + e.getMessage());
+        }
+
+        if (StrUtil.isEmptyIfStr(respBody)) {
+            return Result.error("好业财新增销售订单返回为空");
+        }
+        JSONObject respJson = JSON.parseObject(respBody);
+        Boolean success = respJson.getBoolean("success");
+        if (!Boolean.TRUE.equals(success)) {
+            String errCode = respJson.getString("code");
+            if ("sale.e1005".equalsIgnoreCase(errCode)) {
+                OrderSaleBean recovered = fetchHycOrderByIdOrCode(token, bizDate, null, externalOrderCode);
+                if (recovered != null) {
+                    OrderSaleBean localAlready = orderSaleService.getOriOrderByOtherKey(recovered.getId(), appKey);
+                    if (localAlready != null) {
+                        localAlready.setList_items(orderItemSaleService.lambdaQuery().eq(OrderItemSaleBean::getOrderId, localAlready.getId()).list());
+                        return Result.success(localAlready, "订单已存在，已返回对应单据");
+                    }
+                    return saveCreatedHycOrderLocally(appKey, recovered, documentOrigin, clientRequestId, externalOrderCode);
+                }
+            }
+            return Result.error("好业财创建销售订单失败: " + extractHycErrorMessage(respBody, respBody));
+        }
+
+        JSONObject dataObj = respJson.getJSONObject("data");
+        if (dataObj != null) {
+            hycOrderId = dataObj.getLong("id");
+        }
+        if (hycOrderId == null) {
+            return Result.error("好业财创建成功但未返回单据ID: " + respBody);
+        }
+
+        // 5. 立即反查好业财销售订单以获取权威 code 与每行明细 detailId（供后续销货单/出库单回传使用）
+        OrderSaleBean authoritativeHycOrder = fetchHycOrderByIdOrCode(token, bizDate, hycOrderId, externalOrderCode);
+        if (authoritativeHycOrder != null && authoritativeHycOrder.getList_items() != null && !authoritativeHycOrder.getList_items().isEmpty()) {
+            // 防止并发下重复落库
+            OrderSaleBean localAlready = orderSaleService.getOriOrderByOtherKey(hycOrderId, appKey);
+            if (localAlready != null) {
+                localAlready.setList_items(orderItemSaleService.lambdaQuery().eq(OrderItemSaleBean::getOrderId, localAlready.getId()).list());
+                return Result.success(localAlready);
+            }
+            return saveCreatedHycOrderLocally(appKey, authoritativeHycOrder, documentOrigin, clientRequestId, externalOrderCode);
+        }
+
+        // 6. 兜底落库（如账套启用审批流导致新建单尚非 EFFECTIVE）：写入主单 otherKey，后续拉取同步会自动补齐 code 与明细 otherKey
+        OrderSaleBean fallbackOrder = new OrderSaleBean();
+        fallbackOrder.setOtherKey(hycOrderId);
+        fallbackOrder.setCode(externalOrderCode);
+        fallbackOrder.setExternalCode(externalOrderCode);
+        fallbackOrder.setBizDate(bizDate);
+        fallbackOrder.setExpectedDeliveryDate(expectedDeliveryDate);
+        fallbackOrder.setSoldToCustCode(customer.getCode());
+        fallbackOrder.setSoldToCustName(customer.getName());
+        fallbackOrder.setWarehouseCode(resolvedHeaderWhCode);
+        fallbackOrder.setWarehouseName(resolvedHeaderWhName);
+        fallbackOrder.setExpenseNoteTypeEnum(noteTypeEnum);
+        fallbackOrder.setBizTypeName("普通销售");
+        fallbackOrder.setComments(req.getComments());
+        fallbackOrder.setDocumentOrigin(documentOrigin);
+        fallbackOrder.setClientRequestId(clientRequestId);
+        fallbackOrder.setList_items(fallbackItems);
+
+        return saveCreatedHycOrderLocally(appKey, fallbackOrder, documentOrigin, clientRequestId, externalOrderCode);
+    }
+
+    private Result saveCreatedHycOrderLocally(
+            String appKey,
+            OrderSaleBean orderToSave,
+            String documentOrigin,
+            String clientRequestId,
+            String externalOrderCode
+    ) {
+        orderToSave.setDocumentOrigin(documentOrigin);
+        orderToSave.setClientRequestId(clientRequestId);
+        if (StrUtil.isEmptyIfStr(orderToSave.getExternalCode())) {
+            orderToSave.setExternalCode(externalOrderCode);
+        }
+        SystemSettingBean systemSettingBean = systemSettingService.getSystemSettingBean(appKey);
+        List<String> list_cut_goods_code = itemBomService.lambdaQuery()
+                .eq(ItemBomBean::getAppKey, appKey)
+                .isNotNull(ItemBomBean::getPid)
+                .list()
+                .stream()
+                .map(ItemBomBean::getGoodsCode)
+                .toList();
+        addSaleItem(appKey, orderToSave, systemSettingBean, list_cut_goods_code);
+        return Result.success(orderToSave);
+    }
+
+    /**
+     * 通过好业财销售订单列表按单据 ID 或外部单号反查完整订单（包含权威 code 及明细行 id）
+     */
+    private OrderSaleBean fetchHycOrderByIdOrCode(Token token, String bizDate, Long hycOrderId, String externalOrderCode) {
+        try {
+            String uri = "accounting/openapi/cc/salesorder/list/" + token.getBookid();
+            YYParams params = new YYParams();
+            params.setStartDate(bizDate);
+            params.setEndDate(bizDate);
+            ResponseEntity<String> response = restClient.post()
+                    .uri(uri)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .header("openToken", token.getToken())
+                    .header("appKey", token.getAppKey())
+                    .header("appSecret", token.getAppSecret())
+                    .header("Content-Type", "application/json")
+                    .body(params)
+                    .retrieve()
+                    .toEntity(String.class);
+            String body = response.getBody();
+            if (!response.getStatusCode().is2xxSuccessful() || StrUtil.isEmptyIfStr(body)) {
+                return null;
+            }
+            JSONObject jsonObject = JSON.parseObject(body);
+            if (!Boolean.TRUE.equals(jsonObject.getBoolean("success"))) {
+                return null;
+            }
+            JSONObject dataObj = jsonObject.getJSONObject("data");
+            if (dataObj == null) {
+                return null;
+            }
+            JSONArray rows = dataObj.getJSONArray("rows");
+            if (rows == null || rows.isEmpty()) {
+                return null;
+            }
+            for (int i = 0; i < rows.size(); i++) {
+                JSONObject row = rows.getJSONObject(i);
+                if (row == null) {
+                    continue;
+                }
+                Long rowId = row.getLong("id");
+                String rowCode = row.getString("code");
+                String rowExtCode = row.getString("externalCode");
+                String rowExtCodeSnake = row.getString("external_code");
+                boolean matchId = hycOrderId != null && hycOrderId.equals(rowId);
+                boolean matchCode = !StrUtil.isEmptyIfStr(externalOrderCode)
+                        && (externalOrderCode.equals(rowCode)
+                        || externalOrderCode.equals(rowExtCode)
+                        || externalOrderCode.equals(rowExtCodeSnake));
+                if (matchId || matchCode) {
+                    String orderJson = row.toJSONString().replaceAll("voucherDetailList", "list_items");
+                    return JSON.parseObject(orderJson, OrderSaleBean.class);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("反查好业财新建销售订单失败: " + e.getMessage());
+        }
+        return null;
+    }
+
+    private String normalizeNoteTypeEnum(String raw) {
+        if (StrUtil.isEmptyIfStr(raw)) {
+            return "NO_INVOICE";
+        }
+        String trimmed = raw.trim();
+        if ("NO_INVOICE".equals(trimmed)
+                || "NORMORL_INVOICE".equals(trimmed)
+                || "SPECIAL_INVOICE".equals(trimmed)
+                || "RECEIPT".equals(trimmed)) {
+            return trimmed;
+        }
+        return getEexpenseNoteType(trimmed);
+    }
+
+    private String buildStableOrderCode(String bizDate, String clientRequestId) {
+        String datePart = !StrUtil.isEmptyIfStr(bizDate) ? bizDate.replace("-", "") : DateUtils.get_ymd2();
+        if (!StrUtil.isEmptyIfStr(clientRequestId)) {
+            try {
+                MessageDigest md = MessageDigest.getInstance("SHA-256");
+                byte[] digest = md.digest(clientRequestId.getBytes(StandardCharsets.UTF_8));
+                StringBuilder hex = new StringBuilder();
+                for (int i = 0; i < 4; i++) {
+                    hex.append(String.format("%02X", digest[i]));
+                }
+                return "SO-" + datePart + "-" + hex;
+            } catch (Exception ignored) {
+                // fall through
+            }
+        }
+        return "SO-" + datePart + "-" + DateUtils.get_hms3();
+    }
+
+    private Map<String, String> buildWarehouseNameMap(String appKey) {
+        Map<String, String> map = new HashMap<>();
+        List<Goods> goodsList = goodsService.listByAppKey(appKey);
+        if (goodsList != null) {
+            for (Goods g : goodsList) {
+                if (!StrUtil.isEmptyIfStr(g.getDefaultWarehouseCode()) && !StrUtil.isEmptyIfStr(g.getDefaultWarehouseName())) {
+                    map.putIfAbsent(g.getDefaultWarehouseCode(), g.getDefaultWarehouseName());
+                }
+            }
+        }
+        List<StorageBean> storages = storageService.lambdaQuery()
+                .eq(StorageBean::getAppKey, appKey)
+                .list();
+        if (storages != null) {
+            for (StorageBean s : storages) {
+                if (!StrUtil.isEmptyIfStr(s.getWarehouseCode()) && !StrUtil.isEmptyIfStr(s.getWarehouseName())) {
+                    map.putIfAbsent(s.getWarehouseCode(), s.getWarehouseName());
+                }
+            }
+        }
+        return map;
+    }
+
+    private String extractHycErrorMessage(String respBody, String fallback) {
+        if (StrUtil.isEmptyIfStr(respBody)) {
+            return fallback;
+        }
+        try {
+            JSONObject obj = JSON.parseObject(respBody);
+            String msg = obj.getString("message");
+            String data = obj.getString("data");
+            if (!StrUtil.isEmptyIfStr(data) && !StrUtil.isEmptyIfStr(msg)) {
+                return msg + " (" + data + ")";
+            }
+            if (!StrUtil.isEmptyIfStr(data)) {
+                return data;
+            }
+            if (!StrUtil.isEmptyIfStr(msg)) {
+                return msg;
+            }
+        } catch (Exception ignored) {
+            // 返回原始响应体
+        }
+        return respBody;
     }
 
 
@@ -1003,69 +1601,103 @@ public class RpcHycSaleClient {
             Result result_token = tokenService.getToken(appKey);
             if (result_token.getCode() == 200) {
                 Token token = (Token) result_token.getData();
-                //2.获取货品
+                //2.获取货品（按好业财分页接口循环翻页拉取全部启用商品，单页最大20）
                 String uri = "accounting/openapi/cc/product/list/" + token.getBookid();
-                YYInfoParams params = new YYInfoParams();
-                ResponseEntity<String> response = restClient.post().uri(uri).accept(MediaType.APPLICATION_JSON).header("openToken", token.getToken()).header("appKey", token.getAppKey()).header("appSecret", token.getAppSecret()).header("Content-Type", "application/json").body(params).retrieve().toEntity(String.class);
-                String body = response.getBody();
                 List<Goods> list_goods_local = goodsService.listByAppKey(appKey);
-                Map<Long, Long> map_otherId_id = list_goods_local.stream().collect(Collectors.toMap(Goods::getOtherId, Goods::getId));
-                if (response.getStatusCode().is2xxSuccessful()) {
-                    JSONObject jsonObject = JSON.parseObject(body);
-                    Boolean success = jsonObject.getBoolean("success");
-                    if (success) {
-                        JSONObject object_data = jsonObject.getJSONObject("data");
-                        JSONArray json_goods = object_data.getJSONArray("rows");
-                        List<HycGoodsDto> list = JSON.parseArray(json_goods.toString(), HycGoodsDto.class);
-                        ArrayList<Goods> list_goods = new ArrayList<>();
-                        list.forEach(dto -> {
-                            //查询本有没有此数据
+                Map<Long, Long> map_otherId_id = list_goods_local.stream()
+                        .filter(g -> g.getOtherId() != null)
+                        .collect(Collectors.toMap(Goods::getOtherId, Goods::getId, (existing, replacement) -> existing));
 
-                            Goods goods = new Goods();
-                            goods.setOtherId(dto.getId());
-                            goods.setCode(dto.getCode());
-                            goods.setLotCtrlEnabled(dto.getLotCtrlEnabled());//是否批次管理--进行同步
-                            goods.setName(dto.getName());
-                            goods.setSpecNo(dto.getSpecNo());
-                            //单位
-                            HycGoodsDto.BaseUomId baseUomId = dto.getBaseUomId();
-                            goods.setBaseUomName(baseUomId.getUomName());
-                            goods.setBaseUomCode(baseUomId.getUomCode());
-                            //仓库
-                            HycGoodsDto.DefaultWarehouseId defaultWarehouse = dto.getDefaultWarehouseId();
-                            if (defaultWarehouse != null) {
-                                goods.setDefaultWarehouseName(defaultWarehouse.getName());
-                                goods.setDefaultWarehouseCode(defaultWarehouse.getCode());
-                            }
+                ArrayList<Goods> list_goods = new ArrayList<>();
+                int pageNo = 1;
+                int totalPage = 1;
+                final int maxPages = 500;
 
-                            //类别
-                            HycGoodsDto.ParentId parentId = dto.getParentId();
-                            if (parentId != null) {
-                                goods.setParentName(parentId.getName());
-                                goods.setParentCode(parentId.getCode());
-                            }
-                            goods.setBaseUomRetailPrice(dto.getBaseUomRetailPrice());
-                            goods.setTaxRate(dto.getTaxRate());
-                            goods.setAppKey(appKey);
-                            if (map_otherId_id.containsKey(dto.getId())) {
-                                goods.setId(map_otherId_id.get(dto.getId()));
-                            }
-                            list_goods.add(goods);
-                        });
-                        //1.将旧的数据都删除掉---然后插入新的数据
-                        //进行存储
-                        goodsService.saveOrUpdateBatch(list_goods);
-                        return Result.success();
-                    } else {
-                        System.out.println("请求单据失败：" + body);
+                do {
+                    YYInfoParams params = new YYInfoParams();
+                    params.setPageSize(20);
+                    params.setPageNo(pageNo);
+                    ResponseEntity<String> response = restClient.post().uri(uri)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .header("openToken", token.getToken())
+                            .header("appKey", token.getAppKey())
+                            .header("appSecret", token.getAppSecret())
+                            .header("Content-Type", "application/json")
+                            .body(params)
+                            .retrieve()
+                            .toEntity(String.class);
+                    String body = response.getBody();
+                    if (!response.getStatusCode().is2xxSuccessful() || body == null) {
+                        System.out.println("请求货品失败：" + body);
                         return Result.error(body);
                     }
-                } else {
-                    System.out.println("请求单据失败：" + body);
-                    return Result.error(body);
+                    JSONObject jsonObject = JSON.parseObject(body);
+                    Boolean success = jsonObject.getBoolean("success");
+                    if (!Boolean.TRUE.equals(success)) {
+                        System.out.println("请求货品失败：" + body);
+                        return Result.error(body);
+                    }
+                    JSONObject object_data = jsonObject.getJSONObject("data");
+                    if (object_data == null) {
+                        break;
+                    }
+                    JSONArray json_goods = object_data.getJSONArray("rows");
+                    if (json_goods == null || json_goods.isEmpty()) {
+                        break;
+                    }
+                    if (pageNo == 1) {
+                        Integer respTotalPage = object_data.getInteger("totalPage");
+                        Integer respCount = object_data.getInteger("count");
+                        if (respTotalPage != null && respTotalPage > 0) {
+                            totalPage = respTotalPage;
+                        } else if (respCount != null && respCount > 0) {
+                            totalPage = (int) Math.ceil((double) respCount / json_goods.size());
+                        }
+                    }
+
+                    List<HycGoodsDto> list = JSON.parseArray(json_goods.toString(), HycGoodsDto.class);
+                    for (HycGoodsDto dto : list) {
+                        Goods goods = new Goods();
+                        goods.setOtherId(dto.getId());
+                        goods.setCode(dto.getCode());
+                        goods.setLotCtrlEnabled(Boolean.TRUE.equals(dto.getLotCtrlEnabled()));//是否批次管理--进行同步
+                        goods.setName(dto.getName());
+                        goods.setSpecNo(dto.getSpecNo());
+                        //主计量单位
+                        HycGoodsDto.BaseUomId baseUomId = dto.getBaseUomId();
+                        if (baseUomId != null) {
+                            goods.setBaseUomName(baseUomId.getUomName());
+                            goods.setBaseUomCode(baseUomId.getUomCode());
+                        }
+                        //仓库
+                        HycGoodsDto.DefaultWarehouseId defaultWarehouse = dto.getDefaultWarehouseId();
+                        if (defaultWarehouse != null) {
+                            goods.setDefaultWarehouseName(defaultWarehouse.getName());
+                            goods.setDefaultWarehouseCode(defaultWarehouse.getCode());
+                        }
+                        //类别
+                        HycGoodsDto.ParentId parentId = dto.getParentId();
+                        if (parentId != null) {
+                            goods.setParentName(parentId.getName());
+                            goods.setParentCode(parentId.getCode());
+                        }
+                        goods.setTaxRate(dto.getTaxRate());
+                        goods.setAppKey(appKey);
+                        //写入多计量、辅单位、换算比例与价格
+                        HycGoodsUomUtils.enrichGoodsFromHycDto(goods, dto);
+
+                        if (dto.getId() != null && map_otherId_id.containsKey(dto.getId())) {
+                            goods.setId(map_otherId_id.get(dto.getId()));
+                        }
+                        list_goods.add(goods);
+                    }
+                    pageNo++;
+                } while (pageNo <= totalPage && pageNo <= maxPages);
+
+                if (!list_goods.isEmpty()) {
+                    goodsService.saveOrUpdateBatch(list_goods);
                 }
-
-
+                return Result.success();
             } else {
                 System.out.println("刷新token失败：");
                 return result_token;

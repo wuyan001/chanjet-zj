@@ -12,10 +12,17 @@ import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import dayjs from "dayjs";
 
-const { toDetail } = useDetail();
+const { toDetail, router } = useDetail();
 
-const { columns, onSearch, loading, list_data, pagination, form } =
-  useOrderHook();
+const {
+  columns,
+  onSearch,
+  loading,
+  list_data,
+  pagination,
+  form,
+  canManualCreate
+} = useOrderHook();
 const ref_table = ref();
 
 const ref_from = ref();
@@ -43,6 +50,9 @@ const resetForm = formRef => {
   onSearch();
 };
 
+const gotoCreateOrder = () => {
+  router.push("/task/sale/create");
+};
 const gotoDetail = row => {
   //跳转到详单
   //"/task/salecomponets/orderitem/:orderId",
@@ -387,6 +397,19 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
                 <el-option label="未同步" :value="0" />
               </el-select>
             </el-form-item>
+            <el-form-item prop="documentOrigin">
+              <span style="font-size: 13px">单据来源:&ensp;&ensp;</span>
+              <el-select
+                v-model="form.documentOrigin"
+                style="width: 115px"
+                size="small"
+              >
+                <el-option label="全部" value="" />
+                <el-option label="好业财同步" value="HYC_PULL" />
+                <el-option label="Web手工" value="MANUAL_WEB" />
+                <el-option label="移动端" value="MANUAL_ANDROID" />
+              </el-select>
+            </el-form-item>
 
             <div class="flex mt-2">
               <el-form-item>
@@ -401,6 +424,13 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
                   >重置</el-button
                 >
               </el-form-item>
+              <el-button
+                v-if="canManualCreate"
+                type="success"
+                size="small"
+                @click="gotoCreateOrder"
+                >新增销售订单
+              </el-button>
               <el-button type="primary" size="small" @click="onSearch(true)"
                 >远程同步
               </el-button>
