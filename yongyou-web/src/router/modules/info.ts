@@ -20,6 +20,16 @@ export default {
       }
     },
     {
+      path: "/info/warehouse/list",
+      name: "WarehouseList",
+      component: () => import("@/views/info/warehouse/list.vue"),
+      meta: {
+        title: "仓库列表",
+        icon: "ep:document-remove",
+        roles: [RoleTags.ADMIN]
+      }
+    },
+    {
       path: "/info/goodscategory/list",
       name: "GoodsCategoryList",
       component: () => import("@/views/info/goodscategory/list.vue"),

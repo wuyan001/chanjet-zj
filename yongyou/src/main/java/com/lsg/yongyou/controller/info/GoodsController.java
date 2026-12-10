@@ -15,6 +15,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
 @RestController
 @RequestMapping("/goods")
 public class GoodsController {
@@ -45,6 +50,38 @@ public class GoodsController {
                 .eq(Goods::getAppKey, appkey);
         Page<Goods> page = goodsService.page(new Page<>(currentPage, pageSize), queryWrapper);
         return Result.success(page);
+    }
+
+    @GetMapping("/listByName")
+    public Result listByName(String goodsName){
+        String appkey = LansTools.getUser().getAppkey();
+        LambdaQueryWrapper<Goods> queryWrapper = new LambdaQueryWrapper<Goods>()
+                .eq(Goods::getAppKey, appkey)
+                .like(Goods::getName, goodsName);
+        return Result.success(goodsService.list(queryWrapper));
+    }
+
+    /**
+     * 根据货品编码批量查询货品(编辑单据时补全单位/换算率等)
+     */
+    @GetMapping("/listByCodes")
+    public Result listByCodes(String codes) {
+        if (codes == null || codes.trim().isEmpty()) {
+            return Result.success(Collections.emptyList());
+        }
+        List<String> list_codes = Arrays.stream(codes.split(","))
+                .map(String::trim)
+                .filter(code -> !code.isEmpty())
+                .distinct()
+                .collect(Collectors.toList());
+        if (list_codes.isEmpty()) {
+            return Result.success(Collections.emptyList());
+        }
+        String appkey = LansTools.getUser().getAppkey();
+        return Result.success(goodsService.lambdaQuery()
+                .eq(Goods::getAppKey, appkey)
+                .in(Goods::getCode, list_codes)
+                .list());
     }
 }
 

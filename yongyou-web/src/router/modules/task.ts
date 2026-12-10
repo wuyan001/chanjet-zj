@@ -33,6 +33,18 @@ export default {
       }
     },
     {
+      path: "/task/newsale/:orderId",
+      name: "SaleOrder",
+      component: () => import("@/views/task/newsale/saleorder.vue"),
+      meta: {
+        title: "新建销售单",
+        showLink: false,
+        icon: "ep:document-remove",
+        activePath: "/task/sale",
+        roles: [RoleTags.ADMIN]
+      }
+    },
+    {
       path: "/task/goodsdetail",
       name: "GoodsDetail",
       component: () => import("@/views/task/salecomponets/goodsdetail.vue"),

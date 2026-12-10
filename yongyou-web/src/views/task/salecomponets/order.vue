@@ -54,6 +54,30 @@ const gotoDetail = row => {
     "单据"
   );
 };
+const gotoNew = row => {
+  toDetail(
+    { orderId: row.id || -1 },
+    "params",
+    "SaleOrder",
+    "/task/newsale/:orderId",
+    "单据"
+  );
+};
+//编辑: 只能编辑手工创建、未回传畅捷通且未与畅捷通同步创建销售订单的单据
+const gotoEdit = row => {
+  if (row.sourceType !== 0) {
+    return message("只有手工创建的单据才能编辑", { type: "warning" });
+  }
+  if (row.synced) {
+    return message("单据已同步到畅捷通，不能编辑", { type: "warning" });
+  }
+  if (row.cjtCreated) {
+    return message("单据已在畅捷通创建销售订单，不能编辑", {
+      type: "warning"
+    });
+  }
+  gotoNew(row);
+};
 const gotoPrint = row => {
   toDetail(
     { orderIds: row.id, itemIds: -1 },
@@ -414,11 +438,14 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
               <el-button type="primary" size="small" @click="exportFile"
                 >导出
               </el-button>
+              <el-button type="primary" size="small" @click="gotoNew"
+                >创建
+              </el-button>
             </div>
           </el-form>
         </div>
       </template>
-      <template v-slot="{ size, dynamicColumns }">
+      <template v-slot="{ dynamicColumns }">
         <pure-table
           ref="ref_table"
           :border="true"
@@ -445,6 +472,14 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
           <template #operation="{ row }">
             <el-button type="primary" link size="small" @click="gotoDetail(row)"
               >查看
+            </el-button>
+            <el-button
+              v-if="row.sourceType === 0"
+              type="primary"
+              link
+              size="small"
+              @click="gotoEdit(row)"
+              >编辑
             </el-button>
             <el-button type="primary" link size="small" @click="gotoPrint(row)"
               >打印

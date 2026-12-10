@@ -9,6 +9,7 @@ import com.lsg.yongyou.rpcclient.RpcClient;
 import com.lsg.yongyou.service.*;
 import com.lsg.yongyou.utils.DateUtils;
 import com.lsg.yongyou.utils.LansTools;
+import com.lsg.yongyou.utils.PinyinHelperUtils;
 import com.lsg.yongyou.utils.Result;
 import com.lsg.yongyou.utils.WeightCheckUtils;
 import org.springframework.beans.BeanUtils;
@@ -18,6 +19,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -137,6 +140,207 @@ public class SaleOrderController {
         return Result.success(orderSaleBean);
     }
 
+    /**
+     * 获取当天可用的手工单据编码: SO-yyyyMMdd + 3位流水号
+     */
+    @GetMapping("/nextCode")
+    public Result nextCode() {
+        return Result.success(getNextCode(LansTools.getUser().getAppkey()));
+    }
+
+    /**
+     * 生成下一个销售订单编码: SO-yyyyMMdd + 3位流水号(取当天已有编码的最大值+1)
+     */
+    private String getNextCode(String appkey) {
+        String prefix = "SO-" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+        List<OrderSaleBean> list = orderSaleService.lambdaQuery()
+                .select(OrderSaleBean::getCode)
+                .eq(OrderSaleBean::getAppKey, appkey)
+                .likeRight(OrderSaleBean::getCode, prefix)
+                .list();
+        int max = 0;
+        for (OrderSaleBean bean : list) {
+            String code = bean.getCode();
+            if (StrUtil.isEmptyIfStr(code) || code.length() <= prefix.length()) {
+                continue;
+            }
+            try {
+                max = Math.max(max, Integer.parseInt(code.substring(prefix.length())));
+            } catch (NumberFormatException e) {
+                //非标准编码直接忽略
+            }
+        }
+        return prefix + String.format("%03d", max + 1);
+    }
+
+    /**
+     * 编码在系统内是否已存在(修改时排除自身)
+     */
+    private boolean isCodeExists(String appkey, String code, Long exclude_id) {
+        LambdaQueryWrapper<OrderSaleBean> wrapper_code = new LambdaQueryWrapper<OrderSaleBean>()
+                .eq(OrderSaleBean::getAppKey, appkey)
+                .eq(OrderSaleBean::getCode, code);
+        if (exclude_id != null) {
+            wrapper_code.ne(OrderSaleBean::getId, exclude_id);
+        }
+        return orderSaleService.count(wrapper_code) > 0;
+    }
+
+    /**
+     * 新建时获取可用编码: 编码已存在(如两人同时提交)则自动顺延到下一个可用编码
+     */
+    private String getAvailableCode(String appkey, String code) {
+        if (StrUtil.isEmptyIfStr(code) || !isCodeExists(appkey, code, null)) {
+            return code;
+        }
+        for (int i = 0; i < 100; i++) {
+            String code_next = getNextCode(appkey);
+            if (!isCodeExists(appkey, code_next, null)) {
+                return code_next;
+            }
+        }
+        return code;
+    }
+
+    /**
+     * 手工创建/编辑销售订单(有 id 时修改, 没有时新增)
+     */
+    @PostMapping
+    @Transactional(rollbackFor = Exception.class)
+    public Result create(@RequestBody OrderSaleBean order) {
+        if (order == null) {
+            return Result.error("参数不能为空");
+        }
+        String appkey = LansTools.getUser().getAppkey();
+        boolean is_update = order.getId() != null;
+        OrderSaleBean old_order = null;
+        if (is_update) {
+            old_order = orderSaleService.getById(order.getId());
+            if (old_order == null) {
+                return Result.error("单据不存在:" + order.getId());
+            }
+            if (old_order.getSourceType() != null && old_order.getSourceType() != 0) {
+                return Result.error("只有手工创建的单据才能修改");
+            }
+            if (old_order.isSynced()) {
+                return Result.error("单据已同步到畅捷通, 不能修改");
+            }
+        }
+        if (StrUtil.isEmptyIfStr(order.getCode())) {
+            return Result.error("单据编码不能为空");
+        }
+        if (StrUtil.isEmptyIfStr(order.getSoldToCustCode())) {
+            return Result.error("客户不能为空");
+        }
+        if (StrUtil.isEmptyIfStr(order.getWarehouseCode())) {
+            return Result.error("仓库不能为空");
+        }
+        List<OrderItemSaleBean> list_items = order.getList_items();
+        if (list_items == null || list_items.isEmpty()) {
+            return Result.error("单据明细不能为空");
+        }
+        //单据编码不能重复(修改时排除自身); 新建时被占用则自动顺延, 防止多人同时提交撞号
+        if (is_update) {
+            if (isCodeExists(appkey, order.getCode(), order.getId())) {
+                return Result.error("单据编码已存在:" + order.getCode());
+            }
+        } else {
+            order.setCode(getAvailableCode(appkey, order.getCode()));
+        }
+        //1.校验明细, 并重新计算金额(以数量x单价为准)
+        BigDecimal bg_total_amount = BigDecimal.ZERO;
+        for (OrderItemSaleBean item : list_items) {
+            if (StrUtil.isEmptyIfStr(item.getProductCode())) {
+                return Result.error("货品不能为空");
+            }
+            if (item.getTransQty() == null || item.getTransQty().compareTo(BigDecimal.ZERO) <= 0) {
+                return Result.error("货品:" + item.getProductName() + " 数量不能为空");
+            }
+            if (item.getNetPriceWithTax() == null || item.getNetPriceWithTax().compareTo(BigDecimal.ZERO) <= 0) {
+                return Result.error("货品:" + item.getProductName() + " 单价不能为空");
+            }
+            BigDecimal bg_amount = item.getTransQty().multiply(item.getNetPriceWithTax()).setScale(2, RoundingMode.HALF_UP);
+            item.setNetAmountWithTax(bg_amount.toPlainString());
+            bg_total_amount = bg_total_amount.add(bg_amount);
+        }
+
+        //2.是否先在畅捷通创建销售订单(前端弹窗勾选)
+        boolean sync_cjt = Boolean.TRUE.equals(order.getSyncCjt());
+        Long other_key_cjt = null;
+        if (sync_cjt) {
+            if (is_update && Boolean.TRUE.equals(old_order.getCjtCreated())) {
+                return Result.error("该单据已经与畅捷通同步创建,不能重复创建");
+            }
+            //先在畅捷通创建, 创建成功后才落库本地(单据携带明细)
+            Result result_cjt = rpcClient.createSaleOrder(LansTools.getUser(), order);
+            if (result_cjt.getCode() != 200) {
+                return result_cjt;
+            }
+            other_key_cjt = result_cjt.getData() == null ? null : Long.valueOf(String.valueOf(result_cjt.getData()));
+        }
+
+        //3.保存单据
+        if (is_update) {
+            //保持原有来源与已称重数量
+            order.setSourceType(old_order.getSourceType() == null ? 0 : old_order.getSourceType());
+            order.setSynced(old_order.isSynced());
+            order.setFinishCount(old_order.getFinishCount());
+            //是否已与畅捷通同步创建: 勾选了同步则为已创建, 否则保持原值
+            order.setCjtCreated(sync_cjt ? true : old_order.getCjtCreated());
+        } else {
+            order.setId(null);
+            //0:手工创建  1:畅捷通请求(默认)
+            order.setSourceType(0);
+            order.setSynced(false);
+            order.setFinishCount(0);
+            //是否已与畅捷通同步创建
+            order.setCjtCreated(sync_cjt);
+        }
+        if (other_key_cjt != null) {
+            order.setOtherKey(other_key_cjt);
+        }
+        order.setAppKey(appkey);
+        order.setCount(list_items.size());
+        order.setNetAmountWithTax(bg_total_amount.setScale(2, RoundingMode.HALF_UP).toPlainString());
+        orderSaleService.handlerWeightCountAndPath(order, appkey);
+        orderSaleService.handlerVehicleAndDriver(order, appkey);
+        if (is_update) {
+            orderSaleService.updateById(order);
+            //明细整体重建
+            orderItemSaleService.remove(new LambdaQueryWrapper<OrderItemSaleBean>()
+                    .eq(OrderItemSaleBean::getOrderId, order.getId()));
+        } else {
+            orderSaleService.save(order);
+        }
+
+        //3.保存明细
+        SystemSettingBean systemSettingBean = systemSettingService
+                .getOneOpt(new LambdaQueryWrapper<SystemSettingBean>().eq(SystemSettingBean::getAppKey, appkey))
+                .orElse(new SystemSettingBean());
+        for (OrderItemSaleBean item : list_items) {
+            item.setId(null);
+            item.setOrderId(order.getId());
+            item.setAppKey(appkey);
+            item.setBizDate(order.getBizDate());
+            item.setSoldToCustCode(order.getSoldToCustCode());
+            item.setSoldToCustName(order.getSoldToCustName());
+            item.setPathName(order.getPathName());
+            item.setIndex2(order.getIndex2());
+            //行上没有仓库时, 取单据上的仓库
+            if (StrUtil.isEmptyIfStr(item.getWarehouseCode())) {
+                item.setWarehouseCode(order.getWarehouseCode());
+                item.setWarehouseName(order.getWarehouseName());
+            }
+            if (StrUtil.isEmptyIfStr(item.getJp()) && !StrUtil.isEmptyIfStr(item.getProductName())) {
+                item.setJp(PinyinHelperUtils.getPinYinHeadChar(item.getProductName()));
+            }
+            //处理单价与双单位标记
+            orderItemSaleService.handlerWeightPrice(item, systemSettingBean.isOpenDoubleUnit());
+            orderItemSaleService.save(item);
+        }
+        return Result.success(order);
+    }
+
 
     @GetMapping("/listGoods")
     public Result listGoods(String startDate, String endDate, String productName,String warehouseName,String pathName,String soldToCustName) {
@@ -238,6 +442,21 @@ public class SaleOrderController {
     public Result syncOrder(long orderSaleId) {
         Result result = rpcClient.pushOrder(LansTools.getUser(), orderSaleId);
         return result;
+    }
+
+    /**
+     * 手工创建的销售订单->在畅捷通创建销售订单(列表"畅捷通"列未创建时点击)
+     * 携带单据与明细一起传入, 后端会在创建前重新查询校验是否已经创建过
+     */
+    @GetMapping("/createCjt")
+    public Result createCjt(long orderSaleId) {
+        OrderSaleBean order = orderSaleService.getById(orderSaleId);
+        if (order == null) {
+            return Result.error("单据不存在:" + orderSaleId);
+        }
+        order.setList_items(orderItemSaleService.list(new LambdaQueryWrapper<OrderItemSaleBean>()
+                .eq(OrderItemSaleBean::getOrderId, orderSaleId)));
+        return rpcClient.createSaleOrder(LansTools.getUser(), order);
     }
 
 

@@ -145,6 +145,25 @@ public class OrderSaleBean implements Serializable {
     @TableField(value = "synced")
     private boolean synced;
 
+    /**
+     * 是否已与畅捷通同步创建销售订单: 0-未同步, 1-已同步(默认, 畅捷通来源单据)
+     * 手工创建的单据默认未同步
+     */
+    @TableField(value = "cjtCreated")
+    private Boolean cjtCreated;
+
+    /**
+     * 提交时是否先在畅捷通创建销售订单(不入库, 仅接口传参)
+     */
+    @TableField(exist = false)
+    private Boolean syncCjt;
+
+    /**
+     * 单据来源: 0-手工创建, 1-畅捷通请求(默认)
+     */
+    @TableField(value = "sourceType")
+    private Integer sourceType;
+
 
     @TableField(value = "pathName")
     private String pathName;

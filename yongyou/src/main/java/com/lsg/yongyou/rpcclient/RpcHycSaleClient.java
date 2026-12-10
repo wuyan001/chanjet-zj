@@ -1,7 +1,6 @@
 package com.lsg.yongyou.rpcclient;
 
 
-import cn.hutool.core.exceptions.CheckedUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
@@ -10,7 +9,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.lsg.yongyou.bean.*;
 import com.lsg.yongyou.common.OrderTransType;
-import com.lsg.yongyou.config.Constant;
 import com.lsg.yongyou.dto.*;
 import com.lsg.yongyou.service.*;
 import com.lsg.yongyou.utils.*;
@@ -27,7 +25,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -58,6 +55,8 @@ public class RpcHycSaleClient {
     OrderItemAssemblyService orderItemAssemblyService;
     @Autowired
     OrderAssemblyService orderAssemblyService;
+    @Autowired
+    WarehouseService warehouseService;
 
 //    public RpcHycSaleClient(RestClient restClient, OrderSaleService orderSaleService, OrderItemSaleService orderItemSaleService, TokenService tokenService) {
 //        this.restClient = restClient;
@@ -159,6 +158,7 @@ public class RpcHycSaleClient {
                             .eq(OrderSaleBean::getFinishCount, 0) //要删除只能是已完成数量是0的---失败的,已上传的,---进行中的---都不能删除
                             .isNull(OrderSaleBean::getSplitOrderTime)//不能查询---已拆弹的母单
                             .isNull(OrderSaleBean::getPid)//不能查询子单
+                            .eq(OrderSaleBean::getSourceType, 1)//0:手工创建,1:好业财那边请求过来的
                             .eq(OrderSaleBean::getAppKey, appKey).list();
 
                     //2.已删除的单据
@@ -1396,6 +1396,215 @@ public class RpcHycSaleClient {
         } else {
             return Result.error("没有找到父件,请联系管理员!");
         }
+    }
+
+    public Result listWarehouse(String appKey) {
+        try {
+            //1.获取token
+            Result result_token = tokenService.getToken(appKey);
+            if (result_token.getCode() == 200) {
+                Token token = (Token) result_token.getData();
+                //2.获取货品
+                String uri = "accounting/openapi/cc/warehouse/list/" + token.getBookid();
+                YYInfoParams params = new YYInfoParams();
+                ResponseEntity<String> response = restClient.post().uri(uri).accept(MediaType.APPLICATION_JSON).header("openToken", token.getToken()).header("appKey", token.getAppKey()).header("appSecret", token.getAppSecret()).header("Content-Type", "application/json").body(params).retrieve().toEntity(String.class);
+                String body = response.getBody();
+                boolean remove = warehouseService.lambdaUpdate().eq(Warehouse::getAppKey, appKey).remove();
+                if (response.getStatusCode().is2xxSuccessful()) {
+                    JSONObject jsonObject = JSON.parseObject(body);
+                    Boolean success = jsonObject.getBoolean("success");
+                    if (success) {
+                        JSONObject object_data = jsonObject.getJSONObject("data");
+                        JSONArray json_goods = object_data.getJSONArray("rows");
+                        List<HycWarehouseDto> list = JSON.parseArray(json_goods.toString(), HycWarehouseDto.class);
+                        ArrayList<Warehouse> list_warehouse = new ArrayList<>();
+                        list.forEach(dto -> {
+                            //查询本有没有此数据
+
+                            Warehouse warehouse = new Warehouse();
+                            warehouse.setOtherId(dto.getId());
+                            warehouse.setCode(dto.getCode());
+                            warehouse.setName(dto.getName());
+                            warehouse.setWarehouseCategory(dto.getWarehouseCategoryId().getName());
+                            warehouse.setAppKey(appKey);
+
+                            list_warehouse.add(warehouse);
+                        });
+                        //1.将旧的数据都删除掉---然后插入新的数据
+                        //进行存储
+                        warehouseService.saveBatch(list_warehouse);
+                        return Result.success();
+                    } else {
+                        System.out.println("保存仓库失败:：" + body);
+                        return Result.error(body);
+                    }
+                } else {
+                    System.out.println("保存仓库失败：" + body);
+                    return Result.error(body);
+                }
+
+
+            } else {
+                System.out.println("刷新token失败：");
+                return result_token;
+            }
+        } catch (Exception e) {
+            if (e.toString().contains("openToken已失效")) {
+                tokenService.getToken_rpc(appKey);
+            }
+            return Result.error(e.toString());
+        }
+
+    }
+
+    /**
+     * 与畅捷通同步创建销售订单(好业财销售订单新增)
+     * 接口文档: accounting/openapi/cc/salesorder/add/{bookid}
+     * 入参单据必须携带 list_items 明细
+     * 1)提交时: 单据还没落库(syncCjt=true), 创建成功只返回单据ID, 由调用方保存时写入 otherKey/同步标志
+     * 2)已落库的单据: 创建成功回写 otherKey/同步标志(不回写 synced, 单据后续仍可回传销货单/出库单)
+     */
+    public Result createSaleOrder(OrderSaleBean order) {
+        if (order == null) {
+            return Result.error("单据信息不能为空");
+        }
+        List<OrderItemSaleBean> list_items = order.getList_items();
+        if (list_items == null || list_items.isEmpty()) {
+            return Result.error("单据明细不能为空");
+        }
+        if (StrUtil.isEmptyIfStr(order.getSoldToCustCode())) {
+            return Result.error("客户不能为空");
+        }
+        //提交时(单据还没落库): 只推送, 不回写本地
+        boolean is_presave = Boolean.TRUE.equals(order.getSyncCjt());
+        if (!is_presave) {
+            //已落库的单据: 重新从数据库查询一次, 校验来源与状态(避免并发/重复提交)
+            OrderSaleBean order_check = order.getId() == null ? null : orderSaleService.getById(order.getId());
+            if (order_check == null) {
+                return Result.error("单据不存在:" + order.getId());
+            }
+            if (order_check.isSynced()) {
+                return Result.error("单据已经上传过,不能重复上传");
+            }
+            //只有手工创建的销售订单才能同步创建(从畅捷通请求过来的单据不能同步)
+            if (order_check.getSourceType() == null || order_check.getSourceType() != 0) {
+                return Result.error("只有手工创建的销售订单才能在畅捷通创建");
+            }
+            if (Boolean.TRUE.equals(order_check.getCjtCreated())) {
+                return Result.error("该单据已经与畅捷通同步创建,不能重复创建");
+            }
+        }
+
+        //推送到好业财
+        Result result_hyc = pushSaleOrderAdd(order, list_items);
+        if (result_hyc.getCode() != 200) {
+            return result_hyc;
+        }
+        Long otherId = result_hyc.getData() == null ? null : Long.valueOf(String.valueOf(result_hyc.getData()));
+        if (!is_presave) {
+            //已落库的单据: 回写畅捷通单据ID与同步标志
+            order.setOtherKey(otherId);
+            order.setCjtCreated(true);
+            order.setUploadTime(DateUtils.get_hms2());
+            orderSaleService.updateById(order);
+        }
+        return Result.success(otherId);
+    }
+
+    /**
+     * 构建销售订单并推送到好业财, 成功返回好业财单据ID
+     */
+    private Result pushSaleOrderAdd(OrderSaleBean order, List<OrderItemSaleBean> list_items) {
+        //1.构建单据头
+        OrderSaleAddDto dto = new OrderSaleAddDto();
+        dto.setManualFlag("PRICE_WITH_TAX");//按含税单价
+        dto.setBizDate(StrUtil.isEmptyIfStr(order.getBizDate()) ? DateUtils.get_ymd() : order.getBizDate());
+        dto.setCode(order.getCode());
+        dto.setBizTypeId(100001);//100001:普通销售  100002:直运销售
+        dto.setRedBlueFlagEnum("BLUE");
+        dto.setCustVendorCode(order.getSoldToCustCode());
+        dto.setWarehouseCode(order.getWarehouseCode());
+        dto.setExpectedDeliveryDate(order.getExpectedDeliveryDate());
+        dto.setNoteTypeEnum(getEexpenseNoteType(order.getExpenseNoteTypeEnum()));
+        dto.setComments(order.getComments());
+        //本地单据id(提交时还没落库, 此时不传)
+        if (order.getId() != null) {
+            dto.setExternalVoucherId(String.valueOf(order.getId()));
+        }
+
+        //2.构建明细, 数量为0的行跳过
+        List<OrderSaleAddDto.ItemDto> list_items_dto = new ArrayList<>();
+        for (OrderItemSaleBean item : list_items) {
+            BigDecimal quantity = item.getTransQty() == null ? BigDecimal.ZERO : item.getTransQty();
+            if (quantity.compareTo(BigDecimal.ZERO) <= 0) {
+                continue;
+            }
+            //单价优先取含税单价
+            BigDecimal price = item.getNetPriceWithTax() != null ? item.getNetPriceWithTax() : item.getPrice();
+            if (price == null) {
+                price = BigDecimal.ZERO;
+            }
+
+            OrderSaleAddDto.ItemDto itemDto = new OrderSaleAddDto.ItemDto();
+            itemDto.setProductCode(item.getProductCode());
+            itemDto.setProductName(item.getProductName());
+            itemDto.setSpec(item.getProductSpecNo());
+            itemDto.setWarehouseCode(StrUtil.isEmptyIfStr(item.getWarehouseCode()) ? order.getWarehouseCode() : item.getWarehouseCode());
+            itemDto.setQuantity(quantity);
+            itemDto.setUnit(StrUtil.isEmptyIfStr(item.getTransUomName()) ? item.getProductBaseUomName() : item.getTransUomName());
+            itemDto.setPrice(price);
+            itemDto.setAmount(quantity.multiply(price).setScale(2, RoundingMode.HALF_UP));
+            if (item.getTaxPct() != null && item.getTaxPct() > 0) {
+                itemDto.setTaxPct(item.getTaxPct());
+            }
+            itemDto.setIsFreeGift(item.getIsFreeGift() == null ? 0 : item.getIsFreeGift());
+            //双单位且浮动换算时, 回传辅数量与辅单位
+            if (item.isHasDoubleUnit() && item.isFloatRate()
+                    && item.getTrans2Qty() != null && item.getTrans2Qty().compareTo(BigDecimal.ZERO) > 0
+                    && !StrUtil.isEmptyIfStr(item.getTrans2UomName())) {
+                itemDto.setTrans2Qty(item.getTrans2Qty().toPlainString());
+                itemDto.setTrans2Uom(item.getTrans2UomName());
+            }
+            itemDto.setInventoryLotNo(item.getLotNo());
+            if (order.getId() != null) {
+                itemDto.setExternalVoucherId(String.valueOf(order.getId()));
+            }
+            if (item.getId() != null) {
+                itemDto.setExternalVoucherDetailId(String.valueOf(item.getId()));
+            }
+            list_items_dto.add(itemDto);
+        }
+        if (list_items_dto.isEmpty()) {
+            return Result.error("单据明细数量都为0,不能创建销售订单");
+        }
+        dto.setGoodsItem(list_items_dto);
+
+        System.out.println("销售订单dto::" + JSON.toJSONString(dto));
+
+        //3.发送到好业财
+        String app_key = StrUtil.isEmptyIfStr(order.getAppKey()) ? LansTools.getUser().getAppkey() : order.getAppKey();
+        Result result_token = tokenService.getToken(app_key);
+        if (result_token.getCode() != 200) {
+            return result_token;
+        }
+        Token token = (Token) result_token.getData();
+        String uri = "accounting/openapi/cc/salesorder/add/" + token.getBookid();
+        ResponseEntity<String> response = restClient.post().uri(uri).accept(MediaType.APPLICATION_JSON)
+                .header("openToken", token.getToken()).header("appKey", token.getAppKey())
+                .header("appSecret", token.getAppSecret()).header("Content-Type", "application/json")
+                .body(dto).retrieve().toEntity(String.class);
+        String body = response.getBody();
+        System.out.println("销售订单body::" + body);
+        if (!response.getStatusCode().is2xxSuccessful()) {
+            return Result.error(body);
+        }
+        JSONObject jsonObject = JSON.parseObject(body);
+        if (!Boolean.TRUE.equals(jsonObject.getBoolean("success"))) {
+            return Result.error(body);
+        }
+        JSONObject object_data = jsonObject.getJSONObject("data");
+        Long otherId = object_data == null ? null : object_data.getLong("id");
+        return Result.success(otherId);
     }
 }
 

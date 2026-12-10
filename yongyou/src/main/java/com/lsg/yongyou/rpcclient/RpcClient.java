@@ -1,9 +1,11 @@
 package com.lsg.yongyou.rpcclient;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.lsg.yongyou.bean.*;
 import com.lsg.yongyou.common.OrderTransType;
 import com.lsg.yongyou.common.UserType;
+import com.lsg.yongyou.service.OrderItemSaleService;
 import com.lsg.yongyou.service.OrderPurchaseService;
 import com.lsg.yongyou.service.OrderSaleService;
 import com.lsg.yongyou.service.UserService;
@@ -38,6 +40,8 @@ public class RpcClient {
     ExecutorService executor;
     @Autowired
     OrderSaleService orderSaleService;
+    @Autowired
+    OrderItemSaleService orderItemSaleService;
     @Autowired
     private OrderPurchaseService orderPurchaseService;
 
@@ -87,6 +91,11 @@ public class RpcClient {
 
     }
 
+
+
+
+
+
     @Transactional(isolation = Isolation.READ_UNCOMMITTED)
     public Result listOrderPurchases(String appKey) {
         User user = userService.getAdminByAppKey(appKey);
@@ -118,6 +127,15 @@ public class RpcClient {
         return switch (user.getType()) {
             case UserType.HYC -> rpcHycSaleClient.listGoods(appKey);
             case UserType.TPLUS -> rpcTPlusSaleClient.listGoods(appKey);
+            default -> Result.error("暂不支持此产品");
+        };
+    }
+
+    public Result listWarehouse(String appKey) {
+        User user = userService.getAdminByAppKey(appKey);
+        return switch (user.getType()) {
+            case UserType.HYC -> rpcHycSaleClient.listWarehouse(appKey);
+//            case UserType.TPLUS -> rpcTPlusSaleClient.listGoods(appKey);
             default -> Result.error("暂不支持此产品");
         };
     }
@@ -170,6 +188,16 @@ public class RpcClient {
         if (user.getOrderTransType() == OrderTransType.XSD_TO_XHD || user.getOrderTransType() == OrderTransType.XSD_TO_XSCHKD) {
             OrderSaleBean order = orderSaleService.getById(orderSaleId);
 
+            //手工创建且还没与畅捷通同步创建的, 先在畅捷通创建销售订单(具体创建时才区分产品类型)
+            if (order != null && user.getType() == UserType.HYC
+                    && order.getSourceType() != null && order.getSourceType() == 0
+                    && !Boolean.TRUE.equals(order.getCjtCreated())) {
+                //携带明细一起传给创建接口
+                order.setList_items(orderItemSaleService.list(new LambdaQueryWrapper<OrderItemSaleBean>()
+                        .eq(OrderItemSaleBean::getOrderId, orderSaleId)));
+                return createSaleOrder(user, order);
+            }
+
             //这里需要判断---是否已经上传过
             if (order.isSynced()) {
                 return Result.error("单据已经上传过,不能重复上传");
@@ -196,6 +224,28 @@ public class RpcClient {
         }
         //3.返回结果
         return result;
+    }
+
+    /**
+     * 与畅捷通同步创建销售订单(手工创建的单据)
+     * 入参单据必须携带 list_items 明细
+     * 具体创建时才区分产品类型: 只给好业财, 其他产品直接返回不支持
+     */
+    @Transactional(propagation = Propagation.REQUIRED, isolation = Isolation.READ_UNCOMMITTED)
+    public Result createSaleOrder(User user, OrderSaleBean order) {
+        if (user == null) {
+            return Result.error("用户信息不能为空");
+        }
+        if (order == null) {
+            return Result.error("单据信息不能为空");
+        }
+        if (order.getList_items() == null || order.getList_items().isEmpty()) {
+            return Result.error("单据明细不能为空");
+        }
+        return switch (user.getType()) {
+            case UserType.HYC -> rpcHycSaleClient.createSaleOrder(order);
+            default -> Result.error("暂不支持此产品");
+        };
     }
 
     @Transactional(propagation = Propagation.REQUIRED, isolation = Isolation.READ_UNCOMMITTED)

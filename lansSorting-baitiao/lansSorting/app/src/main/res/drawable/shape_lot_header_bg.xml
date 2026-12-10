@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--批次面板: 区块标题条背景(比列表略亮的深灰 + 圆角)-->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-
-    <solid android:color="#1F1F1F" />
-    <corners android:radius="@dimen/dp_6" />
-</shape>

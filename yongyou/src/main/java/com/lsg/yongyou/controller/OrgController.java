@@ -249,4 +249,10 @@ public class OrgController {
         List<CustomerOrg> list = customerOrgService.list(new LambdaQueryWrapper<CustomerOrg>().eq(CustomerOrg::getPathId, pathId));
         return Result.success(list);
     }
+    @GetMapping("list2")
+    public Result list2(){
+        String appkey = LansTools.getUser().getAppkey();
+        LambdaQueryWrapper<CustomerOrg> wrapper = new LambdaQueryWrapper<CustomerOrg>().eq(CustomerOrg::getAppkey, appkey);
+        return Result.success(customerOrgService.list(wrapper));
+    }
 }

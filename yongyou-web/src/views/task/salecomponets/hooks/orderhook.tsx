@@ -1,6 +1,7 @@
 import { onMounted, reactive, ref } from "vue";
 import type { PaginationProps } from "@pureadmin/table";
 import dayjs from "dayjs";
+import { ElMessageBox } from "element-plus";
 import { http } from "@/utils/http";
 import { message } from "@/utils/message";
 
@@ -42,6 +43,39 @@ export function useOrderHook() {
       label: "品种数",
       prop: "count",
       width: 90
+    },
+    {
+      label: "来源",
+      prop: "sourceType",
+      width: 100,
+      align: "left",
+      //0:手工创建  其余:畅捷通(好业财)请求
+      formatter: row => (row.sourceType === 0 ? "手工创建" : "畅捷通")
+    },
+    {
+      label: "畅捷通",
+      prop: "cjtCreated",
+      width: 110,
+      align: "left",
+      //是否已在好业财创建销售订单: 未创建时可点击创建
+      cellRenderer: ({ row }) => {
+        if (row.cjtCreated) {
+          return <span>已创建</span>;
+        }
+        if (row.sourceType !== 0) {
+          return <span>未创建</span>;
+        }
+        return (
+          <el-button
+            type="primary"
+            link
+            size="small"
+            onClick={() => createCjt(row)}
+          >
+            未创建
+          </el-button>
+        );
+      }
     },
     // {
     //   label: "非标品",
@@ -145,7 +179,7 @@ export function useOrderHook() {
     // },
     {
       label: "操作",
-      width: 100,
+      width: 170,
       slot: "operation"
     }
   ];
@@ -216,6 +250,36 @@ export function useOrderHook() {
     loading.value = false;
   };
 
+  //在畅捷通创建销售订单(列表"畅捷通"列点击)
+  const createCjt = async (row: any) => {
+    try {
+      await ElMessageBox.confirm(
+        `确定要为此单据 ${row.code} 在畅捷通创建销售订单吗？`,
+        "创建确认",
+        {
+          confirmButtonText: "确定创建",
+          cancelButtonText: "取消",
+          type: "warning"
+        }
+      );
+    } catch {
+      //取消
+      return;
+    }
+    loading.value = true;
+    try {
+      const res = await http.get<any, any>("/ordersale/createCjt", {
+        params: { orderSaleId: row.id }
+      });
+      row.cjtCreated = true;
+      message(`已在畅捷通创建销售订单,单据id:${res.data}`, { type: "success" });
+    } catch {
+      //失败(含已创建)时刷新列表, 同步最新状态
+      onSearch();
+    } finally {
+      loading.value = false;
+    }
+  };
   let lastClickTime = 0;
   function syncOrder(row): any {
     if (Date.now() - lastClickTime < 1000) {
@@ -233,11 +297,22 @@ export function useOrderHook() {
       })
       .then(res => {
         if (res.code == 200) {
-          row.synced = true;
-          message(res.data, { type: "success" });
+          //手工创建的单据: 已与畅捷通同步创建销售订单
+          if (row.sourceType === 0) {
+            row.cjtCreated = true;
+            message(`已与畅捷通同步创建销售订单,单据id:${res.data}`, {
+              type: "success"
+            });
+          } else {
+            row.synced = true;
+            message(res.data, { type: "success" });
+          }
         } else {
           message(res.msg, { type: "error" });
         }
+      })
+      .catch(() => {
+        //请求拦截器已提示错误信息
       })
       .finally(() => {
         loading.value = false;
