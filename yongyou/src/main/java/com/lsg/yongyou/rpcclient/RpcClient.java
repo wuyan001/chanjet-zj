@@ -4,6 +4,7 @@ package com.lsg.yongyou.rpcclient;
 import com.lsg.yongyou.bean.*;
 import com.lsg.yongyou.common.OrderTransType;
 import com.lsg.yongyou.common.UserType;
+import com.lsg.yongyou.dto.CreateSaleOrderRequest;
 import com.lsg.yongyou.service.OrderPurchaseService;
 import com.lsg.yongyou.service.OrderSaleService;
 import com.lsg.yongyou.service.UserService;
@@ -153,6 +154,19 @@ public class RpcClient {
         return switch (user.getType()) {
             case UserType.HYC -> rpcHycSaleClient.listGoodsCategory(appKey);
             default -> Result.error("暂不支持此产品");
+        };
+    }
+
+    /**
+     * 手工创建销售订单（严格限定仅好业财产品支持）
+     */
+    public Result createSaleOrder(User user, CreateSaleOrderRequest req) {
+        if (user == null) {
+            return Result.error("未获取到登录用户信息");
+        }
+        return switch (user.getType()) {
+            case UserType.HYC -> rpcHycSaleClient.createSaleOrder(user.getAppkey(), req);
+            default -> Result.error("当前产品暂不支持手工创建销售订单");
         };
     }
 

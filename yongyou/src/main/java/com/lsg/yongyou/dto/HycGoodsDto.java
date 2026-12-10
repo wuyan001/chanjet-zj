@@ -51,6 +51,15 @@ public class HycGoodsDto {
     /** 辅助单位是否为浮动换算 */
     private Boolean auxUomIsFloating;
 
+    /** 是否浮动换算（开放平台商品列表接口字段名） */
+    private Boolean isFloating;
+
+    /** 辅计量单位信息 */
+    private UomId auxUomId;
+
+    /** 辅计量1换算率 */
+    private BigDecimal auxUomConversionRate;
+
     /** 基础单位是否为包装单位 */
     private Boolean baseUomIsPkg;
 
@@ -58,10 +67,10 @@ public class HycGoodsDto {
     private BigDecimal baseUomRetailPrice;
 
     /** 平均成本价 */
-    private Double avgCostPrice;
+    private BigDecimal avgCostPrice;
 
     /** 最后销售价 */
-    private Integer lastSalePrice;
+    private BigDecimal lastSalePrice;
 
     /** 是否可销售 */
     private Boolean isSalable;
@@ -105,8 +114,8 @@ public class HycGoodsDto {
     /** 产品状态（启用/禁用） */
     private StatusEnum statusEnum;
 
-    /** 产品单位组列表 */
-    private List<Object> productUomGroup;
+    /** 产品单位组（兼容开放平台返回单对象或数组） */
+    private Object productUomGroup;
 
     /** 采购单位 */
     private PurchaseUomId purchaseUomId;
@@ -306,13 +315,37 @@ public class HycGoodsDto {
 
     public static class PriceBaseComp {
         /** 最后销售价 */
-        private Integer lastSalePrice;
+        private BigDecimal lastSalePrice;
+
+        /** 最近进价 */
+        private BigDecimal lastPurchasePrice;
 
         /** 零售价 */
-        private Double retailPrice;
+        private BigDecimal retailPrice;
+
+        /** 基准批发价 */
+        private BigDecimal stdWholesalePrice;
+
+        /** 基准进价 */
+        private BigDecimal stdPurchasePrice;
 
         /** 计量单位信息 */
         private UomId uomId;
+    }
+
+    /**
+     * 其他计量单位组（productUomGroup 元素结构）
+     */
+    @Data
+    public static class ProductUomGroupItem {
+        /** 其他计量单位 */
+        private UomId fromUomId;
+        /** 换算率 */
+        private BigDecimal conversionRate;
+        /** 是否包装单位 */
+        private Boolean isPkgUom;
+        /** 换算目标单位 */
+        private UomId toUomId;
     }
 
     /**

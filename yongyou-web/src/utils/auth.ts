@@ -17,6 +17,7 @@ export interface DataInfo<T> {
   nickname?: string;
   appName2?: string;
   orderTransType?: number;
+  userType?: number;
   /** 当前登录用户的角色 */
   roles?: Array<string>;
   /** 当前登录用户的按钮级别权限 */
@@ -49,7 +50,8 @@ export function getToken(): DataInfo<number> {
  */
 export function setToken(data: DataInfo<Date>) {
   let expires = 0;
-  const { accessToken, refreshToken, appName2, orderTransType } = data;
+  const { accessToken, refreshToken, appName2, orderTransType, userType } =
+    data;
   const { isRemembered, loginDay } = useUserStoreHook();
   expires = new Date(data.expires).getTime(); // 如果后端直接设置时间戳，将此处代码改为expires = data.expires，然后把上面的DataInfo<Date>改成DataInfo<number>即可
   const cookieString = JSON.stringify({ accessToken, expires, refreshToken });
@@ -77,9 +79,10 @@ export function setToken(data: DataInfo<Date>) {
     userStore.SET_NICKNAME(nickname);
     userStore.SET_ROLES(roles);
     userStore.SET_PERMS(permissions);
-    // 同步 orderTransType、appName2 到 store，避免内存中的值与 localStorage 不一致
+    // 同步 orderTransType、appName2、userType 到 store，避免内存中的值与 localStorage 不一致
     userStore.SET_APPNAME2(appName2);
     userStore.SET_ORDERTRANSTYPE(orderTransType);
+    userStore.SET_USERTYPE(userType);
     storageLocal().setItem(userKey, {
       refreshToken,
       expires,
@@ -92,6 +95,8 @@ export function setToken(data: DataInfo<Date>) {
       orderTransType:
         orderTransType ??
         storageLocal().getItem<DataInfo<number>>(userKey)?.orderTransType,
+      userType:
+        userType ?? storageLocal().getItem<DataInfo<number>>(userKey)?.userType,
       roles,
       permissions
     });
