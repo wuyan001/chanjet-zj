@@ -5,11 +5,9 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.lsg.yongyou.dto.GoodsUomOption;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 /**
  * 
@@ -107,61 +105,6 @@ public class Goods {
      */
     @TableField(value = "taxRate")
     private BigDecimal taxRate;
-
-    /**
-     * 是否启用多计量(好业财)
-     */
-    @TableField(value = "isMultiUomEnabled")
-    @JsonProperty("isMultiUomEnabled")
-    private Boolean isMultiUomEnabled;
-
-    /**
-     * 辅单位是否浮动换算(好业财)
-     */
-    @TableField(value = "auxUomIsFloating")
-    private Boolean auxUomIsFloating;
-
-    /**
-     * 辅计量单位ID(好业财)
-     */
-    @TableField(value = "auxUomId")
-    private Long auxUomId;
-
-    /**
-     * 辅计量单位名称(好业财)
-     */
-    @TableField(value = "auxUomName")
-    private String auxUomName;
-
-    /**
-     * 默认销售计量单位名称(好业财)
-     */
-    @TableField(value = "salesUomName")
-    private String salesUomName;
-
-    /**
-     * 辅单位相对主单位换算比例(1辅=N主)
-     */
-    @TableField(value = "conversionRate")
-    private BigDecimal conversionRate;
-
-    /**
-     * 辅计量单位零售价(好业财)
-     */
-    @TableField(value = "auxUomRetailPrice")
-    private BigDecimal auxUomRetailPrice;
-
-    /**
-     * 多计量单位与换算配置JSON(好业财)
-     */
-    @TableField(value = "uomGroupJson")
-    private String uomGroupJson;
-
-    /**
-     * 货品可选单位列表（供 Web/Android 建单直接消费）
-     */
-    @TableField(exist = false)
-    private List<GoodsUomOption> uomOptions;
 
 
     @TableField(value = "appKey")

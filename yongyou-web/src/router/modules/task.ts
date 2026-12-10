@@ -21,18 +21,6 @@ export default {
       }
     },
     {
-      path: "/task/sale/create",
-      name: "SaleOrderCreate",
-      component: () => import("@/views/task/salecomponets/createorder.vue"),
-      meta: {
-        title: "新增销售订单",
-        showLink: false,
-        icon: "ep:document-add",
-        activePath: "/task/sale",
-        roles: [RoleTags.ADMIN]
-      }
-    },
-    {
       path: "/task/saleitem/:orderId",
       name: "OrderItem",
       component: () => import("@/views/task/salecomponets/orderitem.vue"),

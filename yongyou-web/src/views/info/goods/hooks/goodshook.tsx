@@ -40,48 +40,18 @@ export function useHook() {
     },
     {
       label: "主计量",
-      width: 100,
+      width: 120,
       prop: "baseUomName"
-    },
-    {
-      label: "多计量",
-      width: 90,
-      prop: "isMultiUomEnabled",
-      formatter: row => {
-        if (!row.isMultiUomEnabled) return "否";
-        return row.auxUomIsFloating ? "是(浮动)" : "是(固定)";
-      }
-    },
-    {
-      label: "辅计量",
-      width: 100,
-      prop: "auxUomName"
-    },
-    {
-      label: "换算比例",
-      width: 140,
-      prop: "conversionRate",
-      formatter: row => {
-        if (row.isMultiUomEnabled && row.auxUomName && row.conversionRate) {
-          return `1${row.auxUomName}=${row.conversionRate}${row.baseUomName || ""}`;
-        }
-        return "";
-      }
     },
     {
       prop: "defaultWarehouseName",
       label: "默认仓库",
-      width: 140
+      width: 160
     },
     {
       prop: "baseUomRetailPrice",
       label: "主计量零售价",
-      width: 130
-    },
-    {
-      prop: "auxUomRetailPrice",
-      label: "辅计量零售价",
-      width: 130
+      width: 160
     },
     {
       prop: "lotCtrlEnabled",

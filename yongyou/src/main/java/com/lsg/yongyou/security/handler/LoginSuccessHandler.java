@@ -44,7 +44,6 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
         data.put("refreshToken", refreshToken);
         data.put("expires", System.currentTimeMillis() + Constant.token_expires_time); //token的过期时间--12小时后
         data.put("orderTransType",user.getOrderTransType());//单据转换类型
-        data.put("userType", user.getType());//产品类型 1:好业财 2:T+
         log.info("登录成功 {}", user.getUsername());
 
         response.getWriter().write(Result.okJSON(data));

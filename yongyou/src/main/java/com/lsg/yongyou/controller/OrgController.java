@@ -249,26 +249,4 @@ public class OrgController {
         List<CustomerOrg> list = customerOrgService.list(new LambdaQueryWrapper<CustomerOrg>().eq(CustomerOrg::getPathId, pathId));
         return Result.success(list);
     }
-
-    /**
-     * 按关键字搜索客户（供 Web 端和 Android 端手工建单选客户使用）
-     */
-    @GetMapping("search")
-    public Result search(@RequestParam(required = false) String keyword,
-                         @RequestParam(defaultValue = "50") int limit) {
-        String appkey = LansTools.getUser().getAppkey();
-        int safeLimit = Math.min(Math.max(limit, 1), 200);
-        LambdaQueryWrapper<CustomerOrg> queryWrapper = new LambdaQueryWrapper<CustomerOrg>()
-                .eq(CustomerOrg::getAppkey, appkey)
-                .and(w -> w.ne(CustomerOrg::getPartnerTypeName, "供应商")
-                        .or().isNull(CustomerOrg::getPartnerTypeName))
-                .orderByAsc(CustomerOrg::getCode);
-        if (!StrUtil.isEmptyIfStr(keyword)) {
-            String kw = keyword.trim();
-            queryWrapper.and(w -> w.like(CustomerOrg::getName, kw)
-                    .or().like(CustomerOrg::getCode, kw));
-        }
-        Page<CustomerOrg> page = customerOrgService.page(new Page<>(1, safeLimit), queryWrapper);
-        return Result.success(page.getRecords());
-    }
 }

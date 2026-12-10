@@ -180,18 +180,6 @@ public class OrderSaleBean implements Serializable {
     @TableField(value = "pid")
     private Long pid;
 
-    /**
-     * 单据来源：HYC_PULL / MANUAL_WEB / MANUAL_ANDROID
-     */
-    @TableField(value = "documentOrigin")
-    private String documentOrigin;
-
-    /**
-     * 客户端幂等请求ID
-     */
-    @TableField(value = "clientRequestId")
-    private String clientRequestId;
-
     @TableField(exist = false)
     private List<OrderItemSaleBean>list_items;
 
