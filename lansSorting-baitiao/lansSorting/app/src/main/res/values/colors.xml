@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_201">#43e1e9</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="teal_lighter_gradient6">#ffba00</color>
+
+    <color name="teal_lighter_gradient7">#f7f7f7</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="yellow2">#fb9e13</color>
+    <color name="yellow2_light">#FCC469</color>
+    <color name="yellow3">#c5b955</color>
+
+
+<!--    <color name="tool_bar">#333244</color>-->
+<!--    <color name="tool_bar">#4D84BA</color>-->
+    <color name="tool_bar">#000000</color>
+    <color name="tool_bar2">#70A2D3</color>
+    <color name="white_text_color">#F0F0F0</color>
+    <color name="waiting_dialog">#D0D0D0</color>
+    <color name="pb">#008577</color>
+    <color name="transparent">#00000000</color><!--透明色 -->
+    <!--=======================================-->
+    <!-- Red -->
+    <color name="red_lighter">#FFEBEE</color>
+    <color name="red_light">#FFCDD2</color>
+    <color name="red">#F44336</color>
+    <color name="red_dark">#D32F2F</color>
+    <color name="red_darker">#B71C1C</color>
+    <color name="red_lighter_gradient1">#FFEBEE</color>
+    <color name="red_lighter_gradient2">#FFCDD2</color>
+    <color name="red_lighter_gradient3">#EF9A9A</color>
+
+    <!-- Pink -->
+    <color name="pink_lighter">#FCE4EC</color>
+    <color name="pink_light">#F8BBD0</color>
+    <color name="pink">#E91E63</color>
+    <color name="pink_dark">#C2185B</color>
+    <color name="pink_darker">#880E4F</color>
+    <color name="pink_lighter_gradient1">#FCE4EC</color>
+    <color name="pink_lighter_gradient2">#F8BBD0</color>
+    <color name="pink_lighter_gradient3">#F48FB1</color>
+
+    <!-- Purple -->
+    <color name="purple_lighter">#F3E5F5</color>
+    <color name="purple_light">#E1BEE7</color>
+    <color name="purple">#9C27B0</color>
+    <color name="purple_dark">#7B1FA2</color>
+    <color name="purple_darker">#4A148C</color>
+    <color name="purple_lighter_gradient1">#F3E5F5</color>
+    <color name="purple_lighter_gradient2">#E1BEE7</color>
+    <color name="purple_lighter_gradient3">#CE93D8</color>
+
+    <!-- Deep Purple -->
+    <color name="deep_purple_lighter">#EDE7F6</color>
+    <color name="deep_purple_light">#D1C4E9</color>
+    <color name="deep_purple">#673AB7</color>
+    <color name="deep_purple_dark">#512DA8</color>
+    <color name="deep_purple_darker">#311B92</color>
+    <color name="deep_purple_lighter_gradient1">#EDE7F6</color>
+    <color name="deep_purple_lighter_gradient2">#D1C4E9</color>
+    <color name="deep_purple_lighter_gradient3">#B39DDB</color>
+
+    <!-- Indigo -->
+    <color name="indigo_lighter">#E8EAF6</color>
+    <color name="indigo_light">#C5CAE9</color>
+    <color name="indigo">#3F51B5</color>
+    <color name="indigo_dark">#303F9F</color>
+    <color name="indigo_darker">#1A237E</color>
+    <color name="indigo_lighter_gradient1">#E8EAF6</color>
+    <color name="indigo_lighter_gradient2">#C5CAE9</color>
+    <color name="indigo_lighter_gradient3">#9FA8DA</color>
+
+    <!-- Blue -->
+    <color name="blue_lighter">#E3F2FD</color>
+    <color name="blue_light">#BBDEFB</color>
+    <color name="blue">#2196F3</color>
+    <color name="blue_dark">#1976D2</color>
+    <color name="blue_lighter_gradient1">#E3F2FD</color>
+    <color name="blue_lighter_gradient2">#BBDEFB</color>
+    <color name="blue_lighter_gradient3">#90CAF9</color>
+
+    <!-- Light Blue -->
+    <color name="light_blue_lighter">#E1F5FE</color>
+    <color name="light_blue_light">#B3E5FC</color>
+    <color name="light_blue">#03A9F4</color>
+    <color name="light_blue_dark">#0288D1</color>
+    <color name="light_blue_darker">#01579B</color>
+    <color name="light_blue_lighter_gradient1">#E1F5FE</color>
+    <color name="light_blue_lighter_gradient2">#B3E5FC</color>
+    <color name="light_blue_lighter_gradient3">#81D4FA</color>
+    <color name="light_blue_lighter_gradient4">#24395f</color>
+
+    <!-- Cyan -->
+    <color name="cyan_lighter">#E0F7FA</color>
+    <color name="cyan_light">#B2EBF2</color>
+    <color name="cyan">#00BCD4</color>
+    <color name="cyan_dark">#0097A7</color>
+    <color name="cyan_darker">#006064</color>
+    <color name="cyan_lighter_gradient1">#E0F7FA</color>
+    <color name="cyan_lighter_gradient2">#B2EBF2</color>
+    <color name="cyan_lighter_gradient3">#80DEEA</color>
+    <color name="cyan_lighter_gradient4">#f5f5f5</color>
+
+    <!-- Teal -->
+    <color name="teal_lighter">#E0F2F1</color>
+    <color name="teal_light">#B2DFDB</color>
+    <color name="teal">#009688</color>
+    <color name="teal_dark">#00796B</color>
+    <color name="teal_darker">#004D40</color>
+    <color name="teal_lighter_gradient1">#E0F2F1</color>
+    <color name="teal_lighter_gradient2">#B2DFDB</color>
+    <color name="teal_lighter_gradient3">#80CBC4</color>
+    <color name="teal_lighter_gradient4">#5F9EA0</color>
+    <color name="teal_lighter_gradient5">#8A9FAA</color>
+
+    <!-- Green -->
+    <color name="green_lighter">#E8F5E9</color>
+    <color name="green_light">#C8E6C9</color>
+    <color name="green">#4CAF50</color>
+    <color name="green2">#b0cf33</color>
+    <color name="green_dark">#388E3C</color>
+    <color name="green_darker">#1B5E20</color>
+    <color name="green_lighter_gradient1">#E8F5E9</color>
+    <color name="green_lighter_gradient2">#C8E6C9</color>
+    <color name="green_lighter_gradient3">#A5D6A7</color>
+
+    <!-- Light Green -->
+    <color name="light_green_lighter">#F1F8E9</color>
+    <color name="light_green_light">#DCEDC8</color>
+    <color name="light_green">#8BC34A</color>
+    <color name="light_green_dark">#689F38</color>
+    <color name="light_green_bg">#88de9c</color>
+    <color name="light_green_darker">#33691E</color>
+    <color name="light_green_lighter_gradient1">#F1F8E9</color>
+    <color name="light_green_lighter_gradient2">#DCEDC8</color>
+    <color name="light_green_lighter_gradient3">#C5E1A5</color>
+
+    <!-- Lime -->
+    <color name="lime_lighter">#F9FBE7</color>
+    <color name="lime_light">#F0F4C3</color>
+    <color name="lime">#CDDC39</color>
+    <color name="lime2">#e9de52</color>
+    <color name="lime_dark">#AFB42B</color>
+    <color name="lime_darker">#6B7C00</color>
+    <color name="lime_lighter_gradient1">#F9FBE7</color>
+    <color name="lime_lighter_gradient2">#F0F4C3</color>
+    <color name="lime_lighter_gradient3">#E6EE9C</color>
+
+    <!-- Yellow -->
+    <color name="yellow_lighter">#FFFDE7</color>
+    <color name="yellow_light">#FFF9C4</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="yellow_dark">#FBC02D</color>
+    <color name="yellow_dark2">#c7b31a</color>
+    <color name="yellow_darker">#F57F17</color>
+    <color name="yellow_lighter_gradient1">#FFFDE7</color>
+    <color name="yellow_lighter_gradient2">#FFF9C4</color>
+    <color name="yellow_lighter_gradient3">#FFF176</color>
+
+    <!-- Amber -->
+    <color name="amber_lighter">#FFF8E1</color>
+    <color name="amber_light">#FFECB3</color>
+    <color name="amber">#FFC107</color>
+    <color name="amber_dark">#FFA000</color>
+    <color name="amber_darker">#FF6F00</color>
+    <color name="amber_lighter_gradient1">#FFF8E1</color>
+    <color name="amber_lighter_gradient2">#FFECB3</color>
+    <color name="amber_lighter_gradient3">#FFD54F</color>
+
+    <!-- Orange -->
+    <color name="orange_lighter">#FFF3E0</color>
+    <color name="orange_light">#FFE0B2</color>
+    <color name="orange">#FF9800</color>
+    <color name="orange_dark">#F57C00</color>
+    <color name="orange_darker">#E65100</color>
+    <color name="orange_lighter_gradient1">#FFF3E0</color>
+    <color name="orange_lighter_gradient2">#FFE0B2</color>
+    <color name="orange_lighter_gradient3">#FFB74D</color>
+
+    <!-- Deep Orange -->
+    <color name="deep_orange_lighter">#FBE9A7</color>
+    <color name="deep_orange_light">#FFCCBC</color>
+    <color name="deep_orange">#FF5722</color>
+    <color name="deep_orange_dark">#E64A19</color>
+    <color name="deep_orange_darker">#BF360C</color>
+    <color name="deep_orange_lighter_gradient1">#FBE9A7</color>
+    <color name="deep_orange_lighter_gradient2">#FFCCBC</color>
+    <color name="deep_orange_lighter_gradient3">#FF8A65</color>
+
+    <!-- Brown -->
+    <color name="brown_lighter">#EFEBE9</color>
+    <color name="brown_light">#D7CCC8</color>
+    <color name="brown">#795548</color>
+    <color name="brown_dark">#5D4037</color>
+    <color name="brown_darker">#3E2723</color>
+    <color name="brown_lighter_gradient1">#EFEBE9</color>
+    <color name="brown_lighter_gradient2">#D7CCC8</color>
+    <color name="brown_lighter_gradient3">#A1887F</color>
+
+    <!-- Grey -->
+    <color name="grey_lighter">#FAFAFA</color>
+    <color name="grey_light">#F5F5F5</color>
+    <color name="grey">#9E9E9E</color>
+    <color name="grey4">#CAC8C8</color>
+    <color name="grey2">#EEEEEE</color>
+    <color name="grey3">#ededed</color>
+    <color name="grey_line">#E0E0E0</color>
+    <color name="grey_dark">#616161</color>
+    <color name="grey_dark2">#757474</color>
+    <color name="grey_darker">#424242</color>
+    <color name="grey_lighter_gradient1">#FAFAFA</color>
+    <color name="grey_lighter_gradient2">#F5F5F5</color>
+    <color name="grey_lighter_gradient3">#BDBDBD</color>
+
+    <!-- Blue Grey -->
+    <color name="blue_grey_lighter">#ECEFF1</color>
+    <color name="blue_grey_light">#CFD8DC</color>
+    <color name="blue_grey">#607D8B</color>
+    <color name="blue_grey_dark">#455A64</color>
+    <color name="blue_grey_darker">#263238</color>
+    <color name="blue_grey_lighter_gradient1">#ECEFF1</color>
+    <color name="blue_grey_lighter_gradient2">#CFD8DC</color>
+    <color name="blue_grey_lighter_gradient3">#78909C</color>
+
+
+<!-- blue   -->
+
+
+</resources>

@@ -1,0 +1,1523 @@
+# compiler: R8
+# compiler_version: 2.2.71
+# pg_map_id: 4ee33dc
+# common_typos_disable
+android_serialport_api.SerialPort -> android_serialport_api.SerialPort:
+    1:1:void <clinit>():86:86 -> <clinit>
+    1:29:void <init>(java.io.File,int,int):42:70 -> <init>
+    30:32:void <init>(java.io.File,int,int):65:67 -> <init>
+    33:38:void <init>(java.io.File,int,int):54:59 -> <init>
+    1:1:java.io.InputStream getInputStream():75:75 -> getInputStream
+    1:1:java.io.OutputStream getOutputStream():79:79 -> getOutputStream
+android_serialport_api.SerialPortFinder -> android_serialport_api.SerialPortFinder:
+    1:33:void <init>():28:60 -> <init>
+    1:18:java.lang.String[] getAllDevices():83:100 -> getAllDevices
+    1:17:java.lang.String[] getAllDevicesPath():104:120 -> getAllDevicesPath
+    1:17:java.util.Vector getDrivers():63:79 -> getDrivers
+android_serialport_api.SerialPortFinder$Driver -> android_serialport_api.SerialPortFinder$Driver:
+    1:7:void <init>(android_serialport_api.SerialPortFinder,java.lang.String,java.lang.String):31:37 -> <init>
+    8:9:void <init>(android_serialport_api.SerialPortFinder,java.lang.String,java.lang.String):32:33 -> <init>
+    1:13:java.util.Vector getDevices():39:51 -> getDevices
+    1:1:java.lang.String getName():54:54 -> getName
+cn.wch.uartlib.WCHUARTManager -> cn.wch.uartlib.WCHUARTManager:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.a -> cn.wch.uartlib.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.b.a.a -> cn.wch.uartlib.b.a.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.b.a.a$a -> cn.wch.uartlib.b.a.a$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.b.b.a -> cn.wch.uartlib.b.b.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.b.b.b -> cn.wch.uartlib.b.b.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.b.b.c -> cn.wch.uartlib.b.b.c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.b.c.a -> cn.wch.uartlib.b.c.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.error.SerialErrorType -> cn.wch.uartlib.base.error.SerialErrorType:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.GPIO_All_Status -> cn.wch.uartlib.base.gpio.GPIO_All_Status:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.GPIO_DIR -> cn.wch.uartlib.base.gpio.GPIO_DIR:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.GPIO_Status -> cn.wch.uartlib.base.gpio.GPIO_Status:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.GPIO_VALUE -> cn.wch.uartlib.base.gpio.GPIO_VALUE:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.a -> cn.wch.uartlib.base.gpio.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.a$a -> cn.wch.uartlib.base.gpio.a$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.a$b -> cn.wch.uartlib.base.gpio.a$b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.gpio.a$c -> cn.wch.uartlib.base.gpio.a$c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.base.other.ChipMasterFrequency -> cn.wch.uartlib.base.other.ChipMasterFrequency:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.a.a -> cn.wch.uartlib.c.a.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.a.a$a -> cn.wch.uartlib.c.a.a$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.b.a -> cn.wch.uartlib.c.b.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.b.b -> cn.wch.uartlib.c.b.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.c.a -> cn.wch.uartlib.c.c.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.a -> cn.wch.uartlib.c.d.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.a$a -> cn.wch.uartlib.c.d.a$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.b -> cn.wch.uartlib.c.d.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.c -> cn.wch.uartlib.c.d.c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.c$a -> cn.wch.uartlib.c.d.c$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.c$b -> cn.wch.uartlib.c.d.c$b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.d -> cn.wch.uartlib.c.d.d:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.e -> cn.wch.uartlib.c.d.e:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.f -> cn.wch.uartlib.c.d.f:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.g -> cn.wch.uartlib.c.d.g:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.h -> cn.wch.uartlib.c.d.h:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.i -> cn.wch.uartlib.c.d.i:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.j -> cn.wch.uartlib.c.d.j:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.k -> cn.wch.uartlib.c.d.k:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.l -> cn.wch.uartlib.c.d.l:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.m -> cn.wch.uartlib.c.d.m:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.n -> cn.wch.uartlib.c.d.n:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.o -> cn.wch.uartlib.c.d.o:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.d.p -> cn.wch.uartlib.c.d.p:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.e.a -> cn.wch.uartlib.c.e.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.e.b -> cn.wch.uartlib.c.e.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.e.c -> cn.wch.uartlib.c.e.c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.c.e.d -> cn.wch.uartlib.c.e.d:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.callback.IDataCallback -> cn.wch.uartlib.callback.IDataCallback:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.callback.IModemStatus -> cn.wch.uartlib.callback.IModemStatus:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.callback.IUsbStateChange -> cn.wch.uartlib.callback.IUsbStateChange:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.chip.type.ChipType -> cn.wch.uartlib.chip.type.ChipType:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.chip.type.ChipType2 -> cn.wch.uartlib.chip.type.ChipType2:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.a -> cn.wch.uartlib.d.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.b -> cn.wch.uartlib.d.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.c -> cn.wch.uartlib.d.c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.d -> cn.wch.uartlib.d.d:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.e -> cn.wch.uartlib.d.e:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.e$a -> cn.wch.uartlib.d.e$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.e$b -> cn.wch.uartlib.d.e$b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.e$c -> cn.wch.uartlib.d.e$c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.f -> cn.wch.uartlib.d.f:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.f$a -> cn.wch.uartlib.d.f$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.g -> cn.wch.uartlib.d.g:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.g$a -> cn.wch.uartlib.d.g$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.h -> cn.wch.uartlib.d.h:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.i -> cn.wch.uartlib.d.i:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.i$a -> cn.wch.uartlib.d.i$a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.d.j -> cn.wch.uartlib.d.j:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.e.a -> cn.wch.uartlib.e.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.exception.ChipException -> cn.wch.uartlib.exception.ChipException:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.exception.GPIOException -> cn.wch.uartlib.exception.GPIOException:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.exception.NoMatchedChipException -> cn.wch.uartlib.exception.NoMatchedChipException:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.exception.NoPermissionException -> cn.wch.uartlib.exception.NoPermissionException:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.exception.UartLibException -> cn.wch.uartlib.exception.UartLibException:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.f.a -> cn.wch.uartlib.f.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.f.b -> cn.wch.uartlib.f.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.f.c -> cn.wch.uartlib.f.c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.f.d -> cn.wch.uartlib.f.d:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.f.e -> cn.wch.uartlib.f.e:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.f.f -> cn.wch.uartlib.f.f:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.g.a -> cn.wch.uartlib.g.a:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.g.b -> cn.wch.uartlib.g.b:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.g.c -> cn.wch.uartlib.g.c:
+# {"id":"sourceFile","fileName":"SourceFile"}
+cn.wch.uartlib.receiver.UsbReceiver -> cn.wch.uartlib.receiver.UsbReceiver:
+# {"id":"sourceFile","fileName":"SourceFile"}
+com.ble.mylibrary.BuildConfig -> a.a.a.a:
+    boolean DEBUG -> a
+    java.lang.String BUILD_TYPE -> c
+    java.lang.String LIBRARY_PACKAGE_NAME -> b
+    1:1:void <init>():6:6 -> <init>
+com.ble.mylibrary.LansManager -> com.ble.mylibrary.LansManager:
+    com.ble.mylibrary.LansManager instance -> a
+    android.app.Application app -> b
+    com.ble.mylibrary.common.DeviceConfig deviceConfig -> c
+    1:1:void <clinit>():36:36 -> <clinit>
+    1:1:void <init>():26:26 -> <init>
+    1:1:void registReceiveListenter(java.lang.String,com.ble.mylibrary.interfaces.ReceviCallback):75:75 -> a
+    2:2:void unRegistReceiveListenter(java.lang.String):82:82 -> a
+    3:3:com.ble.mylibrary.common.DeviceConfig config():89:89 -> a
+    4:10:void lambda$init$0(android.app.Application):107:113 -> a
+    1:1:android.content.Context getContext():140:140 -> b
+    1:1:boolean isBleConnect():50:50 -> c
+    1:1:boolean isSerialConnect():63:63 -> d
+    1:3:boolean isUsbConnect():55:57 -> e
+    1:4:com.ble.mylibrary.LansManager getInstance():30:33 -> getInstance
+    1:33:com.ble.mylibrary.LansManager init(android.app.Application):93:125 -> init
+    1:1:com.ble.mylibrary.LansManager setBleAutoConnect(boolean):130:130 -> setBleAutoConnect
+    1:1:com.ble.mylibrary.LansManager setBleDisAutoConnect(boolean):135:135 -> setBleDisAutoConnect
+com.ble.mylibrary.LansManager$1 -> com.ble.mylibrary.LansManager$a:
+    com.ble.mylibrary.LansManager this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.LansManager):119:119 -> <init>
+    1:2:void run():122:123 -> run
+com.ble.mylibrary.common.BleConstant -> a.a.a.b.a:
+    int MSG_CONNECT_RETRY -> f
+    int DEFAULT_RESPONSE_TIME -> g
+    int DEFAULT_RETRY_INTERVAL -> d
+    int MSG_CONNECT_TIMEOUT -> e
+    int DEFAULT_CONNECT_TIME -> b
+    int DEFAULT_RETRY_COUNT -> c
+    int DEFAULT_SCAN_TIME -> a
+    1:1:void <init>():7:7 -> <init>
+com.ble.mylibrary.common.BleExceptionCode -> a.a.a.b.b:
+    com.ble.mylibrary.common.BleExceptionCode[] $VALUES -> h
+    com.ble.mylibrary.common.BleExceptionCode INITIATED_ERR -> f
+    com.ble.mylibrary.common.BleExceptionCode ORTHER_ERR -> g
+    com.ble.mylibrary.common.BleExceptionCode CONNECT_ERR -> b
+    com.ble.mylibrary.common.BleExceptionCode BLUTETOOTHADAPTER_ERR -> c
+    com.ble.mylibrary.common.BleExceptionCode UUID_ERR -> d
+    com.ble.mylibrary.common.BleExceptionCode GATT_ERR -> e
+    com.ble.mylibrary.common.BleExceptionCode TIMEOUT -> a
+    1:7:void <clinit>():9:15 -> <clinit>
+    8:8:void <clinit>() -> <clinit>
+    1:1:void <init>(java.lang.String,int):8:8 -> <init>
+    1:1:com.ble.mylibrary.common.BleExceptionCode valueOf(java.lang.String):8:8 -> valueOf
+    1:1:com.ble.mylibrary.common.BleExceptionCode[] values():8:8 -> values
+com.ble.mylibrary.common.ConnectState -> a.a.a.b.c:
+    com.ble.mylibrary.common.ConnectState CONNECT_FAILURE -> d
+    com.ble.mylibrary.common.ConnectState CONNECT_TIMEOUT -> e
+    com.ble.mylibrary.common.ConnectState CONNECT_DISCONNECT -> f
+    int code -> h
+    com.ble.mylibrary.common.ConnectState CONNECT_INIT -> a
+    com.ble.mylibrary.common.ConnectState CONNECT_PROCESS -> b
+    com.ble.mylibrary.common.ConnectState CONNECT_SUCCESS -> c
+    com.ble.mylibrary.common.ConnectState[] $VALUES -> g
+    1:6:void <clinit>():13:18 -> <clinit>
+    7:7:void <clinit>():8:8 -> <clinit>
+    1:2:void <init>(java.lang.String,int,int):21:22 -> <init>
+    1:1:int getCode():26:26 -> a
+    1:1:com.ble.mylibrary.common.ConnectState valueOf(java.lang.String):8:8 -> valueOf
+    1:1:com.ble.mylibrary.common.ConnectState[] values():8:8 -> values
+com.ble.mylibrary.common.DeviceConfig -> a.a.a.b.d:
+    com.ble.mylibrary.common.DeviceConfig instance -> a
+    long scanTimeout -> b
+    boolean autoConnect -> f
+    int maxConnectCount -> d
+    boolean disAutoConnect -> g
+    int responseTimeout -> e
+    int connectTimeout -> c
+    1:1:void <init>():28:28 -> <init>
+    2:7:void <init>():13:18 -> <init>
+    1:1:com.ble.mylibrary.common.DeviceConfig setScanTimeout(long):43:43 -> a
+    2:2:int getConnectTimeout():47:47 -> a
+    3:3:com.ble.mylibrary.common.DeviceConfig setConnectTimeout(int):50:50 -> a
+    4:4:com.ble.mylibrary.common.DeviceConfig setBleAutoConnect(boolean):66:66 -> a
+    1:1:com.ble.mylibrary.common.DeviceConfig setMaxConnectCount(int):25:25 -> b
+    2:7:com.ble.mylibrary.common.DeviceConfig getInstance():32:37 -> b
+    8:8:com.ble.mylibrary.common.DeviceConfig setDisAutoConnect(boolean):76:76 -> b
+    1:1:int getMaxConnectCount():22:22 -> c
+    2:2:com.ble.mylibrary.common.DeviceConfig setResponseTimeout(int):54:54 -> c
+    1:1:int getResponseTimeout():58:58 -> d
+    1:1:long getScanTimeout():40:40 -> e
+    1:1:boolean isAutoConnect():62:62 -> f
+    1:1:boolean isDisAutoConnect():72:72 -> g
+com.ble.mylibrary.common.UUid -> a.a.a.b.e:
+    java.lang.String uuid_characteristisc_write -> g
+    java.lang.String uuid_characteristisc_notify3 -> f
+    java.lang.String uuid_characteristisc_write3 -> i
+    java.lang.String uuid_characteristisc_write2 -> h
+    java.lang.String uuid_descripe_s -> j
+    java.lang.String uuid_service_s -> a
+    java.lang.String uuid_service_s3 -> c
+    java.lang.String uuid_service_s2 -> b
+    java.lang.String uuid_characteristisc_notify2 -> e
+    java.lang.String uuid_characteristisc_notify -> d
+    1:1:void <init>():7:7 -> <init>
+com.ble.mylibrary.core.DeviceMirror -> a.a.a.c.a:
+    android.bluetooth.BluetoothDevice bluetoothLeDevice -> b
+    com.ble.mylibrary.core.DeviceMirror deviceMirror -> a
+    1:3:void <init>(android.bluetooth.BluetoothDevice):15:17 -> <init>
+com.ble.mylibrary.core.DeviceMirrorPool -> a.a.a.c.b:
+    1:1:void <init>():8:8 -> <init>
+com.ble.mylibrary.core.DeviceOrders -> a.a.a.c.c:
+    java.lang.String order_s_no_peellight -> f
+    java.lang.String orders_s_takeaway -> h
+    java.lang.String orders_s_status_overload -> j
+    java.lang.String orders_s_status_work1 -> l
+    int device_data_status -> I
+    java.lang.String orders_s_usb_heart -> n
+    int flag_takeaway -> G
+    int flag_overloading -> E
+    boolean device_usb_heart -> q
+    java.lang.String bleName -> r
+    int flag_disconnect_nousb -> C
+    java.lang.String bleName3 -> t
+    int flag_disconnect_activited -> A
+    java.lang.String bleAddress -> v
+    int flag_connect_bluetooth_faild -> y
+    int flag_connect_succ -> w
+    java.lang.String order_s_stable -> a
+    java.lang.String order_s_zerolight -> c
+    java.lang.String order_s_peellight -> e
+    java.lang.String orders_s_doint -> g
+    java.lang.String orders_s_status_wait -> i
+    boolean device_data_isError -> p
+    java.lang.String orders_s_status_bearload -> k
+    java.lang.String orders_s_status_work2 -> m
+    int flag_work -> H
+    java.lang.String orders_s_usb_rheart -> o
+    int flag_bearload -> F
+    int flag_disconnect_nochannel -> D
+    java.lang.String bleName2 -> s
+    int flag_disconnect_accident -> B
+    java.lang.String bleName4 -> u
+    int flag_conflict_usb -> z
+    int flag_connect_faild -> x
+    java.lang.String order_s_no_stable -> b
+    java.lang.String order_s_no_zerolight -> d
+    1:1:void <init>():9:9 -> <init>
+com.ble.mylibrary.core.DeviceOrders_1 -> a.a.a.c.d:
+    java.lang.String order_zp -> g
+    java.lang.String order_clear_peel -> f
+    java.lang.String orders_s_faild_zero -> i
+    java.lang.String orders_s_succ_zero -> h
+    java.lang.String orders_s_faild_peel -> k
+    java.lang.String orders_s_succ_peel -> j
+    java.lang.String orders_s_faild__clear_peel -> m
+    java.lang.String orders_s_succ_clear_peel -> l
+    java.lang.String order_s_zp_failed3 -> o
+    java.lang.String order_s_zp_failed1 -> n
+    java.lang.String order_wakeup -> a
+    java.lang.String order_zero2 -> c
+    java.lang.String order_zero -> b
+    java.lang.String order_peel2 -> e
+    java.lang.String order_peel -> d
+    1:1:void <init>():7:7 -> <init>
+com.ble.mylibrary.core.DeviceOrders_2202 -> a.a.a.c.e:
+    java.lang.String orders_s_faild_peel3 -> g
+    java.lang.String orders_s_faild_peel2 -> f
+    java.lang.String order_s_faild_zhipi_1 -> i
+    java.lang.String orders_s_faild_peel4 -> h
+    java.lang.String order_s_faild_zhipi_3 -> k
+    java.lang.String order_s_faild_zhipi_2 -> j
+    java.lang.String orders_s_faild__clear_peel -> m
+    java.lang.String order_s_faild_zhipi_4 -> l
+    java.lang.String orders_s_animal1 -> o
+    java.lang.String orders_s_animal0 -> n
+    java.lang.String orders_s__blance1 -> q
+    java.lang.String orders_s__blance0 -> p
+    java.lang.String orders_s_faild_blance -> s
+    java.lang.String orders_s_faild_animal -> r
+    java.lang.String orders_s__succ_resetname2 -> u
+    java.lang.String orders_s__succ_resetname -> t
+    java.lang.String orders_s_faild_sleep -> w
+    java.lang.String orders_s__faild_power -> v
+    java.lang.String orders_s_doint -> x
+    java.lang.String orders_s_succ -> a
+    java.lang.String orders_s_faild_zero1 -> c
+    java.lang.String orders_s_error -> b
+    java.lang.String orders_s_faild_peel1 -> e
+    java.lang.String orders_s_faild_zero2 -> d
+    1:1:void <init>():20:20 -> <init>
+com.ble.mylibrary.core.DeviceOrders_2202$Orders -> a.a.a.c.e$a:
+    java.lang.String order_request_zerorange -> f
+    java.lang.String order_mode_animal -> h
+    java.lang.String order_mode_high -> j
+    java.lang.String order_mode_toukuang -> l
+    java.lang.String order_power_0 -> n
+    java.lang.String order_power_2 -> p
+    java.lang.String order_sleep1 -> r
+    java.lang.String order_sleep3 -> t
+    java.lang.String order_s_sensortype -> v
+    java.lang.String order_s_maxzero -> x
+    java.lang.String order_peel -> z
+    java.lang.String order_query_mode -> a
+    java.lang.String order_request_maxqupi -> c
+    java.lang.String order_dz_peel -> B
+    java.lang.String order_request_zerospeed -> e
+    java.lang.String order_bd_start -> D
+    java.lang.String order_request_sensortype -> g
+    java.lang.String order_mode_blance -> i
+    java.lang.String order_mode_dafen -> k
+    java.lang.String order_resetname -> m
+    java.lang.String order_power_1 -> o
+    java.lang.String order_power_3 -> q
+    java.lang.String order_sleep2 -> s
+    java.lang.String order_sleep4 -> u
+    java.lang.String order_s_maxtare -> w
+    java.lang.String order_s_zerospeed -> y
+    java.lang.String order_zero -> A
+    java.lang.String order_clear_peel -> C
+    java.lang.String order_request_initinfo -> b
+    java.lang.String order_bd_fama -> E
+    java.lang.String order_request_maxweight -> d
+    1:1:void <init>():70:70 -> <init>
+com.ble.mylibrary.core.DeviceOrders_2202$SysTemOrders -> a.a.a.c.e$b:
+    java.lang.String order_s_model_allow_dis -> g
+    java.lang.String order_s_mode_allow -> f
+    java.lang.String order_s_unit_allow_dis -> i
+    java.lang.String order_s_unit_allow -> h
+    java.lang.String order_s_xianxing -> j
+    java.lang.String order_call_regex_xianxing -> a
+    java.lang.String order_q_xianxing -> c
+    java.lang.String order_call__zero -> b
+    java.lang.String order_q_zero -> e
+    java.lang.String order_q_chuangangqi -> d
+    1:1:void <init>():117:117 -> <init>
+com.ble.mylibrary.core.DeviceOrders_lsg -> a.a.a.c.f:
+    java.lang.String order_s_no_peellight -> f
+    java.lang.String orders_s_status_wait -> I
+    java.lang.String order_s_faild_zhipi_3 -> j
+    java.lang.String orders_s_status_work2 -> M
+    java.lang.String orders_s_takeaway -> n
+    java.lang.String bleName2 -> Q
+    java.lang.String orders_s_faild_peel -> r
+    java.lang.String flag_overloading -> U
+    java.lang.String orders_s_faild_animal -> v
+    java.lang.String orders_s__blance -> z
+    java.lang.String order_s_stable -> a
+    java.lang.String order_s_peellight -> e
+    java.lang.String orders_s_rang_150 -> D
+    java.lang.String order_s_faild_zhipi_2 -> i
+    java.lang.String orders_s_faild_sleep -> H
+    java.lang.String order_s_faild_zhipi_6 -> m
+    java.lang.String orders_s_status_work1 -> L
+    java.lang.String orders_s_succ_peel -> q
+    java.lang.String bleName -> P
+    java.lang.String orders_s_succ_animal -> u
+    java.lang.String flag_work -> T
+    java.lang.String orders_s_animal -> y
+    java.lang.String flag_takeaway -> X
+    java.lang.String orders_s_rang_60 -> C
+    java.lang.String order_s_no_zerolight -> d
+    java.lang.String orders_s_succ_sleep -> G
+    java.lang.String order_s_faild_zhipi_1 -> h
+    java.lang.String orders_s_status_bearload -> K
+    java.lang.String order_s_faild_zhipi_5 -> l
+    java.lang.String orders_s_faild_zero -> p
+    java.lang.String bleAddress -> S
+    java.lang.String orders_s_faild__clear_peel -> t
+    java.lang.String flag_bearload -> W
+    java.lang.String orders_s_faild_blance -> x
+    java.lang.String order_s_zerolight -> c
+    java.lang.String orders_s__faild_resetname -> B
+    java.lang.String orders_s_succ_zhipi -> g
+    java.lang.String orders_s_doint -> F
+    boolean devices_status -> O
+    java.lang.String order_s_faild_zhipi_4 -> k
+    java.lang.String orders_s_status_overload -> J
+    java.lang.String orders_s_succ_zero -> o
+    java.lang.String device_flag -> N
+    java.lang.String orders_s_succ_clear_peel -> s
+    java.lang.String bleName3 -> R
+    java.lang.String orders_s_succ_blance -> w
+    java.lang.String flag_disconnect -> V
+    java.lang.String orders_s__succ_resetname -> A
+    java.lang.String order_s_no_stable -> b
+    java.lang.String orders_s_rang_300 -> E
+    1:1:void <init>():9:9 -> <init>
+com.ble.mylibrary.core.DeviceOrders_lsg$Orders -> a.a.a.c.f$a:
+    java.lang.String order_query_mode -> g
+    java.lang.String order_mode_blance_n -> f
+    java.lang.String order_clear_peel -> i
+    java.lang.String order_query_mode_n -> h
+    java.lang.String order_zero_n -> k
+    java.lang.String order_zero -> j
+    java.lang.String order_peel_n -> m
+    java.lang.String order_peel -> l
+    java.lang.String orders_s_succ_takeaway -> o
+    java.lang.String order_resetname -> n
+    java.lang.String order_bd_start -> q
+    java.lang.String orders_s_failed_takeaway -> p
+    java.lang.String order_sleep1 -> s
+    java.lang.String order_update_txp -> r
+    java.lang.String order_sleep3 -> u
+    java.lang.String order_sleep2 -> t
+    java.lang.String order_reseversion -> w
+    java.lang.String order_sleep4 -> v
+    java.lang.String order_range_peel -> a
+    java.lang.String order_mode_animal -> c
+    java.lang.String order_wakeup -> b
+    java.lang.String order_mode_blance -> e
+    java.lang.String order_mode_animal_n -> d
+    1:1:void <init>():65:65 -> <init>
+com.ble.mylibrary.core.DeviceParameter -> a.a.a.c.g:
+    java.lang.String ble_version -> g
+    java.lang.String usb_device_battery_productName -> f
+    int ble_verson_2202 -> j
+    int ble_verson_2207 -> k
+    int ble_version_curr_int -> h
+    int ble_verson_2201 -> i
+    java.lang.String ble_linear_args -> l
+    double voltage -> c
+    boolean isCharge -> b
+    java.lang.String usb_device_productName -> e
+    int POINT_NUM -> a
+    java.lang.String voltage_percent -> d
+    1:1:void <init>():7:7 -> <init>
+    1:7:void reset():22:28 -> a
+com.ble.mylibrary.entity.DeviceEntity -> com.ble.mylibrary.entity.DeviceEntity:
+    1:3:void <init>(android.bluetooth.BluetoothDevice,java.lang.String):13:15 -> <init>
+    4:6:void <init>(android.hardware.usb.UsbDevice,java.lang.String):18:20 -> <init>
+    1:1:android.bluetooth.BluetoothDevice getBluetoothDevice():24:24 -> getBluetoothDevice
+    1:1:java.lang.String getType():32:32 -> getType
+    1:1:android.hardware.usb.UsbDevice getUsbDevice():28:28 -> getUsbDevice
+com.ble.mylibrary.exception.BleException -> a.a.a.d.a:
+    java.lang.String description -> b
+    com.ble.mylibrary.common.BleExceptionCode code -> a
+    1:3:void <init>(com.ble.mylibrary.common.BleExceptionCode,java.lang.String):14:16 -> <init>
+    1:1:com.ble.mylibrary.common.BleExceptionCode getCode():20:20 -> a
+    2:2:void setCode(com.ble.mylibrary.common.BleExceptionCode):24:24 -> a
+    3:3:void setDescription(java.lang.String):32:32 -> a
+    1:1:java.lang.String getDescription():28:28 -> b
+    1:1:java.lang.String toString():36:36 -> toString
+com.ble.mylibrary.exception.ConnectionException -> a.a.a.d.b:
+    int status -> d
+    android.bluetooth.BluetoothGatt gatt -> c
+    1:3:void <init>(android.bluetooth.BluetoothGatt,int):17:19 -> <init>
+    1:1:void setGatt(android.bluetooth.BluetoothGatt):27:27 -> a
+    2:2:void setStatus(int):35:35 -> a
+    1:1:android.bluetooth.BluetoothGatt getGatt():23:23 -> c
+    1:1:int getStatus():31:31 -> d
+    1:1:java.lang.String toString():40:40 -> toString
+com.ble.mylibrary.exception.DeviceException -> a.a.a.d.c:
+    int code -> c
+    1:1:void <init>(int):16:16 -> <init>
+    2:5:void <init>(int):14:17 -> <init>
+    1:1:int getErrCode():21:21 -> c
+com.ble.mylibrary.exception.TimeoutException -> a.a.a.d.d:
+    1:1:void <init>():12:12 -> <init>
+com.ble.mylibrary.impl.ScanCallbackImpl -> a.a.a.e.a:
+    1:174:void <init>():32:205 -> <init>
+    1:1:java.util.ArrayList access$000(com.ble.mylibrary.impl.ScanCallbackImpl):32:32 -> access$000
+    1:1:boolean access$100(com.ble.mylibrary.impl.ScanCallbackImpl):32:32 -> access$100
+    1:1:android.os.Handler access$200(com.ble.mylibrary.impl.ScanCallbackImpl):32:32 -> access$200
+    1:1:boolean access$302(com.ble.mylibrary.impl.ScanCallbackImpl,boolean):32:32 -> access$302
+    1:1:java.lang.Runnable access$400(com.ble.mylibrary.impl.ScanCallbackImpl):32:32 -> access$400
+    1:1:boolean access$500(com.ble.mylibrary.impl.ScanCallbackImpl):32:32 -> access$500
+    1:1:boolean access$502(com.ble.mylibrary.impl.ScanCallbackImpl,boolean):32:32 -> access$502
+    1:1:android.content.BroadcastReceiver access$600(com.ble.mylibrary.impl.ScanCallbackImpl):32:32 -> access$600
+    1:10:void lambda$new$0():206:215 -> lambda$new$0
+    1:1:void notSupportBleTooth():221:221 -> notSupportBleTooth
+    1:1:void notSupportBlueTooth():225:225 -> notSupportBlueTooth
+    1:2:void onScanFailed(int):113:114 -> onScanFailed
+    1:8:void onScanResult(int,android.bluetooth.le.ScanResult):67:74 -> onScanResult
+    1:1:void openBlueTooth():229:229 -> openBlueTooth
+    1:72:void scan():131:202 -> scan
+    1:8:com.ble.mylibrary.impl.ScanCallbackImpl setScan(boolean):118:125 -> setScan
+com.ble.mylibrary.impl.ScanCallbackImpl$1 -> a.a.a.e.a$a:
+    com.ble.mylibrary.impl.ScanCallbackImpl this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.impl.ScanCallbackImpl):40:40 -> <init>
+    1:9:void onReceive(android.content.Context,android.content.Intent):42:50 -> onReceive
+com.ble.mylibrary.impl.ScanCallbackImpl$2 -> a.a.a.e.a$b:
+    com.ble.mylibrary.impl.ScanCallbackImpl this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.impl.ScanCallbackImpl):131:131 -> <init>
+    1:22:void run():134:155 -> run
+    23:79:void run():140:196 -> run
+com.ble.mylibrary.impl.ScanCallbackImpl$2$1 -> a.a.a.e.a$b$a:
+# {"id":"sourceFile","fileName":"ScanCallbackImpl.java"}
+    com.ble.mylibrary.impl.ScanCallbackImpl$2 this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.impl.ScanCallbackImpl$2):140:140 -> <init>
+    1:10:void run():143:152 -> run
+com.ble.mylibrary.interfaces.DeviceStatus -> com.ble.mylibrary.interfaces.DeviceStatus:
+    1:2:void <clinit>():8:9 -> <clinit>
+    3:3:void <clinit>():7:7 -> <clinit>
+    1:1:void <init>(java.lang.String,int,java.lang.String):10:10 -> <init>
+    1:1:com.ble.mylibrary.interfaces.DeviceStatus valueOf(java.lang.String):7:7 -> valueOf
+    1:1:com.ble.mylibrary.interfaces.DeviceStatus[] values():7:7 -> values
+com.ble.mylibrary.interfaces.IManager -> com.ble.mylibrary.interfaces.IManager:
+    1:1:void <init>():6:6 -> <init>
+com.ble.mylibrary.interfaces.PeelMode -> com.ble.mylibrary.interfaces.PeelMode:
+    1:1:void <clinit>():8:8 -> <clinit>
+    2:2:void <clinit>():7:7 -> <clinit>
+    1:2:void <init>(java.lang.String,int,float):11:12 -> <init>
+    1:1:float getData():16:16 -> getData
+    1:1:void setData(float):20:20 -> setData
+    1:1:com.ble.mylibrary.interfaces.PeelMode valueOf(java.lang.String):7:7 -> valueOf
+    1:1:com.ble.mylibrary.interfaces.PeelMode[] values():7:7 -> values
+com.ble.mylibrary.interfaces.PowerLevel -> com.ble.mylibrary.interfaces.PowerLevel:
+    1:1:void <clinit>():10:10 -> <clinit>
+    2:2:void <clinit>():9:9 -> <clinit>
+    1:2:void <init>(java.lang.String,int,java.lang.String):14:15 -> <init>
+    1:1:java.lang.String getOrder():19:19 -> getOrder
+    1:1:com.ble.mylibrary.interfaces.PowerLevel valueOf(java.lang.String):9:9 -> valueOf
+    1:1:com.ble.mylibrary.interfaces.PowerLevel[] values():9:9 -> values
+com.ble.mylibrary.interfaces.PrefUtils -> com.ble.mylibrary.interfaces.PrefUtils:
+    1:1:void <init>():7:7 -> <init>
+    1:2:java.lang.String getAddress(android.content.Context):15:16 -> getAddress
+    1:2:void putAddress(android.content.Context,java.lang.String):11:12 -> putAddress
+    1:2:void remove(android.content.Context):19:20 -> remove
+com.ble.mylibrary.interfaces.ScanCallback -> com.ble.mylibrary.interfaces.ScanCallback:
+    1:1:void <init>():10:10 -> <init>
+com.ble.mylibrary.interfaces.SleepLevel -> com.ble.mylibrary.interfaces.SleepLevel:
+    1:1:void <clinit>():10:10 -> <clinit>
+    2:2:void <clinit>():9:9 -> <clinit>
+    1:2:void <init>(java.lang.String,int,java.lang.String):14:15 -> <init>
+    1:1:java.lang.String getOrder():19:19 -> getOrder
+    1:1:com.ble.mylibrary.interfaces.SleepLevel valueOf(java.lang.String):9:9 -> valueOf
+    1:1:com.ble.mylibrary.interfaces.SleepLevel[] values():9:9 -> values
+com.ble.mylibrary.interfaces.WeightDataCallBack -> com.ble.mylibrary.interfaces.WeightDataCallBack:
+    1:1:void <init>():7:7 -> <init>
+com.ble.mylibrary.interfaces.WeightMode -> com.ble.mylibrary.interfaces.WeightMode:
+    1:1:void <clinit>():8:8 -> <clinit>
+    2:2:void <clinit>():7:7 -> <clinit>
+    1:1:void <init>(java.lang.String,int):7:7 -> <init>
+    1:1:com.ble.mylibrary.interfaces.WeightMode valueOf(java.lang.String):7:7 -> valueOf
+    1:1:com.ble.mylibrary.interfaces.WeightMode[] values():7:7 -> values
+com.ble.mylibrary.manager.VisBle -> a.a.a.f.a:
+    com.ble.mylibrary.manager.VisBle instance -> a
+    boolean isSupportBle -> n
+    boolean isSupportBlueTooth -> o
+    com.ble.mylibrary.common.DeviceConfig deviceConfig -> b
+    java.lang.String pre_connectAddress -> q
+    java.lang.String connectAddress -> p
+    com.ble.mylibrary.common.ConnectState connectState -> l
+    int GATT_CONNECT_RETRY_MAX_COUNT -> c
+    android.content.Context context -> d
+    com.ble.mylibrary.request.ReceviRequestQueue mReceviRequestQueue -> i
+    com.ble.mylibrary.interfaces.WriteCallback mWriteCallback -> k
+    android.os.Handler mHandler -> m
+    android.bluetooth.BluetoothGatt mBluetoothGatt -> g
+    boolean isActiveDisconnect -> h
+    com.ble.mylibrary.manager.VisBle$BleGattCallback mBleGattCallback -> e
+    android.bluetooth.BluetoothAdapter mAdapter -> f
+    com.ble.mylibrary.interfaces.ConnectCallback mIConnectCallback -> j
+    1:30:void <clinit>():65:94 -> <clinit>
+    1:1:void <init>():87:87 -> <init>
+    2:35:void <init>():60:93 -> <init>
+    1:1:com.ble.mylibrary.interfaces.ConnectCallback access$000(com.ble.mylibrary.manager.VisBle):53:53 -> a
+    2:2:boolean access$202(com.ble.mylibrary.manager.VisBle,boolean):53:53 -> a
+    3:3:android.bluetooth.BluetoothGatt access$402(com.ble.mylibrary.manager.VisBle,android.bluetooth.BluetoothGatt):53:53 -> a
+    4:4:java.lang.String access$502(com.ble.mylibrary.manager.VisBle,java.lang.String):53:53 -> a
+    5:29:com.ble.mylibrary.manager.VisBle init(android.content.Context):98:122 -> a
+    30:33:void startScan(com.ble.mylibrary.interfaces.ScanCallback):136:139 -> a
+    34:41:void connect(android.bluetooth.BluetoothDevice,com.ble.mylibrary.interfaces.ConnectCallback):157:164 -> a
+    42:48:void connect(java.lang.String,com.ble.mylibrary.interfaces.ConnectCallback):170:176 -> a
+    49:78:void connect(java.lang.String):199:228 -> a
+    79:87:void close(boolean):239:247 -> a
+    88:89:void closeGatt():286:287 -> a
+    90:92:boolean isConnected(android.bluetooth.BluetoothDevice):311:313 -> a
+    93:127:void send(byte[],com.ble.mylibrary.interfaces.WriteCallback):320:354 -> a
+    128:141:boolean checkedBlue(com.ble.mylibrary.impl.ScanCallbackImpl):362:375 -> a
+    1:1:boolean access$200(com.ble.mylibrary.manager.VisBle):53:53 -> b
+    2:3:void stopScan(com.ble.mylibrary.interfaces.ScanCallback):148:149 -> b
+    4:6:boolean isConnected(java.lang.String):305:307 -> b
+    7:10:android.bluetooth.BluetoothAdapter getBlueToothAdapter():382:385 -> b
+    1:1:android.os.Handler access$300(com.ble.mylibrary.manager.VisBle):53:53 -> c
+    2:3:android.bluetooth.BluetoothDevice getConnectDevice():295:296 -> c
+    1:1:android.bluetooth.BluetoothGatt access$400(com.ble.mylibrary.manager.VisBle):53:53 -> d
+    2:5:com.ble.mylibrary.manager.VisBle getInstance():82:85 -> d
+    1:1:com.ble.mylibrary.interfaces.WriteCallback access$600(com.ble.mylibrary.manager.VisBle):53:53 -> e
+    2:3:boolean isEnable():392:393 -> e
+    1:11:boolean refreshDeviceCache():269:279 -> f
+    1:7:void reset():257:263 -> g
+    1:2:void scanRssi():127:128 -> h
+    1:5:void sureOneToOne():183:187 -> i
+com.ble.mylibrary.manager.VisBle$1 -> a.a.a.f.a$a:
+    com.ble.mylibrary.manager.VisBle this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle,android.os.Looper):69:69 -> <init>
+    1:4:void handleMessage(android.os.Message):72:75 -> handleMessage
+com.ble.mylibrary.manager.VisBle$BleGattCallback -> a.a.a.f.a$b:
+    com.ble.mylibrary.manager.VisBle this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle):404:404 -> <init>
+    2:2:void <init>(com.ble.mylibrary.manager.VisBle,com.ble.mylibrary.manager.VisBle$1):404:404 -> <init>
+    1:8:void onCharacteristicChanged(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattCharacteristic):579:586 -> onCharacteristicChanged
+    1:10:void onCharacteristicWrite(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattCharacteristic,int):600:609 -> onCharacteristicWrite
+    1:45:void onConnectionStateChange(android.bluetooth.BluetoothGatt,int,int):428:472 -> onConnectionStateChange
+    1:5:void onReadRemoteRssi(android.bluetooth.BluetoothGatt,int,int):628:632 -> onReadRemoteRssi
+    1:69:void onServicesDiscovered(android.bluetooth.BluetoothGatt,int):495:563 -> onServicesDiscovered
+com.ble.mylibrary.manager.VisBle$BleGattCallback$1 -> a.a.a.f.a$b$a:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    android.bluetooth.BluetoothGatt val$gatt -> a
+    int val$status -> b
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> c
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback,android.bluetooth.BluetoothGatt,int):452:452 -> <init>
+    1:1:void run():465:465 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$2 -> a.a.a.f.a$b$b:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback):472:472 -> <init>
+    1:2:void run():475:476 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$3 -> a.a.a.f.a$b$c:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback):506:506 -> <init>
+    1:1:void run():510:510 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$4 -> a.a.a.f.a$b$d:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback):520:520 -> <init>
+    1:1:void run():524:524 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$5 -> a.a.a.f.a$b$e:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    android.bluetooth.BluetoothGatt val$gatt -> a
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> b
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback,android.bluetooth.BluetoothGatt):536:536 -> <init>
+    1:4:void lambda$run$0():550:553 -> a
+    1:14:void run():542:555 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$6 -> a.a.a.f.a$b$f:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    android.bluetooth.BluetoothGatt val$gatt -> a
+    int val$status -> b
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> c
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback,android.bluetooth.BluetoothGatt,int):563:563 -> <init>
+    1:1:void run():566:566 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$7 -> a.a.a.f.a$b$g:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback):602:602 -> <init>
+    1:1:void run():605:605 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$8 -> a.a.a.f.a$b$h:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback):609:609 -> <init>
+    1:1:void run():612:612 -> run
+com.ble.mylibrary.manager.VisBle$BleGattCallback$9 -> a.a.a.f.a$b$i:
+# {"id":"sourceFile","fileName":"VisBle.java"}
+    com.ble.mylibrary.interfaces.ReceviCallback val$receviCallback -> a
+    int val$rssi -> b
+    com.ble.mylibrary.manager.VisBle$BleGattCallback this$1 -> c
+    1:1:void <init>(com.ble.mylibrary.manager.VisBle$BleGattCallback,com.ble.mylibrary.interfaces.ReceviCallback,int):632:632 -> <init>
+    1:1:void run():635:635 -> run
+com.ble.mylibrary.manager.lsg.LsgGattCallback -> a.a.a.f.b.a:
+    com.ble.mylibrary.interfaces.WriteCallback mWriteCallback -> d
+    com.ble.mylibrary.interfaces.ConnectCallback mIConnectCallback -> c
+    java.lang.String TAG -> a
+    android.bluetooth.BluetoothGatt mBluetoothGatt -> b
+    java.lang.String connectAddress -> e
+    1:2:void <init>():41:42 -> <init>
+    1:1:com.ble.mylibrary.interfaces.WriteCallback access$000(com.ble.mylibrary.manager.lsg.LsgGattCallback):41:41 -> a
+    2:12:void send(byte[]):269:279 -> a
+    13:13:void connect(android.content.Context,android.bluetooth.BluetoothDevice):288:288 -> a
+    14:14:void getRssi():298:298 -> a
+    1:5:void reset():304:308 -> b
+    1:6:void onCharacteristicChanged(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattCharacteristic):145:150 -> onCharacteristicChanged
+    1:5:void onCharacteristicRead(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattCharacteristic,int):164:168 -> onCharacteristicRead
+    1:9:void onCharacteristicWrite(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattCharacteristic,int):183:191 -> onCharacteristicWrite
+    1:8:void onConnectionStateChange(android.bluetooth.BluetoothGatt,int,int):73:80 -> onConnectionStateChange
+    1:1:void onDescriptorRead(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattDescriptor,int):230:230 -> onDescriptorRead
+    1:7:void onDescriptorWrite(android.bluetooth.BluetoothGatt,android.bluetooth.BluetoothGattDescriptor,int):244:250 -> onDescriptorWrite
+    1:1:void onMtuChanged(android.bluetooth.BluetoothGatt,int,int):259:259 -> onMtuChanged
+    1:1:void onReliableWriteCompleted(android.bluetooth.BluetoothGatt,int):222:222 -> onReliableWriteCompleted
+    1:36:void onServicesDiscovered(android.bluetooth.BluetoothGatt,int):95:130 -> onServicesDiscovered
+com.ble.mylibrary.manager.lsg.LsgGattCallback$1 -> a.a.a.f.b.a$a:
+    com.ble.mylibrary.manager.lsg.LsgGattCallback this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.lsg.LsgGattCallback):184:184 -> <init>
+    1:1:void run():187:187 -> run
+com.ble.mylibrary.manager.lsg.LsgGattCallback$2 -> a.a.a.f.b.a$b:
+    com.ble.mylibrary.manager.lsg.LsgGattCallback this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.manager.lsg.LsgGattCallback):191:191 -> <init>
+    1:1:void run():194:194 -> run
+com.ble.mylibrary.manager.lsg.Lsg_summary -> a.a.a.f.b.b:
+    android.bluetooth.BluetoothGatt mBluetoothGatt -> a
+    1:1:void <init>():74:74 -> <init>
+    void disconnectGatt(java.lang.String) -> a
+    1:70:void init(android.content.Context):79:148 -> a
+    71:74:void clearCacheDevice(android.bluetooth.BluetoothGatt):172:175 -> a
+    75:83:void removeBond():184:192 -> a
+com.ble.mylibrary.outdevice.BleManager -> a.a.a.g.a:
+    1:1:void <init>():23:23 -> <init>
+    1:1:void close(boolean):76:76 -> close
+    1:1:void connect(android.bluetooth.BluetoothDevice,com.ble.mylibrary.interfaces.ConnectCallback):61:61 -> connect
+    2:2:void connect(java.lang.String,com.ble.mylibrary.interfaces.ConnectCallback):69:69 -> connect
+    1:1:android.bluetooth.BluetoothDevice getConnectDevice():90:90 -> getConnectDevice
+    1:13:void init(android.content.Context):25:37 -> init
+    1:1:boolean isConnected(java.lang.String):83:83 -> isConnected
+    1:6:void send(byte[],com.ble.mylibrary.interfaces.WriteCallback):97:102 -> send
+    1:1:void startScan(com.ble.mylibrary.interfaces.ScanCallback):45:45 -> startScan
+    1:1:void stopScan(com.ble.mylibrary.interfaces.ScanCallback):54:54 -> stopScan
+com.ble.mylibrary.outdevice.LScaleHelper -> com.ble.mylibrary.outdevice.LScaleHelper:
+    java.util.concurrent.BlockingDeque que_int -> c
+    java.util.concurrent.BlockingDeque que_foat -> d
+    com.ble.mylibrary.outdevice.LScaleHelper helper -> b
+    com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter presenter -> a
+    1:1:void <clinit>():56:56 -> <clinit>
+    1:1:void <init>(android.content.Context):78:78 -> <init>
+    2:3:void <init>(android.content.Context):51:52 -> <init>
+    1:1:java.util.concurrent.BlockingDeque access$000(com.ble.mylibrary.outdevice.LScaleHelper):48:48 -> a
+    2:3:void clearQue():902:903 -> a
+    1:1:java.util.concurrent.BlockingDeque access$100(com.ble.mylibrary.outdevice.LScaleHelper):48:48 -> b
+    1:25:int clearTare():551:575 -> clearTare
+    1:6:void close():886:891 -> close
+    1:9:void connect(android.bluetooth.BluetoothDevice,com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2):839:847 -> connect
+    10:17:void connect(java.lang.String,com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2):852:859 -> connect
+    1:1:void getBDData(com.ble.mylibrary.interfaces.BDCallback):823:823 -> getBDData
+    1:1:void getBatteryStatus(com.ble.mylibrary.interfaces.BatteryStatusCallback):791:791 -> getBatteryStatus
+    1:1:android.bluetooth.BluetoothDevice getConnectDevice():898:898 -> getConnectDevice
+    1:1:android.hardware.usb.UsbDevice getConnectUsbDevice():923:923 -> getConnectUsbDevice
+    1:1:java.util.ArrayList getConnectUsbDevices():928:928 -> getConnectUsbDevices
+    1:5:com.ble.mylibrary.outdevice.LScaleHelper getInstance(android.content.Context):60:64 -> getInstance
+    6:12:com.ble.mylibrary.outdevice.LScaleHelper getInstance():69:75 -> getInstance
+    1:6:boolean isConnected():865:870 -> isConnected
+    1:1:boolean isUsbDevice():881:881 -> isUsbDevice
+    1:4:int queryDigits():624:627 -> queryDigits
+    1:26:float queryMaxTar():402:427 -> queryMaxTar
+    1:26:float queryMaxWeight():439:464 -> queryMaxWeight
+    1:26:int querySensormodel():217:242 -> querySensormodel
+    1:26:int queryWeightMode():753:778 -> queryWeightMode
+    1:26:float queryZeroRange():180:205 -> queryZeroRange
+    1:26:int queryZeroSpeed():477:502 -> queryZeroSpeed
+    1:1:java.lang.String requestVersion():796:796 -> requestVersion
+    1:27:int resetName(java.lang.String):589:615 -> resetName
+    1:5:void retryConnectUsb():84:88 -> retryConnectUsb
+    1:1:void sendData(java.lang.String):828:828 -> sendData
+    1:1:void setDebug(boolean):918:918 -> setDebug
+    1:25:int setMaxtare(float):293:317 -> setMaxtare
+    1:20:int setPeel(java.lang.String):520:539 -> setPeel
+    1:25:int setPowerLevel(com.ble.mylibrary.interfaces.PowerLevel):675:699 -> setPowerLevel
+    1:25:int setSensormodel(int):256:280 -> setSensormodel
+    1:25:int setSleepLevel(com.ble.mylibrary.interfaces.SleepLevel):712:736 -> setSleepLevel
+    1:11:void setWUCallback(com.ble.mylibrary.interfaces.WeightUpdateCallback):802:812 -> setWUCallback
+    1:25:int setWeightMode(com.ble.mylibrary.interfaces.WeightMode):638:662 -> setWeightMode
+    1:25:int setZeroRange(float):330:354 -> setZeroRange
+    1:25:int setZeroSpeed(int):367:391 -> setZeroSpeed
+    1:1:void startscan(boolean,com.ble.mylibrary.outdevice.LScaleHelper$ScanCallback2):817:817 -> startscan
+    1:1:void stopscan():833:833 -> stopscan
+    1:26:int tare():144:169 -> tare
+    1:25:int zero():104:128 -> zero
+com.ble.mylibrary.outdevice.LScaleHelper$1 -> com.ble.mylibrary.outdevice.LScaleHelper$j:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):115:115 -> <init>
+    1:1:void err(int):123:123 -> err
+    1:1:void ok(java.lang.Object[]):118:118 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$10 -> com.ble.mylibrary.outdevice.LScaleHelper$a:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):448:448 -> <init>
+    1:1:void err(int):457:457 -> err
+    1:2:void ok(java.lang.Object[]):451:452 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$11 -> com.ble.mylibrary.outdevice.LScaleHelper$b:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):486:486 -> <init>
+    1:1:void err(int):495:495 -> err
+    1:2:void ok(java.lang.Object[]):489:490 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$12 -> com.ble.mylibrary.outdevice.LScaleHelper$c:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):526:526 -> <init>
+    1:1:void err(int):534:534 -> err
+    1:1:void ok(java.lang.Object[]):529:529 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$13 -> com.ble.mylibrary.outdevice.LScaleHelper$d:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):560:560 -> <init>
+    1:1:void err(int):568:568 -> err
+    1:1:void ok(java.lang.Object[]):563:563 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$14 -> com.ble.mylibrary.outdevice.LScaleHelper$e:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):602:602 -> <init>
+    1:1:void err(int):610:610 -> err
+    1:1:void ok(java.lang.Object[]):605:605 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$15 -> com.ble.mylibrary.outdevice.LScaleHelper$f:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):647:647 -> <init>
+    1:1:void err(int):655:655 -> err
+    1:1:void ok(java.lang.Object[]):650:650 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$16 -> com.ble.mylibrary.outdevice.LScaleHelper$g:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):684:684 -> <init>
+    1:1:void err(int):692:692 -> err
+    1:1:void ok(java.lang.Object[]):687:687 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$17 -> com.ble.mylibrary.outdevice.LScaleHelper$h:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):721:721 -> <init>
+    1:1:void err(int):729:729 -> err
+    1:1:void ok(java.lang.Object[]):724:724 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$18 -> com.ble.mylibrary.outdevice.LScaleHelper$i:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):762:762 -> <init>
+    1:1:void err(int):772:772 -> err
+    1:2:void ok(java.lang.Object[]):766:767 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$2 -> com.ble.mylibrary.outdevice.LScaleHelper$k:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):154:154 -> <init>
+    1:1:void err(int):162:162 -> err
+    1:1:void ok(java.lang.Object[]):157:157 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$3 -> com.ble.mylibrary.outdevice.LScaleHelper$l:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):189:189 -> <init>
+    1:1:void err(int):198:198 -> err
+    1:2:void ok(java.lang.Object[]):192:193 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$4 -> com.ble.mylibrary.outdevice.LScaleHelper$m:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):226:226 -> <init>
+    1:1:void err(int):235:235 -> err
+    1:2:void ok(java.lang.Object[]):229:230 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$5 -> com.ble.mylibrary.outdevice.LScaleHelper$n:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):265:265 -> <init>
+    1:1:void err(int):273:273 -> err
+    1:1:void ok(java.lang.Object[]):268:268 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$6 -> com.ble.mylibrary.outdevice.LScaleHelper$o:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):302:302 -> <init>
+    1:1:void err(int):310:310 -> err
+    1:1:void ok(java.lang.Object[]):305:305 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$7 -> com.ble.mylibrary.outdevice.LScaleHelper$p:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):339:339 -> <init>
+    1:1:void err(int):347:347 -> err
+    1:1:void ok(java.lang.Object[]):342:342 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$8 -> com.ble.mylibrary.outdevice.LScaleHelper$q:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):376:376 -> <init>
+    1:1:void err(int):384:384 -> err
+    1:1:void ok(java.lang.Object[]):379:379 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$9 -> com.ble.mylibrary.outdevice.LScaleHelper$r:
+    com.ble.mylibrary.outdevice.LScaleHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.LScaleHelper):411:411 -> <init>
+    1:1:void err(int):420:420 -> err
+    1:2:void ok(java.lang.Object[]):414:415 -> ok
+com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2 -> com.ble.mylibrary.outdevice.LScaleHelper$s:
+    void connectResult(int,android.bluetooth.BluetoothDevice) -> a
+com.ble.mylibrary.outdevice.LScaleHelper$ScanCallback2 -> com.ble.mylibrary.outdevice.LScaleHelper$t:
+    void onScanning(android.bluetooth.BluetoothDevice,int) -> a
+com.ble.mylibrary.outdevice.ScaleHelperInterface -> a.a.a.g.b:
+com.ble.mylibrary.outdevice.controller.CloseCallback -> a.a.a.g.c.a:
+com.ble.mylibrary.outdevice.controller.DeviceProvider -> a.a.a.g.c.b:
+    com.ble.mylibrary.outdevice.controller.presenter.ProviderPresenter presenter -> d
+    double pre_voltage -> a
+    com.ble.mylibrary.interfaces.BatteryStatusCallback batteryStatusCallback -> e
+    boolean pre_ischarge -> b
+    com.ble.mylibrary.interfaces.QModeCallback qModeCallback -> f
+    com.ble.mylibrary.interfaces.ReceviCallback receiveCallback -> c
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.presenter.ProviderPresenter):51:51 -> <init>
+    2:36:void <init>(com.ble.mylibrary.outdevice.controller.presenter.ProviderPresenter):19:53 -> <init>
+    1:1:com.ble.mylibrary.interfaces.BatteryStatusCallback access$000(com.ble.mylibrary.outdevice.controller.DeviceProvider):18:18 -> a
+    2:2:double access$102(com.ble.mylibrary.outdevice.controller.DeviceProvider,double):18:18 -> a
+    3:3:boolean access$202(com.ble.mylibrary.outdevice.controller.DeviceProvider,boolean):18:18 -> a
+    4:4:com.ble.mylibrary.interfaces.QModeCallback access$302(com.ble.mylibrary.outdevice.controller.DeviceProvider,com.ble.mylibrary.interfaces.QModeCallback):18:18 -> a
+    5:5:void getBatteryStatus(com.ble.mylibrary.interfaces.BatteryStatusCallback):65:65 -> a
+    6:8:void getWeightMode(com.ble.mylibrary.interfaces.QModeCallback):72:74 -> a
+    1:1:double access$100(com.ble.mylibrary.outdevice.controller.DeviceProvider):18:18 -> b
+    1:1:boolean access$200(com.ble.mylibrary.outdevice.controller.DeviceProvider):18:18 -> c
+    1:1:com.ble.mylibrary.interfaces.QModeCallback access$300(com.ble.mylibrary.outdevice.controller.DeviceProvider):18:18 -> d
+com.ble.mylibrary.outdevice.controller.DeviceProvider$1 -> a.a.a.g.c.b$a:
+    com.ble.mylibrary.outdevice.controller.DeviceProvider this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceProvider):22:22 -> <init>
+    1:18:void onRecive(byte[]):25:42 -> onRecive
+com.ble.mylibrary.outdevice.controller.DeviceProvider$1$1 -> a.a.a.g.c.b$a$a:
+# {"id":"sourceFile","fileName":"DeviceProvider.java"}
+    com.ble.mylibrary.outdevice.controller.DeviceProvider$1 this$1 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceProvider$1):31:31 -> <init>
+    1:1:void run():34:34 -> run
+com.ble.mylibrary.outdevice.controller.DeviceProvider$2 -> a.a.a.g.c.b$b:
+    com.ble.mylibrary.outdevice.controller.DeviceProvider this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceProvider):74:74 -> <init>
+    1:1:void close():77:77 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender -> a.a.a.g.c.c:
+    com.ble.mylibrary.interfaces.ResetNameCallback resetNameCallback -> h
+    com.ble.mylibrary.interfaces.PeelCallback peelCallback -> i
+    com.ble.mylibrary.interfaces.ModeCallback modeCallback -> f
+    com.ble.mylibrary.interfaces.DeviceSetOrdersCallback normalcallback -> m
+    com.ble.mylibrary.interfaces.MaxWeightCallback maxWeightCallback -> n
+    com.ble.mylibrary.interfaces.SensorTypeCallback sensorTypeCallback -> l
+    com.ble.mylibrary.interfaces.ReceviCallback receiveCallback -> a
+    com.ble.mylibrary.interfaces.ClearPeelCallback clearPeelCallback -> p
+    com.ble.mylibrary.interfaces.PowerCallback powercallback -> c
+    com.ble.mylibrary.interfaces.SleepCallback sleepCallback -> d
+    com.ble.mylibrary.interfaces.ZeroRangeCallback zeroRangeCallback -> k
+    com.ble.mylibrary.interfaces.ZeroSpeedCallback zeroSpeedCallback -> o
+    com.ble.mylibrary.interfaces.MaxPeelCallback maxPeelCallback -> j
+    com.ble.mylibrary.outdevice.controller.presenter.SenderPresenter presenter -> b
+    com.ble.mylibrary.interfaces.ZhipiCallback zhipiCallback -> e
+    com.ble.mylibrary.interfaces.ZeroCallback zeroCallback -> g
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.presenter.SenderPresenter):100:100 -> <init>
+    2:67:void <init>(com.ble.mylibrary.outdevice.controller.presenter.SenderPresenter):37:102 -> <init>
+    1:1:com.ble.mylibrary.interfaces.ZhipiCallback access$000(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> a
+    2:2:com.ble.mylibrary.interfaces.ZhipiCallback access$002(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ZhipiCallback):36:36 -> a
+    3:3:com.ble.mylibrary.interfaces.ZeroRangeCallback access$1002(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ZeroRangeCallback):36:36 -> a
+    4:4:com.ble.mylibrary.interfaces.DeviceSetOrdersCallback access$1102(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):36:36 -> a
+    5:5:com.ble.mylibrary.interfaces.SensorTypeCallback access$1202(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.SensorTypeCallback):36:36 -> a
+    6:6:com.ble.mylibrary.interfaces.PowerCallback access$1302(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.PowerCallback):36:36 -> a
+    7:7:com.ble.mylibrary.interfaces.ModeCallback access$202(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ModeCallback):36:36 -> a
+    8:8:com.ble.mylibrary.interfaces.ZeroCallback access$302(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ZeroCallback):36:36 -> a
+    9:9:com.ble.mylibrary.interfaces.ResetNameCallback access$402(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ResetNameCallback):36:36 -> a
+    10:10:com.ble.mylibrary.interfaces.PeelCallback access$502(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.PeelCallback):36:36 -> a
+    11:11:com.ble.mylibrary.interfaces.ClearPeelCallback access$602(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ClearPeelCallback):36:36 -> a
+    12:12:com.ble.mylibrary.interfaces.MaxPeelCallback access$702(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.MaxPeelCallback):36:36 -> a
+    13:13:com.ble.mylibrary.interfaces.MaxWeightCallback access$802(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.MaxWeightCallback):36:36 -> a
+    14:14:com.ble.mylibrary.interfaces.ZeroSpeedCallback access$902(com.ble.mylibrary.outdevice.controller.DeviceSender,com.ble.mylibrary.interfaces.ZeroSpeedCallback):36:36 -> a
+    15:48:void set_zpData(java.lang.String,com.ble.mylibrary.interfaces.ZhipiCallback):173:206 -> a
+    49:57:void setWeightMode(com.ble.mylibrary.interfaces.WeightMode,com.ble.mylibrary.interfaces.ModeCallback):217:225 -> a
+    58:62:void setZero(com.ble.mylibrary.interfaces.ZeroCallback):238:242 -> a
+    63:63:void sendData(java.lang.String):251:251 -> a
+    64:82:void resetName(java.lang.String,com.ble.mylibrary.interfaces.ResetNameCallback):260:278 -> a
+    83:85:void setPeel(com.ble.mylibrary.interfaces.PeelCallback):296:298 -> a
+    86:88:void queryMaxTare(com.ble.mylibrary.interfaces.MaxPeelCallback):309:311 -> a
+    89:91:void queryZeroRange(com.ble.mylibrary.interfaces.ZeroRangeCallback):322:324 -> a
+    92:94:void querySensormodel(com.ble.mylibrary.interfaces.SensorTypeCallback):335:337 -> a
+    95:98:void setSensormodel(int,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):348:351 -> a
+    99:105:void setMaxtare(float,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):362:368 -> a
+    106:108:void queryZeroSpeed(com.ble.mylibrary.interfaces.ZeroSpeedCallback):410:412 -> a
+    109:111:void queryMaxWeight(com.ble.mylibrary.interfaces.MaxWeightCallback):423:425 -> a
+    112:114:void setClearPeel(com.ble.mylibrary.interfaces.ClearPeelCallback):436:438 -> a
+    115:117:void setPower(com.ble.mylibrary.interfaces.PowerLevel,com.ble.mylibrary.interfaces.PowerCallback):448:450 -> a
+    118:120:void setSleep(com.ble.mylibrary.interfaces.SleepLevel,com.ble.mylibrary.interfaces.SleepCallback):459:461 -> a
+    1:1:com.ble.mylibrary.outdevice.controller.presenter.SenderPresenter access$100(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> b
+    2:25:void set_zpData2(java.lang.String,com.ble.mylibrary.interfaces.ZhipiCallback):128:151 -> b
+    26:32:void setZeroRange(float,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):379:385 -> b
+    33:36:void setZeroSpeed(int,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):396:399 -> b
+    1:1:com.ble.mylibrary.interfaces.ZeroRangeCallback access$1000(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> c
+    1:1:com.ble.mylibrary.interfaces.DeviceSetOrdersCallback access$1100(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> d
+    1:1:com.ble.mylibrary.interfaces.SensorTypeCallback access$1200(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> e
+    1:1:com.ble.mylibrary.interfaces.PowerCallback access$1300(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> f
+    1:1:com.ble.mylibrary.interfaces.SleepCallback access$1400(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> g
+    1:1:com.ble.mylibrary.interfaces.ModeCallback access$200(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> h
+    1:1:com.ble.mylibrary.interfaces.ZeroCallback access$300(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> i
+    1:1:com.ble.mylibrary.interfaces.ResetNameCallback access$400(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> j
+    1:1:com.ble.mylibrary.interfaces.PeelCallback access$500(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> k
+    1:1:com.ble.mylibrary.interfaces.ClearPeelCallback access$600(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> l
+    1:1:com.ble.mylibrary.interfaces.MaxPeelCallback access$700(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> m
+    1:1:com.ble.mylibrary.interfaces.MaxWeightCallback access$800(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> n
+    1:1:com.ble.mylibrary.interfaces.ZeroSpeedCallback access$900(com.ble.mylibrary.outdevice.controller.DeviceSender):36:36 -> o
+com.ble.mylibrary.outdevice.controller.DeviceSender$1 -> a.a.a.g.c.c$k:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):37:37 -> <init>
+    1:43:void onRecive(byte[]):43:85 -> onRecive
+com.ble.mylibrary.outdevice.controller.DeviceSender$10 -> a.a.a.g.c.c$a:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):324:324 -> <init>
+    1:1:void close():327:327 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$11 -> a.a.a.g.c.c$b:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):337:337 -> <init>
+    1:1:void close():340:340 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$12 -> a.a.a.g.c.c$c:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):351:351 -> <init>
+    1:1:void close():354:354 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$13 -> a.a.a.g.c.c$d:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):368:368 -> <init>
+    1:1:void close():371:371 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$14 -> a.a.a.g.c.c$e:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):385:385 -> <init>
+    1:1:void close():388:388 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$15 -> a.a.a.g.c.c$f:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):399:399 -> <init>
+    1:1:void close():402:402 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$16 -> a.a.a.g.c.c$g:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):412:412 -> <init>
+    1:1:void close():415:415 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$17 -> a.a.a.g.c.c$h:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):425:425 -> <init>
+    1:1:void close():428:428 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$18 -> a.a.a.g.c.c$i:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):438:438 -> <init>
+    1:1:void close():441:441 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$19 -> a.a.a.g.c.c$j:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):450:450 -> <init>
+    1:1:void close():453:453 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$2 -> a.a.a.g.c.c$m:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):151:151 -> <init>
+    1:1:void close():154:154 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$20 -> a.a.a.g.c.c$l:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):461:461 -> <init>
+    1:1:void close():464:464 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$3 -> a.a.a.g.c.c$n:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):206:206 -> <init>
+    1:1:void close():209:209 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$4 -> a.a.a.g.c.c$o:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):225:225 -> <init>
+    1:1:void close():228:228 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$5 -> a.a.a.g.c.c$p:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):242:242 -> <init>
+    1:1:void close():245:245 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$6 -> a.a.a.g.c.c$q:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> b
+    java.lang.String val$bleName -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender,java.lang.String):264:264 -> <init>
+    1:6:void run():268:273 -> run
+com.ble.mylibrary.outdevice.controller.DeviceSender$7 -> a.a.a.g.c.c$r:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):278:278 -> <init>
+    1:1:void close():281:281 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$8 -> a.a.a.g.c.c$s:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):298:298 -> <init>
+    1:1:void close():301:301 -> close
+com.ble.mylibrary.outdevice.controller.DeviceSender$9 -> a.a.a.g.c.c$t:
+    com.ble.mylibrary.outdevice.controller.DeviceSender this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.DeviceSender):311:311 -> <init>
+    1:1:void close():314:314 -> close
+com.ble.mylibrary.outdevice.controller.presenter.ProviderPresenter -> a.a.a.g.c.d.a:
+    1:1:void <init>():10:10 -> <init>
+    1:12:void checkWeightModeResult(java.lang.String,com.ble.mylibrary.interfaces.QModeCallback):14:25 -> a
+com.ble.mylibrary.outdevice.controller.presenter.SenderPresenter -> a.a.a.g.c.d.b:
+    1:1:void <init>():29:29 -> <init>
+    1:21:void checkSetPeelDataResult(java.lang.String,com.ble.mylibrary.interfaces.ZhipiCallback):31:51 -> a
+    22:24:void checkChangeModeResult(java.lang.String,com.ble.mylibrary.interfaces.ModeCallback):67:69 -> a
+    25:33:void checkZeroResult(java.lang.String,com.ble.mylibrary.interfaces.ZeroCallback):75:83 -> a
+    34:35:void checkZeroResult(java.lang.String,com.ble.mylibrary.interfaces.ZeroCallback):79:80 -> a
+    36:37:void checkZeroResult(java.lang.String,com.ble.mylibrary.interfaces.ZeroCallback):76:77 -> a
+    38:55:void checkPeelResult(java.lang.String,com.ble.mylibrary.interfaces.PeelCallback):88:105 -> a
+    56:57:void checkPeelResult(java.lang.String,com.ble.mylibrary.interfaces.PeelCallback):95:96 -> a
+    58:59:void checkPeelResult(java.lang.String,com.ble.mylibrary.interfaces.PeelCallback):92:93 -> a
+    60:65:void checkClearPeelResult(java.lang.String,com.ble.mylibrary.interfaces.ClearPeelCallback):111:116 -> a
+    66:67:void checkClearPeelResult(java.lang.String,com.ble.mylibrary.interfaces.ClearPeelCallback):112:113 -> a
+    68:70:void checkResetName(java.lang.String,com.ble.mylibrary.interfaces.ResetNameCallback):121:123 -> a
+    71:73:void checkPowerResult(java.lang.String,com.ble.mylibrary.interfaces.PowerCallback):128:130 -> a
+    74:76:void checkSleepResult(java.lang.String,com.ble.mylibrary.interfaces.SleepCallback):135:137 -> a
+    77:86:void checkMaxPeel(java.lang.String,com.ble.mylibrary.interfaces.MaxPeelCallback):141:150 -> a
+    87:96:void checkMaxWeight(java.lang.String,com.ble.mylibrary.interfaces.MaxWeightCallback):155:164 -> a
+    97:106:void checkZeroRange(java.lang.String,com.ble.mylibrary.interfaces.ZeroRangeCallback):170:179 -> a
+    107:113:void checkZeroSpeed(java.lang.String,com.ble.mylibrary.interfaces.ZeroSpeedCallback):184:190 -> a
+    114:120:void checkSensorType(java.lang.String,com.ble.mylibrary.interfaces.SensorTypeCallback):195:201 -> a
+    121:126:void checkNormalResult(java.lang.String,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):206:211 -> a
+com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter -> a.a.a.g.c.d.c:
+    java.lang.String address -> f
+    boolean isStable -> n
+    boolean isPeelLight -> o
+    java.lang.String weight -> k
+    boolean isFixed -> j
+    java.math.BigDecimal weight_b -> l
+    java.util.regex.Pattern p_v -> r
+    com.ble.mylibrary.outdevice.controller.DeviceProvider mProvider -> h
+    java.util.regex.Pattern p_dot -> q
+    com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2 connectCallback2 -> c
+    com.ble.mylibrary.outdevice.controller.DeviceSender mSender -> i
+    com.ble.mylibrary.interfaces.ScanCallback mScanCallback -> e
+    android.content.Context context -> g
+    com.ble.mylibrary.interfaces.BDCallback bdcallback -> p
+    com.ble.mylibrary.outdevice.LScaleHelper$ScanCallback2 scancallback2 -> b
+    com.ble.mylibrary.interfaces.WeightUpdateCallback dataCallBack -> a
+    com.ble.mylibrary.interfaces.ConnectCallback mIConnectCallback -> d
+    float peel_data -> m
+    com.ble.mylibrary.interfaces.ReceviCallback receiveCallback -> s
+    1:297:void <clinit>():164:460 -> <clinit>
+    1:1:void <init>():269:269 -> <init>
+    2:204:void <init>():70:272 -> <init>
+    1:1:java.util.regex.Pattern access$000(com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter):56:56 -> a
+    2:2:com.ble.mylibrary.interfaces.WeightUpdateCallback access$100():56:56 -> a
+    3:3:java.math.BigDecimal access$202(com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter,java.math.BigDecimal):56:56 -> a
+    4:4:java.lang.String access$402(java.lang.String):56:56 -> a
+    5:5:void setWUCallback(com.ble.mylibrary.interfaces.WeightUpdateCallback):284:284 -> a
+    6:6:void getBatteryStatus(com.ble.mylibrary.interfaces.BatteryStatusCallback):291:291 -> a
+    7:7:void set_peel(java.lang.String,com.ble.mylibrary.interfaces.ZhipiCallback):298:298 -> a
+    8:8:void setWeightMode(com.ble.mylibrary.interfaces.WeightMode,com.ble.mylibrary.interfaces.ModeCallback):313:313 -> a
+    9:9:void getWeightMode(com.ble.mylibrary.interfaces.QModeCallback):320:320 -> a
+    10:10:void setZero(com.ble.mylibrary.interfaces.ZeroCallback):327:327 -> a
+    11:11:void resetName(java.lang.String,com.ble.mylibrary.interfaces.ResetNameCallback):331:331 -> a
+    12:12:void setPeel(com.ble.mylibrary.interfaces.PeelCallback):342:342 -> a
+    13:13:void queryMaxTare(com.ble.mylibrary.interfaces.MaxPeelCallback):349:349 -> a
+    14:14:void queryZeroRange(com.ble.mylibrary.interfaces.ZeroRangeCallback):356:356 -> a
+    15:15:void querySensormodel(com.ble.mylibrary.interfaces.SensorTypeCallback):363:363 -> a
+    16:16:void setSensormodel(int,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):370:370 -> a
+    17:17:void setMaxtare(float,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):377:377 -> a
+    18:18:void queryMaxWeight(com.ble.mylibrary.interfaces.MaxWeightCallback):398:398 -> a
+    19:19:void queryZeroSpeed(com.ble.mylibrary.interfaces.ZeroSpeedCallback):405:405 -> a
+    20:20:void setClearPeel(com.ble.mylibrary.interfaces.ClearPeelCallback):412:412 -> a
+    21:23:void startScan(boolean,com.ble.mylibrary.outdevice.LScaleHelper$ScanCallback2):419:421 -> a
+    24:26:void connect(android.bluetooth.BluetoothDevice,com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2):425:427 -> a
+    27:29:void connect(java.lang.String,com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2):431:433 -> a
+    30:30:void startRangeFixed(boolean):444:444 -> a
+    31:31:void getBDData(com.ble.mylibrary.interfaces.BDCallback):448:448 -> a
+    32:32:void setPower(com.ble.mylibrary.interfaces.PowerLevel,com.ble.mylibrary.interfaces.PowerCallback):452:452 -> a
+    33:33:void setSleep(com.ble.mylibrary.interfaces.SleepLevel,com.ble.mylibrary.interfaces.SleepCallback):456:456 -> a
+    34:35:void requestAddress(android.content.Context):464:465 -> a
+    1:1:java.math.BigDecimal access$200(com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter):56:56 -> b
+    2:2:java.lang.String access$400():56:56 -> b
+    3:3:void sendData(java.lang.String):335:335 -> b
+    4:4:void setZeroRange(float,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):384:384 -> b
+    5:5:void setZeroSpeed(int,com.ble.mylibrary.interfaces.DeviceSetOrdersCallback):391:391 -> b
+    1:1:com.ble.mylibrary.interfaces.BDCallback access$300(com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter):56:56 -> c
+    2:2:android.content.Context access$500():56:56 -> c
+    1:1:com.ble.mylibrary.outdevice.LScaleHelper$ConnectCallback2 access$600():56:56 -> d
+    1:1:void access$700():56:56 -> e
+    1:1:void access$800():56:56 -> f
+    1:1:com.ble.mylibrary.outdevice.LScaleHelper$ScanCallback2 access$900():56:56 -> g
+    1:2:void retryConnect():206:207 -> h
+    1:3:void setDataCallDisconnect():212:214 -> i
+    1:1:void stopScan():437:437 -> j
+    1:1:void wakeUpWeight():306:306 -> k
+com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter$1 -> a.a.a.g.c.d.c$a:
+    com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter):78:78 -> <init>
+    1:1:void lambda$onRecive$0(java.lang.String):151:151 -> a
+    1:70:void onRecive(byte[]):82:151 -> onRecive
+    1:2:void onRssi(int):158:159 -> onRssi
+com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter$1$1 -> a.a.a.g.c.d.c$a$a:
+# {"id":"sourceFile","fileName":"SwitchPresenter.java"}
+    com.ble.mylibrary.interfaces.PeelMode val$peelMode -> b
+    boolean val$isZeroLight -> a
+    com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter$1 this$1 -> c
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter$1,boolean,com.ble.mylibrary.interfaces.PeelMode):139:139 -> <init>
+    1:2:void run():142:143 -> run
+com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter$2 -> a.a.a.g.c.d.c$b:
+    1:1:void <init>():164:164 -> <init>
+    1:9:void onDisconnect(boolean):192:200 -> onDisconnect
+    1:9:void onFaild(com.ble.mylibrary.exception.BleException):177:185 -> onFaild
+    1:5:void onSuccess(android.bluetooth.BluetoothDevice):167:171 -> onSuccess
+com.ble.mylibrary.outdevice.controller.presenter.SwitchPresenter$3 -> a.a.a.g.c.d.c$c:
+    1:1:void <init>():219:219 -> <init>
+    1:1:void err(int):264:264 -> err
+    1:19:void onScanning(android.bluetooth.BluetoothDevice,int,byte[]):238:256 -> onScanning
+com.ble.mylibrary.outdevice.controller.presenter.TimerPresenter -> a.a.a.g.c.d.d:
+    com.ble.mylibrary.outdevice.controller.CloseCallback closeCallback -> b
+    java.util.Timer mTimer -> a
+    1:1:void <init>():18:18 -> <init>
+    1:14:void startTimer(com.ble.mylibrary.interfaces.DeviceOrdersCallback,com.ble.mylibrary.outdevice.controller.CloseCallback):23:36 -> a
+    15:28:void startTimer(com.ble.mylibrary.interfaces.DeviceOrdersCallback,com.ble.mylibrary.outdevice.controller.CloseCallback):25:38 -> a
+    29:34:void resetTask():42:47 -> a
+com.ble.mylibrary.outdevice.controller.presenter.TimerPresenter$1 -> a.a.a.g.c.d.d$a:
+    com.ble.mylibrary.interfaces.DeviceOrdersCallback val$callback -> a
+    com.ble.mylibrary.outdevice.controller.presenter.TimerPresenter this$0 -> b
+    1:1:void <init>(com.ble.mylibrary.outdevice.controller.presenter.TimerPresenter,com.ble.mylibrary.interfaces.DeviceOrdersCallback):25:25 -> <init>
+    1:7:void run():28:34 -> run
+com.ble.mylibrary.outdevice.system.LSSystemHelper -> a.a.a.g.d.a:
+    android.content.Context context -> b
+    com.ble.mylibrary.outdevice.system.LSSystemHelper helper -> a
+    1:2:void <init>():23:24 -> <init>
+    1:4:com.ble.mylibrary.outdevice.system.LSSystemHelper getInstance():17:20 -> a
+    5:5:void setContext(android.content.Context):28:28 -> a
+    6:17:void setModeChange(boolean):60:71 -> a
+    18:26:void setArgLiner(java.lang.String):93:101 -> a
+    1:12:void setUnitChange(boolean):76:87 -> b
+    13:14:boolean isConnected():107:108 -> b
+    1:8:void queryArgLinear():33:40 -> c
+    1:8:void queryCoreZero():45:52 -> d
+com.ble.mylibrary.outdevice.system.SystemReceiveCallback -> a.a.a.g.d.b:
+    android.content.Context context -> a
+    1:2:void <init>(android.content.Context):13:14 -> <init>
+    1:1:void lambda$syncData$0(java.lang.String):26:26 -> a
+    1:1:void lambda$syncData$1(java.lang.String):28:28 -> b
+    1:4:void syncData(java.lang.String):25:28 -> c
+    1:3:void onRecive(byte[]):19:21 -> onRecive
+com.ble.mylibrary.request.IRequestQueue -> a.a.a.h.a:
+    java.lang.Object get(java.lang.String) -> a
+    void set(java.lang.String,java.lang.Object) -> a
+com.ble.mylibrary.request.ReceviRequestQueue -> a.a.a.h.b:
+    java.util.LinkedHashMap map -> b
+    com.ble.mylibrary.request.ReceviRequestQueue instance -> a
+    1:1:void <init>():17:17 -> <init>
+    2:2:void <init>():15:15 -> <init>
+    1:1:java.lang.Object get(java.lang.String):13:13 -> a
+    2:2:void set(java.lang.String,java.lang.Object):13:13 -> a
+    3:8:com.ble.mylibrary.request.ReceviRequestQueue getInstance():20:25 -> a
+    9:9:void set(java.lang.String,com.ble.mylibrary.interfaces.ReceviCallback):30:30 -> a
+    1:1:com.ble.mylibrary.interfaces.ReceviCallback get(java.lang.String):35:35 -> b
+    2:2:java.util.HashMap getMap():38:38 -> b
+    1:1:void removeRequest(java.lang.String):41:41 -> c
+com.ble.mylibrary.serial.ComBean -> a.a.a.i.a:
+    byte[] bRec -> a
+    java.lang.String sComPort -> c
+    java.lang.String sRecTime -> b
+    1:1:void <init>(java.lang.String,byte[],int):13:13 -> <init>
+    2:13:void <init>(java.lang.String,byte[],int):10:21 -> <init>
+com.ble.mylibrary.serial.MyFunc -> a.a.a.i.b:
+    1:1:void <init>():6:6 -> <init>
+    int isOdd(int) -> a
+    1:1:byte HexToByte(java.lang.String):21:21 -> a
+    2:2:java.lang.String Byte2Hex(java.lang.Byte):26:26 -> a
+    3:10:java.lang.String ByteArrToHex(byte[]):31:38 -> a
+    11:17:java.lang.String ByteArrToHex(byte[],int,int):43:49 -> a
+    1:14:byte[] HexToByteArr(java.lang.String):55:68 -> b
+    1:1:int HexToInt(java.lang.String):16:16 -> c
+com.ble.mylibrary.serial.SerialHelper -> a.a.a.i.c:
+    java.lang.String sPort -> f
+    android_serialport_api.SerialPort mSerialPort -> a
+    int iDelay -> j
+    java.io.OutputStream mOutputStream -> b
+    com.ble.mylibrary.serial.SerialHelper$ReadThread mReadThread -> d
+    com.ble.mylibrary.serial.SerialHelper$SendThread mSendThread -> e
+    int iBaudRate -> g
+    java.io.InputStream mInputStream -> c
+    boolean _isOpen -> h
+    byte[] _bLoopData -> i
+    1:1:void <init>(java.lang.String,int):29:29 -> <init>
+    2:11:void <init>(java.lang.String,int):22:31 -> <init>
+    12:12:void <init>():35:35 -> <init>
+    13:13:void <init>(java.lang.String):39:39 -> <init>
+    14:14:void <init>(java.lang.String,java.lang.String):43:43 -> <init>
+    void onDataReceived(com.ble.mylibrary.serial.ComBean) -> a
+    1:1:java.io.InputStream access$200(com.ble.mylibrary.serial.SerialHelper):16:16 -> a
+    2:8:void close():65:71 -> a
+    9:11:void send(byte[]):77:79 -> a
+    12:13:void sendHex(java.lang.String):85:86 -> a
+    14:17:boolean setBaudRate(int):169:172 -> a
+    1:1:android_serialport_api.SerialPort access$300(com.ble.mylibrary.serial.SerialHelper):16:16 -> b
+    2:3:void sendTxt(java.lang.String):91:92 -> b
+    4:4:int getBaudRate():165:165 -> b
+    5:5:void setbLoopData(byte[]):208:208 -> b
+    6:6:void setiDelay(int):228:228 -> b
+    1:1:java.lang.String access$400(com.ble.mylibrary.serial.SerialHelper):16:16 -> c
+    2:3:boolean setBaudRate(java.lang.String):178:179 -> c
+    4:4:java.lang.String getPort():184:184 -> c
+    1:1:int access$500(com.ble.mylibrary.serial.SerialHelper):16:16 -> d
+    2:2:byte[] getbLoopData():203:203 -> d
+    3:3:void setHexLoopData(java.lang.String):218:218 -> d
+    1:4:boolean setPort(java.lang.String):188:191 -> e
+    5:5:int getiDelay():223:223 -> e
+    1:1:boolean isOpen():198:198 -> f
+    2:2:void setTxtLoopData(java.lang.String):213:213 -> f
+    1:13:void open():48:60 -> g
+    1:2:void startSend():233:234 -> h
+    1:2:void stopSend():240:241 -> i
+com.ble.mylibrary.serial.SerialHelper$1 -> a.a.a.i.c$a:
+com.ble.mylibrary.serial.SerialHelper$ReadThread -> a.a.a.i.c$b:
+    com.ble.mylibrary.serial.SerialHelper this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.serial.SerialHelper):96:96 -> <init>
+    2:2:void <init>(com.ble.mylibrary.serial.SerialHelper,com.ble.mylibrary.serial.SerialHelper$1):96:96 -> <init>
+    1:20:void run():99:118 -> run
+com.ble.mylibrary.serial.SerialHelper$SendThread -> a.a.a.i.c$c:
+    com.ble.mylibrary.serial.SerialHelper this$0 -> b
+    boolean suspendFlag -> a
+    1:2:void <init>(com.ble.mylibrary.serial.SerialHelper):126:127 -> <init>
+    3:3:void <init>(com.ble.mylibrary.serial.SerialHelper,com.ble.mylibrary.serial.SerialHelper$1):126:126 -> <init>
+    1:2:void setResume():158:159 -> a
+    1:1:void setSuspendFlag():153:153 -> b
+    1:16:void run():131:146 -> run
+    17:17:void run():141:141 -> run
+com.ble.mylibrary.serial.SerialManager -> a.a.a.i.d:
+    com.ble.mylibrary.serial.SerialManager instance -> a
+    android_serialport_api.SerialPortFinder mSerialPortFinder -> d
+    com.ble.mylibrary.serial.SerialManager$SerialControl com_scal -> b
+    com.ble.mylibrary.interfaces.WeightUpdateCallback wucb -> f
+    com.ble.mylibrary.serial.SerialManager$DispQueueThread dispQueue -> c
+    com.ble.mylibrary.request.ReceviRequestQueue mReceviRequestQueue -> e
+    1:12:void <init>():23:34 -> <init>
+    1:1:com.ble.mylibrary.request.ReceviRequestQueue access$100(com.ble.mylibrary.serial.SerialManager):21:21 -> a
+    2:3:void sendScalData(java.lang.String):91:92 -> a
+    4:9:void closeScalPort():97:102 -> a
+    10:10:void setWUCallback(com.ble.mylibrary.interfaces.WeightUpdateCallback):152:152 -> a
+    1:1:com.ble.mylibrary.serial.SerialManager$DispQueueThread access$200(com.ble.mylibrary.serial.SerialManager):21:21 -> b
+    2:5:com.ble.mylibrary.serial.SerialManager getInstance():26:29 -> b
+    1:5:boolean init():38:42 -> c
+    1:1:boolean isConnect():148:148 -> d
+    1:3:void notiyUsbColose():155:157 -> e
+    1:39:boolean openScalePort():47:85 -> f
+    40:41:boolean openScalePort():80:81 -> f
+    42:43:boolean openScalePort():76:77 -> f
+com.ble.mylibrary.serial.SerialManager$1 -> a.a.a.i.d$a:
+    com.ble.mylibrary.serial.SerialManager this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.serial.SerialManager):55:55 -> <init>
+    1:10:void run():58:67 -> run
+com.ble.mylibrary.serial.SerialManager$DispQueueThread -> a.a.a.i.d$b:
+    com.ble.mylibrary.serial.SerialManager this$0 -> b
+    java.util.Queue queueList -> a
+    1:2:void <init>(com.ble.mylibrary.serial.SerialManager):107:108 -> <init>
+    3:3:void <init>(com.ble.mylibrary.serial.SerialManager,com.ble.mylibrary.serial.SerialManager$1):107:107 -> <init>
+    1:1:void AddQueue(com.ble.mylibrary.serial.ComBean):136:136 -> a
+    1:17:void run():112:128 -> run
+com.ble.mylibrary.serial.SerialManager$SerialControl -> a.a.a.i.d$c:
+    com.ble.mylibrary.serial.SerialManager this$0 -> k
+    1:1:void <init>(com.ble.mylibrary.serial.SerialManager):140:140 -> <init>
+    1:1:void onDataReceived(com.ble.mylibrary.serial.ComBean):143:143 -> a
+com.ble.mylibrary.task.TaskRssi -> a.a.a.j.a:
+    1:1:void <init>():10:10 -> <init>
+    1:6:void run():15:20 -> run
+com.ble.mylibrary.usb.UsbManager -> a.a.a.k.a:
+    com.ble.mylibrary.usb.UsbManager instance -> a
+    int usbVendorId -> d
+    com.ble.mylibrary.interfaces.WeightUpdateCallback wucb -> f
+    com.ble.mylibrary.usb.entity.UsbEntity usbEntity -> b
+    int size_usb_devices -> e
+    boolean isUsbDevice -> c
+    1:17:void <init>():28:44 -> <init>
+    1:1:boolean access$000(com.ble.mylibrary.usb.UsbManager,android.hardware.usb.UsbDevice):27:27 -> a
+    2:25:com.ble.mylibrary.usb.entity.UsbEntity updateEntity(android.hardware.usb.UsbDevice,android.content.Context):54:77 -> a
+    26:35:android.hardware.usb.UsbDevice getConnectDevice():87:96 -> a
+    36:100:void initUsb(android.content.Context):108:172 -> a
+    101:109:void lambda$initUsb$0(android.content.Context,android.hardware.usb.UsbDevice):142:150 -> a
+    110:110:boolean isBattaryUsbDevice(android.hardware.usb.UsbDevice):238:238 -> a
+    111:112:android.hardware.usb.UsbDevice getWeightUsbDevice(java.util.ArrayList):249:250 -> a
+    113:113:void setWUCallback(com.ble.mylibrary.interfaces.WeightUpdateCallback):260:260 -> a
+    1:4:com.ble.mylibrary.usb.UsbManager getInstance():34:37 -> b
+    5:5:boolean isWeightUsbDevice(android.hardware.usb.UsbDevice):231:231 -> b
+    1:1:boolean getIsUsbDevice():264:264 -> c
+    1:1:com.ble.mylibrary.usb.entity.UsbEntity getWeightDeviceEntity():47:47 -> d
+    1:1:void monitorUSBState():181:181 -> e
+    1:3:void notiyUsbColose():268:270 -> f
+com.ble.mylibrary.usb.UsbManager$1 -> a.a.a.k.a$a:
+    com.ble.mylibrary.usb.UsbManager this$0 -> a
+    1:1:void <init>(com.ble.mylibrary.usb.UsbManager):181:181 -> <init>
+    1:4:void usbDeviceAttach(android.hardware.usb.UsbDevice):204:207 -> usbDeviceAttach
+    1:9:void usbDeviceDetach(android.hardware.usb.UsbDevice):185:193 -> usbDeviceDetach
+    1:3:void usbDevicePermission(android.hardware.usb.UsbDevice,boolean):218:220 -> usbDevicePermission
+com.ble.mylibrary.usb.VisUsb -> a.a.a.k.b:
+    android.content.Context context -> b
+    com.ble.mylibrary.usb.VisUsb instance -> a
+    com.ble.mylibrary.request.ReceviRequestQueue mReceviRequestQueue -> c
+    java.util.Timer timer_send -> d
+    java.util.Timer timer_check -> e
+    1:11:void <init>():35:45 -> <init>
+    1:1:void access$000(com.ble.mylibrary.usb.VisUsb,android.hardware.usb.UsbDevice,int,byte[],int):31:31 -> a
+    2:5:com.ble.mylibrary.usb.VisUsb getInstance():39:42 -> a
+    6:7:void init(android.content.Context,android.hardware.usb.UsbDevice):48:49 -> a
+    8:66:void open(android.hardware.usb.UsbDevice):54:112 -> a
+    67:68:void open(android.hardware.usb.UsbDevice):106:107 -> a
+    69:71:void open(android.hardware.usb.UsbDevice):102:104 -> a
+    72:73:void open(android.hardware.usb.UsbDevice):95:96 -> a
+    74:94:void send(java.lang.String):178:198 -> a
+    95:99:void updateReadData(android.hardware.usb.UsbDevice,int,byte[],int):224:228 -> a
+    100:107:void close(boolean):332:339 -> a
+    1:5:int writeData(android.hardware.usb.UsbDevice,int,byte[],int):206:210 -> b
+    6:23:void registerDataCallback(android.hardware.usb.UsbDevice):235:252 -> b
+    1:55:void registerModemStatusCallback(android.hardware.usb.UsbDevice):258:312 -> c
+    1:3:void requestPermission(android.hardware.usb.UsbDevice):325:327 -> d
+com.ble.mylibrary.usb.VisUsb$1 -> a.a.a.k.b$a:
+    com.ble.mylibrary.usb.VisUsb this$0 -> b
+    android.hardware.usb.UsbDevice val$usbDevice -> a
+    1:1:void <init>(com.ble.mylibrary.usb.VisUsb,android.hardware.usb.UsbDevice):235:235 -> <init>
+    1:4:void onData(int,byte[],int):244:247 -> onData
+com.ble.mylibrary.usb.VisUsb$2 -> a.a.a.k.b$b:
+    com.ble.mylibrary.usb.VisUsb this$0 -> b
+    android.hardware.usb.UsbDevice val$usbDevice -> a
+    1:1:void <init>(com.ble.mylibrary.usb.VisUsb,android.hardware.usb.UsbDevice):258:258 -> <init>
+    1:7:void onFrameError(int):298:304 -> onFrameError
+    1:7:void onOverrunError(int):269:275 -> onOverrunError
+    1:8:void onParityError(int):283:290 -> onParityError
+    1:2:void onStatusChanged(int,boolean,boolean,boolean,boolean):262:263 -> onStatusChanged
+com.ble.mylibrary.usb.entity.SerialEntity -> a.a.a.k.c.a:
+    int serialNumber -> b
+    android.hardware.usb.UsbDevice usbDevice -> a
+    1:3:void <init>(android.hardware.usb.UsbDevice,int):11:13 -> <init>
+    1:1:int getSerialNumber():21:21 -> a
+    1:1:android.hardware.usb.UsbDevice getUsbDevice():17:17 -> b
+com.ble.mylibrary.usb.entity.UsbEntity -> a.a.a.k.c.b:
+    java.util.ArrayList serialEntities -> c
+    java.lang.String description -> b
+    android.hardware.usb.UsbDevice usbDevice -> a
+    1:4:void <init>(android.hardware.usb.UsbDevice,java.lang.String,java.util.ArrayList):12:15 -> <init>
+    1:1:java.lang.String getDescription():23:23 -> a
+    1:1:java.util.ArrayList getSerialEntities():27:27 -> b
+    1:1:android.hardware.usb.UsbDevice getUsbDevice():19:19 -> c
+com.ble.mylibrary.utils.DataWatchUtils -> a.a.a.l.a:
+    java.util.regex.Pattern p_ppel_d -> w
+    java.lang.String mResult -> f
+    java.lang.String rex_voltage -> l
+    java.util.regex.Pattern p -> o
+    java.text.DecimalFormat df2 -> b
+    boolean isZeroLight -> q
+    com.ble.mylibrary.interfaces.PeelMode peelMode -> y
+    java.lang.String rex_peel -> t
+    java.util.regex.Pattern p_weight -> h
+    java.text.DecimalFormat df3 -> d
+    java.lang.String[] arr -> j
+    float peel_data -> s
+    java.math.BigDecimal total_temp -> k
+    java.lang.String rex_weight -> g
+    java.util.regex.Pattern p_ppel -> v
+    boolean isStable -> p
+    java.lang.String rex_voltage_usb -> m
+    int index_arr -> i
+    java.util.regex.Pattern pattern_voltage_usb -> n
+    java.text.DecimalFormat df1 -> c
+    boolean isPeelLight -> r
+    java.lang.String rex_peel_d -> u
+    java.lang.StringBuilder sb_peel -> x
+    java.text.DecimalFormat df4 -> e
+    java.lang.StringBuilder sb -> a
+    1:233:void <clinit>():23:255 -> <clinit>
+    1:1:void <init>():21:21 -> <init>
+    1:31:java.lang.String getWeight(java.lang.String,int):39:69 -> a
+    32:32:java.lang.String getWeight(java.lang.String,int):64:64 -> a
+    33:33:java.lang.String getWeight(java.lang.String,int):59:59 -> a
+    34:34:java.lang.String getWeight(java.lang.String,int):55:55 -> a
+    35:59:java.lang.String getWeight(java.lang.String,int):52:76 -> a
+    60:60:java.lang.String getWeight(java.lang.String,int):43:43 -> a
+    61:79:com.ble.mylibrary.interfaces.PeelMode getPeel(java.lang.String):259:277 -> a
+    80:93:java.lang.String getZhipiOrder(java.lang.String,java.lang.String,java.lang.String):349:362 -> a
+    94:95:java.lang.String getStringFromByte(byte[]):367:368 -> a
+    1:9:void getVoltage_d_d(java.lang.String):98:106 -> b
+    10:54:void getVoltage_d_d(java.lang.String):104:148 -> b
+    55:88:void set_zpData(java.lang.String,java.lang.String,java.lang.String):309:342 -> b
+    1:6:boolean isPeelLight(java.lang.String):239:244 -> c
+    1:6:boolean isStable(java.lang.String):211:216 -> d
+    1:6:boolean isZeroLight(java.lang.String):225:230 -> e
+    1:28:void setStatus(java.lang.String):173:200 -> f
+    1:6:void syncPeelData(java.lang.String):282:287 -> g
+com.ble.mylibrary.utils.DeviceUtils -> a.a.a.l.b:
+    1:1:void <init>():3:3 -> <init>
+com.ble.mylibrary.utils.LogUtils -> a.a.a.l.c:
+    java.lang.String key -> a
+    boolean debug -> b
+    1:1:void <init>():5:5 -> <init>
+    1:2:void i(java.lang.String):9:10 -> a
+    3:4:void i(java.lang.String,java.lang.String):14:15 -> a
+    5:5:void setDebug(boolean):19:19 -> a
+com.ble.mylibrary.utils.LogsFileUtils -> a.a.a.l.d:
+# {"id":"sourceFile","fileName":"LogsFileUtils.kt"}
+    com.ble.mylibrary.utils.LogsFileUtils INSTANCE -> a
+    java.lang.String filename_backup_txt -> b
+    1:1:void <clinit>():16:16 -> <clinit>
+    1:1:void <init>():12:12 -> <init>
+    1:4:void appenText_io(java.lang.String):19:19 -> a
+    6:6:void appenText_io(java.lang.String):21:21 -> a
+    7:15:java.lang.String calCacheSize():40:48 -> a
+    1:1:void appenText_io$lambda-0(java.lang.String):20:20 -> b
+    2:6:void clearLogsFile():54:58 -> b
+    7:11:void clearLogsFile():57:61 -> b
+    1:10:void appenText_ori(java.lang.String):27:36 -> c
+    11:12:java.lang.String getDate_hms3():66:67 -> c
+    1:1:java.lang.String getFilename_backup_txt():16:16 -> d
+com.ble.mylibrary.utils.UiUtils -> a.a.a.l.e:
+    android.os.Handler mHandler -> a
+    1:1:void <clinit>():11:11 -> <clinit>
+    1:1:void <init>():10:10 -> <init>
+    1:3:android.os.Handler getMainHandler():14:16 -> a
+    4:11:void runOnMainThread(java.lang.Runnable):20:27 -> a
+    12:24:java.lang.String bytesToHexString(byte[]):43:55 -> a
+    1:1:void runOnThread(java.lang.Runnable):32:32 -> b
+    2:2:boolean isMainThread():36:36 -> b

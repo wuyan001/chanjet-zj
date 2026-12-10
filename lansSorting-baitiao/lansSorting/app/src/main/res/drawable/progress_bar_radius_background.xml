@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="6dp"/>
+            <solid android:color="#B8B1B4" />
+        </shape>
+    </item>
+
+    <item android:id="@android:id/progress">
+        <!--clip会将progress的右边裁成直角，必须使用scale-->
+        <!--scale标签是定义一个scaleDrawable图形对象，scaleWidth是设置引用的图片资源显示时是否要缩放（百分比），100%不缩放-->
+        <!--不使用clip，scale可以处理progress圆角问题-->
+        <scale android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <corners android:radius="6dp"/>
+
+                <solid android:color="#2E2B2A" />
+            </shape>
+        </scale>
+    </item>
+    <item android:id="@android:id/secondaryProgress">
+        <!--不缩放-->
+        <scale android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <solid android:color="#E83FD1" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".activity.GoodsOptionsActivity">
+
+        <TextView
+            android:id="@+id/tv_bizdate"
+            style="@style/btn_select_option"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            tools:text="2025-10-20"
+            app:layout_constraintEnd_toStartOf="@+id/tv_path"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_path"
+            style="@style/btn_select_option"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:text="全部路线"
+            app:layout_constraintBaseline_toBaselineOf="@+id/tv_bizdate"
+            app:layout_constraintEnd_toStartOf="@+id/tv_sortstate"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/tv_bizdate" />
+
+        <TextView
+            android:id="@+id/tv_sortstate"
+            style="@style/btn_select_option"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="32dp"
+            android:text="全部状态"
+            app:layout_constraintBaseline_toBaselineOf="@+id/tv_bizdate"
+            app:layout_constraintEnd_toStartOf="@+id/tv_bp"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/tv_path" />
+
+        <TextView
+            android:id="@+id/tv_bp"
+            style="@style/btn_select_option"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:text="全部计量"
+            app:layout_constraintBaseline_toBaselineOf="@+id/tv_bizdate"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/tv_sortstate" />
+
+        <TextView
+            android:id="@+id/tv_customer"
+            style="@style/btn_select_option"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="全部客户"
+            app:layout_constraintEnd_toEndOf="@+id/tv_bizdate"
+            app:layout_constraintStart_toStartOf="@+id/tv_bizdate"
+            app:layout_constraintTop_toBottomOf="@+id/tv_bizdate" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/bt_cancel"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="32dp"
+            android:layout_marginBottom="8dp"
+            android:text="取消"
+            android:textSize="@dimen/sp_32"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/bt_sure"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+
+            android:id="@+id/bt_sure"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:text="确定"
+            android:textSize="@dimen/sp_32"
+            android:backgroundTint="@color/green_dark"
+            app:layout_constraintBaseline_toBaselineOf="@+id/bt_cancel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/bt_cancel" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

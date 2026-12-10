@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="5dip" />
+            <solid android:color="@color/light_green_dark"/>
+<!--            <gradient-->
+<!--                android:angle="0"  -->
+<!--                android:centerY="0.75"-->
+<!--                android:endColor="@color/color_black33"-->
+<!--                android:startColor="@color/light_green_darker" />-->
+        </shape>  
+    </item>  
+    <item android:id="@android:id/progress">
+        <scale android:scaleWidth="100%">
+            <shape>
+                <corners android:radius="5dip" />
+                <solid android:color="@color/light_green"/>
+
+            </shape>  
+        </scale>
+    </item>  
+  
+</layer-list>  

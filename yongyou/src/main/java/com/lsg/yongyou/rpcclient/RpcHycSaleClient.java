@@ -1027,10 +1027,23 @@ public class RpcHycSaleClient {
                             goods.setLotCtrlEnabled(dto.getLotCtrlEnabled());//是否批次管理--进行同步
                             goods.setName(dto.getName());
                             goods.setSpecNo(dto.getSpecNo());
+                            goods.setMultiUomEnabled(dto.getIsMultiUomEnabled());//是否开启多单位
+                            goods.setAuxUomIsFloating(dto.getAuxUomIsFloating());//是否是浮动换算
+                            goods.setLastSalePrice(dto.getLastSalePrice());//最近销售价格
+                            goods.setAuxUomConversionRate(dto.getAuxUomConversionRate());//主辅单位换算比例
                             //单位
                             HycGoodsDto.BaseUomId baseUomId = dto.getBaseUomId();
                             goods.setBaseUomName(baseUomId.getUomName());
                             goods.setBaseUomCode(baseUomId.getUomCode());
+                            //辅单位
+                            HycGoodsDto.AuxUomId auxUomId = dto.getAuxUomId();
+                            if (auxUomId != null) {
+                                goods.setAuxUomName(auxUomId.getUomName());
+                                goods.setAuxUomCode(auxUomId.getUomCode());
+                            }
+
+
+
                             //仓库
                             HycGoodsDto.DefaultWarehouseId defaultWarehouse = dto.getDefaultWarehouseId();
                             if (defaultWarehouse != null) {

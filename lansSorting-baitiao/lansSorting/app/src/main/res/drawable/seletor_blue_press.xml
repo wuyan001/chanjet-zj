@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_pressed="true" android:drawable="@mipmap/ic_blue_button_big_pressed_core_widget"/>
+    <item   android:drawable="@mipmap/ic_blue_button_big_normal_core_widget"/>
+
+</selector>

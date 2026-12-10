@@ -9,6 +9,7 @@
 # 依赖目录
 node_modules/
 uni_modules/
+/lansSorting-baitiao/lansSorting/app/build/
 .git.bak/
 # 构建产物
 dist/

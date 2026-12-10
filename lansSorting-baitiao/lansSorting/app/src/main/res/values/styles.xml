@@ -1,0 +1,146 @@
+<resources>
+    <!-- 自定义仿IOS的AlertDialog的样式 -->
+    <style name="MyProgressDialogStyle" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <style name="MyToolbarTheme" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+
+    </style>
+
+    <style name="AnimaActivity" parent="@android:style/Animation.Activity">
+        <!--页面2的进入动画-->
+        <item name="android:activityOpenEnterAnimation">@anim/anim_in</item>
+        <!--页面1的离开动画-->
+        <item name="android:activityOpenExitAnimation">@anim/anim_out</item>
+        <!--点击返回键时候,页面2返回动画-->
+        <item name="android:activityCloseEnterAnimation">@anim/anim_previous_in</item>
+        <!--点击返回键时候,页面1退出动画-->
+        <item name="android:activityCloseExitAnimation">@anim/anim_previous_out</item>
+    </style>
+
+
+    <style name="WaitingDialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:backgroundDimEnabled">false</item><!--呈现对话框时背景不为暗灰色-->
+        <item name="android:windowBackground">@android:color/transparent
+        </item><!--透明背景，因为我们给布局文件背景设置了圆角，如果不设置对话框为透明的话，圆角部分会留白-->
+        <item name="colorAccent">@color/waiting_dialog</item>
+    </style>
+
+
+    <style name="mm">
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
+    <style name="wm">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
+    <style name="ww">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+    </style>
+
+    <style name="tv_option_select" >
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">@dimen/dp_80</item>
+        <item name="android:layout_marginStart">@dimen/dp_32</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/sp_18</item>
+        <item name="android:paddingTop">@dimen/dp_2</item>
+        <item name="android:textColor">@color/grey</item>
+        <item name="android:paddingBottom">@dimen/dp_2</item>
+<!--        <item name="android:background">@drawable/shape_btn_normal</item>-->
+    </style>
+
+    <style name="popwin_anim_style">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowEnterAnimation">@anim/popshow_anim</item>
+        <item name="android:windowExitAnimation">@anim/pophidden_anim</item>
+    </style>
+
+    <style name="tv_cusoutbound">
+        <item name="android:textSize">@dimen/sp_26</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="tv_cusoutbound_item">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="tv_setting_bt">
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_width">@dimen/dp_50</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@color/blue</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <style name="homeRelativeSyle">
+        <item name="android:layout_width">@dimen/dp_180</item>
+        <item name="android:layout_height">@dimen/dp_240</item>
+        <item name="android:paddingLeft">@dimen/dp_20</item>
+        <item name="android:paddingRight">@dimen/dp_12</item>
+        <item name="android:paddingBottom">@dimen/dp_32</item>
+        <item name="android:paddingTop">@dimen/dp_52</item>
+    </style>
+
+    <style name="tv_filter_style">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:textSize">@dimen/sp_22</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="btn_select_option">
+        <item  name="android:gravity">center</item>
+        <item  name="android:textSize">@dimen/sp_36</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:background">@drawable/shape_select_option</item>
+        <item name="android:paddingTop">@dimen/dp_8</item>
+        <item name="android:paddingBottom">@dimen/dp_8</item>
+        <item name="android:drawableEnd">@mipmap/icon_sj</item>
+        <item name="android:paddingEnd">@dimen/dp_20</item>
+    </style>
+</resources>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

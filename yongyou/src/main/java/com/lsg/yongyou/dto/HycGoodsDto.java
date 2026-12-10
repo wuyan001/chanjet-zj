@@ -61,7 +61,10 @@ public class HycGoodsDto {
     private Double avgCostPrice;
 
     /** 最后销售价 */
-    private Integer lastSalePrice;
+    private BigDecimal lastSalePrice;
+
+    /** 主辅单位--换算比例 */
+    private BigDecimal auxUomConversionRate;
 
     /** 是否可销售 */
     private Boolean isSalable;
@@ -101,6 +104,9 @@ public class HycGoodsDto {
 
     /** 基础计量单位 */
     private BaseUomId baseUomId;
+
+    /** 辅单位 */
+    private AuxUomId auxUomId;
 
     /** 产品状态（启用/禁用） */
     private StatusEnum statusEnum;
@@ -204,6 +210,25 @@ public class HycGoodsDto {
     @Data
 
     public static class BaseUomId {
+        /** 单位ID */
+        private Long id;
+
+        /** 单位编码（如：17） */
+        private String uomCode;
+
+        /** 单位名称（如：斤） */
+        private String uomName;
+
+        /** 单位类型ID */
+        private PqTypeId pqTypeId;
+    }
+
+    /**
+     * 辅单位
+     */
+    @Data
+
+    public static class AuxUomId {
         /** 单位ID */
         private Long id;
 

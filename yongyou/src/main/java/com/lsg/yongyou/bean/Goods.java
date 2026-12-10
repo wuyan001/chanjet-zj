@@ -107,6 +107,44 @@ public class Goods {
     private BigDecimal taxRate;
 
 
+
+    /**
+     * 是否是多单位
+     */
+    @TableField(value = "isMultiUomEnabled")
+    private boolean isMultiUomEnabled;
+
+    /**
+     * 是否是浮动换算
+     */
+    @TableField(value = "auxUomIsFloating")
+    private boolean auxUomIsFloating;
+
+    /**
+     * 最近销售价格
+     */
+    @TableField(value = "lastSalePrice")
+    private BigDecimal lastSalePrice;
+
+    /**
+     * 辅单位
+     */
+    @TableField(value = "auxUomName")
+    private String auxUomName;
+
+    /**
+     *
+     */
+    @TableField(value = "auxUomCode")
+    private String auxUomCode;
+
+    /**
+     * 主辅单位换算比例  辅单位/主单位
+     */
+    @TableField(value = "auxUomConversionRate")
+    private BigDecimal auxUomConversionRate;
+
+
     @TableField(value = "appKey")
     private String appKey;
 }

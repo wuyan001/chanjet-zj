@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+
+    </data>
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_marginStart="@dimen/dp_8"
+        android:layout_marginEnd="@dimen/dp_8"
+        android:layout_height="match_parent"
+        tools:context=".activity.SettingActivity">
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tablayout"
+            android:layout_width="500dp"
+            android:layout_height="60dp"
+            app:tabIndicatorColor="@color/blue"
+            app:tabTextColor="@color/black"
+            app:tabMaxWidth="0dp"
+            app:tabPaddingStart="8dp"
+            android:layout_marginTop="-20dp"
+            app:tabPaddingBottom="-20dp"
+            android:textSize="@dimen/sp_22"
+            app:tabPaddingEnd="8dp"
+            app:tabIndicatorAnimationMode="fade"
+            app:tabIndicatorFullWidth="true"
+            app:tabMode="fixed"
+            app:tabGravity="fill"
+            app:tabSelectedTextColor="@color/blue"
+            />
+        <View
+            android:layout_width="match_parent"
+            android:background="@color/grey_light"
+            android:layout_height="@dimen/dp_1"/>
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/vp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+    </LinearLayout>
+</layout>

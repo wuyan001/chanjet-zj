@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/black"
+        android:orientation="vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingStart="@dimen/dp_8"
+        android:layout_marginTop="@dimen/dp_2"
+        android:paddingEnd="@dimen/dp_8"
+        android:paddingTop="@dimen/dp_6"
+        android:paddingBottom="@dimen/dp_6">
+
+        <!--第一行: 批次号-->
+        <TextView
+            android:id="@+id/tv_pici"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lines="1"
+            android:textColor="@color/yellow2"
+            android:textSize="@dimen/sp_16"
+            tools:text="PC20260810001" />
+
+        <!--第二行: 主存量 + 辅存量-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/dp_4">
+
+            <TextView
+                android:id="@+id/tv_main_storage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lines="1"
+                android:textColor="@color/yellow2_light"
+                android:textSize="@dimen/sp_14"
+                tools:text="主: 120.5" />
+
+            <TextView
+                android:id="@+id/tv_sub_storage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:lines="1"
+                android:textColor="@color/yellow2_light"
+                android:textSize="@dimen/sp_14"
+                tools:text="辅: 1.0" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</layout>

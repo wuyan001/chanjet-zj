@@ -1,0 +1,181 @@
+import org.gradle.api.internal.file.archive.ZipCopyAction
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'com.google.dagger.hilt.android'
+}
+
+android {
+    namespace 'com.lans.sorting'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.lans.sorting"
+        minSdk 24
+        targetSdk 33 //android 8.1--27  //33
+        versionCode 2
+        versionName "1.2"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            //armeabi-v7a---ai需要的(导出apk时，只保留armeabi-v7a的so)
+//            abiFilters 'armeabi-v7a' //, 'armeabi','x86', 'armeabi-v7a', 'x86_64', 'arm64-v8a'
+//            abiFilters 'armeabi' , 'x86', 'armeabi-v7a', 'x86_64', 'arm64-v8a'
+            abiFilters 'armeabi-v7a', 'armeabi-v7a', 'x86', 'x86_64', 'arm64-v8a'
+        }
+        //------------------------------ai-----------------------------
+        sourceSets {
+            main {
+                jniLibs.srcDirs = ['libs']
+            }
+        }
+        packagingOptions {
+            pickFirst 'lib/*/lib*.so'
+            pickFirst 'libs/*/lib*.so'
+
+            exclude 'META-INF/NOTICE' // will not include NOTICE file
+            exclude 'META-INF/LICENSE' // will not include LICENSE file
+            exclude 'META-INF/androidx.drawerlayout_drawerlayout.version'
+        }
+        //------------------------------ai-----------------------------
+        //room自动升级
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+//        archivesBaseName("lansSorting")
+    }
+
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures{
+        viewBinding = true
+        dataBinding = true
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar']) //导入jar,aar
+    implementation 'androidx.core:core-ktx:1.9.0' //kotlin扩展库
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.8.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation project(path: ':ParticleViews')
+//    implementation files('libs\\pinyin4j-2.5.0.jar')
+//    implementation files('libs\\luban-1.1.8.jar')
+//    implementation files('libs/bluetooth-scan-1.0.3.aar')
+    implementation files('libs/kuaimai_printer_sdk_2.2.11')
+
+
+    implementation files('libs/skd2')//佳博打印机
+    // SDK2的传递依赖（AAR不会自动引入这些依赖，需要手动添加）
+    implementation 'com.jcraft:jzlib:1.1.3'
+    implementation 'com.gainscha:serial-port:2.1.3'
+    implementation 'com.gainscha:jzint:0.4.1'
+    implementation 'com.gainscha:fimage:1.0.0'
+
+
+
+
+
+
+
+//    implementation 'io.github.lansdialog:blelibrary:2.5.0'
+    implementation files('libs\\json.jar')
+    implementation project(':myblelibrary')
+    implementation 'androidx.activity:activity:1.8.0'
+    implementation files('libs\\paida_icod_3.1.6.jar')
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    //hilt
+    implementation "com.google.dagger:hilt-android:$hilt_version"
+    kapt "com.google.dagger:hilt-compiler:$hilt_version"
+    //viewmodel
+    def lifecycle_version = "2.6.0"
+    def activity_version = "1.6.1"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
+    implementation "androidx.activity:activity-ktx:$activity_version"
+    //网络框架---retrofit2.6以上配合协程
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.10.0'
+//    implementation 'com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:0.9.2'
+    //datastore
+    implementation "androidx.datastore:datastore-preferences:1.0.0"
+    implementation "androidx.datastore:datastore-preferences-core:1.0.0"
+    //room
+    def room_version = "2.5.0"
+    implementation "androidx.room:room-runtime:$room_version"
+    kapt "androidx.room:room-compiler:$room_version"
+    implementation  "androidx.room:room-ktx:$room_version"  //room配合flow
+    //基础库
+    implementation 'com.alibaba:fastjson:1.2.76'
+    implementation 'com.afollestad.material-dialogs:core:3.3.0'
+    implementation 'com.afollestad.material-dialogs:input:3.3.0'
+    //库有问题:adapter.addall问题;list as mutablelist,然后 addall,报错
+    //问题:在submitList时候,传递一个可变的集合,那么就可以adapter.addAll等操作
+    //如果submitList时候,传递一个不可变的集合,那么adapter.addAll时会报错
+//    implementation "io.github.cymchad:BaseRecyclerViewAdapterHelper:4.0.0-beta02"
+//    implementation "io.github.cymchad:BaseRecyclerViewAdapterHelper4:4.1.6"
+    implementation "io.github.cymchad:BaseRecyclerViewAdapterHelper4:4.1.7"
+
+//    implementation "io.github.cymchad:BaseRecyclerViewAdapterHelper:4.0.1"
+    implementation 'com.tencent.bugly:crashreport:latest.release'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'com.jaredrummler:material-spinner:1.3.1'
+    implementation 'com.contrarywind:Android-PickerView:4.1.9'
+
+//    implementation 'com.contrarywind:EasySideBar:1.1.0'
+
+    //xml转换库
+    implementation 'com.fasterxml.woodstox:woodstox-core:6.5.0'
+
+    //防抖动--含rxandroid,rxjava
+    implementation 'com.jakewharton.rxbinding2:rxbinding:2.2.0'
+    //updateversion
+    implementation 'com.squareup.retrofit2:adapter-rxjava2:2.9.0'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.0.2'
+    implementation "org.jetbrains.kotlin:kotlin-reflect:1.8.10"
+//    implementation 'com.jakewharton.rxbinding4:rxbinding:4.0.0'
+
+    //ai依赖
+//    implementation 'org.pytorch:pytorch_android:1.12'
+//    implementation 'org.pytorch:pytorch_android_torchvision:1.12'
+    implementation 'commons-io:commons-io:2.0.1'
+//    implementation 'com.aliyun.dpa:oss-android-sdk:2.9.5'
+
+
+
+    //camerax
+    def camerax_version = "1.2.1"
+    implementation "androidx.camera:camera-core:${camerax_version}"
+    implementation "androidx.camera:camera-camera2:${camerax_version}"
+    implementation "androidx.camera:camera-lifecycle:${camerax_version}"
+    implementation 'androidx.camera:camera-view:1.1.0-rc02'
+
+    //二维码
+//    implementation 'com.google.zxing:core:3.3.3'
+//    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+
+
+    //
+//    implementation 'io.github.lansdialog:blelibrary:2.5.0'
+}
+
