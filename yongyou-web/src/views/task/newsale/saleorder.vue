@@ -76,6 +76,7 @@ const onAdd = () => {
           <el-select
             v-model="order.soldToCustCode"
             clearable
+            filterable
             placeholder=""
             size="small"
             style="border-bottom: 2px solid gray; flex: 1; margin-left: 8px"
@@ -105,6 +106,7 @@ const onAdd = () => {
           <el-select
             v-model="order.warehouseCode"
             clearable
+            filterable
             placeholder=""
             size="small"
             style="border-bottom: 2px solid gray; flex: 1; margin-left: 8px"
