@@ -192,7 +192,8 @@ export function useOrderHook() {
     orderCode: "",
     pathName: "",
     warehouseName: "",
-    synced: -1 // -1:全部 0:未同步 1:已同步
+    synced: -1, // -1:全部 0:未同步 1:已同步
+    cjtCreated: -1 // 手工创建单据是否已在畅捷通创建销售订单 -1:全部 0:未创建 1:已创建
   });
   const pagination = reactive<PaginationProps>({
     total: 0,
@@ -228,6 +229,7 @@ export function useOrderHook() {
         orderCode: form.orderCode,
         warehouseName: form.warehouseName,
         synced: form.synced,
+        cjtCreated: form.cjtCreated,
         syncChanjet: syncChanjet
       }
     });
@@ -250,6 +252,22 @@ export function useOrderHook() {
     loading.value = false;
   };
 
+  //在畅捷通创建销售订单(不弹确认框, 供列表列点击/同步前校验复用)
+  const doCreateCjt = async (row: any) => {
+    loading.value = true;
+    try {
+      const res = await http.get<any, any>("/ordersale/createCjt", {
+        params: { orderSaleId: row.id }
+      });
+      row.cjtCreated = true;
+      message(`已在畅捷通创建销售订单,单据id:${res.data}`, { type: "success" });
+    } catch {
+      //失败(含已创建)时刷新列表, 同步最新状态
+      onSearch();
+    } finally {
+      loading.value = false;
+    }
+  };
   //在畅捷通创建销售订单(列表"畅捷通"列点击)
   const createCjt = async (row: any) => {
     try {
@@ -266,22 +284,10 @@ export function useOrderHook() {
       //取消
       return;
     }
-    loading.value = true;
-    try {
-      const res = await http.get<any, any>("/ordersale/createCjt", {
-        params: { orderSaleId: row.id }
-      });
-      row.cjtCreated = true;
-      message(`已在畅捷通创建销售订单,单据id:${res.data}`, { type: "success" });
-    } catch {
-      //失败(含已创建)时刷新列表, 同步最新状态
-      onSearch();
-    } finally {
-      loading.value = false;
-    }
+    await doCreateCjt(row);
   };
   let lastClickTime = 0;
-  function syncOrder(row): any {
+  async function syncOrder(row): any {
     if (Date.now() - lastClickTime < 1000) {
       //重复点击
       console.log("拦截---重复点击上传");
@@ -289,6 +295,28 @@ export function useOrderHook() {
       return;
     }
     lastClickTime = Date.now();
+
+    //手工创建的单据: 先校验是否已在畅捷通创建销售订单
+    if (row.sourceType === 0 && !row.cjtCreated) {
+      try {
+        await ElMessageBox.confirm(
+          `单据 ${row.code} 还没有同步到畅捷通创建销售订单，是否现在创建？`,
+          "未创建提示",
+          {
+            confirmButtonText: "确定创建",
+            cancelButtonText: "取消",
+            type: "warning"
+          }
+        );
+      } catch {
+        //取消
+        return;
+      }
+      //创建成功后刷新状态, 本次不再回传
+      await doCreateCjt(row);
+      return;
+    }
+
     //需要做防抖处理
     loading.value = true;
     http

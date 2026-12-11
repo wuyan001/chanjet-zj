@@ -87,19 +87,7 @@ export function useGoodsHook() {
     //     return actualInfo;
     //   }
     // },
-    {
-      label: "过称数量",
-      width: 100,
-      prop: "actualQuantity",
-      align: "left",
-      formatter: row => {
-        if (row.actualQuantity == 0.0) {
-          return "";
-        } else {
-          return row.actualQuantity;
-        }
-      }
-    },
+
     {
       label: "过称重量",
       width: 100,
@@ -118,6 +106,19 @@ export function useGoodsHook() {
       width: 80,
       prop: "progress",
       align: "left"
+    },
+    {
+      label: "过称数量",
+      width: 100,
+      prop: "actualQuantity",
+      align: "left",
+      formatter: row => {
+        if (row.actualQuantity == 0.0) {
+          return "";
+        } else {
+          return row.actualQuantity;
+        }
+      }
     },
     {
       label: "操作",

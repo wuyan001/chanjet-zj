@@ -15,3 +15,12 @@ uni_modules/
 dist/
 /yongyou/target/
 
+
+# local scratch files
+chk.txt
+g.txt
+g1.txt
+g2.txt
+part.txt
+part2.txt
+raw.txt

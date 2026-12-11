@@ -7,7 +7,7 @@ import { onUnmounted, ref } from "vue";
 import { useDetail } from "@/utils/routerskip";
 import { message } from "@/utils/message";
 import { http } from "@/utils/http";
-import { ElMessageBox } from "element-plus";
+import { ElLoading, ElMessageBox } from "element-plus";
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import dayjs from "dayjs";
@@ -78,6 +78,37 @@ const gotoEdit = row => {
   }
   gotoNew(row);
 };
+//删除: 只能删除手工创建且未与畅捷通同步创建销售订单的单据
+const gotoDelete = row => {
+  if (row.sourceType !== 0) {
+    return message("只有手工创建的单据才能删除", { type: "warning" });
+  }
+  if (row.cjtCreated) {
+    return message("单据已在畅捷通创建销售订单，不能删除", {
+      type: "warning"
+    });
+  }
+  ElMessageBox.confirm(
+    `确定要删除单据 ${row.code}（客户:${row.soldToCustName}）吗？删除后不可恢复。`,
+    "删除确认",
+    {
+      confirmButtonText: "确定删除",
+      cancelButtonText: "取消",
+      type: "warning"
+    }
+  )
+    .then(() => {
+      http
+        .get<any, any>("/ordersale/delete", {
+          params: { orderSaleId: row.id }
+        })
+        .then(res => {
+          message(res.data || "删除成功", { type: "success" });
+          onSearch();
+        });
+    })
+    .catch(() => {});
+};
 const gotoPrint = row => {
   toDetail(
     { orderIds: row.id, itemIds: -1 },
@@ -88,6 +119,106 @@ const gotoPrint = row => {
   );
 };
 const list_select_orders = ref([]);
+//批量创建销售订单: 仅允许【手工创建】且【未在畅捷通创建销售订单】的单据, 逐条轮询创建
+const batchCreateCjt = () => {
+  //1.先判断是否有多选到的数据
+  if (list_select_orders.value.length == 0) {
+    return message("请选择要创建销售订单的数据", { type: "warning" });
+  }
+
+  //2.校验: 混有不符条件的单据时整批拦截
+  const list_invalid = list_select_orders.value.filter(
+    item => item.sourceType !== 0 || item.cjtCreated
+  );
+  if (list_invalid.length > 0) {
+    const tips = list_invalid
+      .map(item => {
+        const reason =
+          item.sourceType !== 0 ? "非手工创建" : "已在畅捷通创建销售订单";
+        return `单号:${item.code} 客户:${item.soldToCustName}（${reason}）`;
+      })
+      .join("<br/>");
+    ElMessageBox.alert(
+      `以下单据不符合批量创建条件, 仅允许【手工创建】且【未在畅捷通创建销售订单】的单据:<br/>${tips}`,
+      "无法批量创建",
+      {
+        confirmButtonText: "知道了",
+        dangerouslyUseHTMLString: true,
+        type: "warning"
+      }
+    ).catch(() => {});
+    return;
+  }
+
+  const list_orders = [...list_select_orders.value];
+
+  //3.弹窗进行确认
+  ElMessageBox.confirm(
+    `一共${list_orders.length}条单据,确定要在畅捷通好业财逐条创建销售订单吗？`,
+    "批量创建确认",
+    {
+      confirmButtonText: "确定创建",
+      cancelButtonText: "取消",
+      type: "warning"
+    }
+  )
+    .then(async () => {
+      //4.逐条轮询创建--单条失败不中断, 最后统一汇总
+      const loading_instance = ElLoading.service({
+        lock: true,
+        text: `正在创建销售订单 0/${list_orders.length} ...`
+      });
+      const list_success = [];
+      const list_fail = [];
+      try {
+        for (let i = 0; i < list_orders.length; i++) {
+          const order = list_orders[i];
+          loading_instance.setText(
+            `正在创建销售订单 ${i + 1}/${list_orders.length}: ${order.code}`
+          );
+          try {
+            const res = await http.get<any, any>("/ordersale/createCjt", {
+              params: { orderSaleId: order.id }
+            });
+            order.cjtCreated = true;
+            list_success.push({ code: order.code, cjtId: res.data });
+          } catch {
+            //请求拦截器已提示错误信息, 这里只记录失败单据
+            list_fail.push(order);
+          }
+        }
+      } finally {
+        loading_instance.close();
+      }
+
+      //5.汇总结果
+      const tips = [
+        `成功创建:${list_success.length}条, 失败:${list_fail.length}条`
+      ];
+      if (list_success.length > 0) {
+        tips.push(
+          `成功单号:<br/>${list_success
+            .map(item => `${item.code} → 畅捷通id:${item.cjtId}`)
+            .join("<br/>")}`
+        );
+      }
+      if (list_fail.length > 0) {
+        tips.push(
+          `失败单号:<br/>${list_fail
+            .map(item => `${item.code} 客户:${item.soldToCustName}`)
+            .join("<br/>")}`
+        );
+      }
+      ElMessageBox.alert(tips.join("<br/><br/>"), "批量创建完成", {
+        confirmButtonText: "知道了",
+        dangerouslyUseHTMLString: true,
+        type: list_fail.length > 0 ? "warning" : "success"
+      }).catch(() => {});
+
+      onSearch(); //直接刷新列表
+    })
+    .catch(() => {});
+};
 const handleSelectionChange = val => {
   list_select_orders.value = val;
 };
@@ -112,9 +243,29 @@ const syncBatch = () => {
     return message("没有符合条件的单据,请重新选择", { type: "warning" });
   }
 
+  //2.校验: 手工创建但还没在畅捷通创建销售订单的单据, 不允许同步
+  const list_uncreated = list_result.filter(
+    item => item.sourceType === 0 && !item.cjtCreated
+  );
+  if (list_uncreated.length > 0) {
+    const tips = list_uncreated
+      .map(item => `单号:${item.code} 客户:${item.soldToCustName}`)
+      .join("<br/>");
+    ElMessageBox.alert(
+      `以下手工创建的单据还没有在畅捷通创建销售订单:<br/>${tips}<br/>请先在列表【畅捷通】列创建销售订单后再同步`,
+      "无法同步",
+      {
+        confirmButtonText: "知道了",
+        dangerouslyUseHTMLString: true,
+        type: "warning"
+      }
+    ).catch(() => {});
+    return;
+  }
+
   const list_order_ids = list_result.map(item => item.id);
 
-  //2.弹窗进行确认
+  //3.弹窗进行确认
   ElMessageBox.confirm(
     "一共" + list_order_ids.length + "条单据,确定要批量同步畅捷通吗？",
     "提示",
@@ -338,7 +489,12 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
 
 <template>
   <div>
-    <PureTableBar title="" :columns="columns" @refresh="onSearch">
+    <PureTableBar
+      title=""
+      :columns="columns"
+      table-key="order"
+      @refresh="onSearch"
+    >
       <template #buttons>
         <div class="flex items-center">
           <el-form
@@ -411,6 +567,19 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
                 <el-option label="未同步" :value="0" />
               </el-select>
             </el-form-item>
+            <el-form-item prop="cjtCreated">
+              <span style="font-size: 13px">畅捷通创建:&ensp;&ensp;</span>
+              <el-select
+                v-model="form.cjtCreated"
+                style="width: 110px"
+                size="small"
+                placeholder="请选择"
+              >
+                <el-option label="全部" :value="-1" />
+                <el-option label="已创建" :value="1" />
+                <el-option label="未创建" :value="0" />
+              </el-select>
+            </el-form-item>
 
             <div class="flex mt-2">
               <el-form-item>
@@ -431,6 +600,7 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
               <el-button type="primary" size="small" @click="syncBatch"
                 >批量上传
               </el-button>
+
               <el-button type="primary" size="small" @click="instantSync"
                 >拆分上传
               </el-button>
@@ -440,6 +610,9 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
               </el-button>
               <el-button type="primary" size="small" @click="gotoNew"
                 >创建
+              </el-button>
+              <el-button type="primary" size="small" @click="batchCreateCjt"
+                >批量创建
               </el-button>
             </div>
           </el-form>
@@ -470,20 +643,39 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
           @page-current-change="onCurrentChange"
         >
           <template #operation="{ row }">
-            <el-button type="primary" link size="small" @click="gotoDetail(row)"
-              >查看
-            </el-button>
-            <el-button
-              v-if="row.sourceType === 0"
-              type="primary"
-              link
-              size="small"
-              @click="gotoEdit(row)"
-              >编辑
-            </el-button>
-            <el-button type="primary" link size="small" @click="gotoPrint(row)"
-              >打印
-            </el-button>
+            <div class="flex">
+              <el-button
+                type="primary"
+                link
+                size="small"
+                @click="gotoDetail(row)"
+                >查看
+              </el-button>
+
+              <el-button
+                type="primary"
+                link
+                size="small"
+                @click="gotoPrint(row)"
+                >打印
+              </el-button>
+              <el-button
+                v-if="row.sourceType === 0 && !row.cjtCreated"
+                type="primary"
+                link
+                size="small"
+                @click="gotoEdit(row)"
+                >编辑
+              </el-button>
+              <el-button
+                v-if="row.sourceType === 0 && !row.cjtCreated"
+                type="danger"
+                link
+                size="small"
+                @click="gotoDelete(row)"
+                >删除
+              </el-button>
+            </div>
           </template>
         </pure-table>
       </template>
@@ -494,5 +686,8 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
 <style scoped lang="scss">
 :deep(.el-form-item) {
   margin-bottom: 0;
+}
+:deep(.el-button + .el-button) {
+  margin-left: 6px;
 }
 </style>

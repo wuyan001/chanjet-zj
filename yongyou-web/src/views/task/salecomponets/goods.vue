@@ -146,7 +146,12 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
 
 <template>
   <div>
-    <PureTableBar title="" :columns="columns" @refresh="onSearch">
+    <PureTableBar
+      title=""
+      :columns="columns"
+      table-key="goods"
+      @refresh="onSearch"
+    >
       <template #buttons>
         <div class="flex items-center">
           <el-form
@@ -220,7 +225,7 @@ const addBorderToSheet = (sheet: ExcelJS.Worksheet) => {
           </el-form>
         </div>
       </template>
-      <template v-slot="{ size, dynamicColumns }">
+      <template v-slot="{ dynamicColumns }">
         <pure-table
           :ref="ref_table"
           :border="true"

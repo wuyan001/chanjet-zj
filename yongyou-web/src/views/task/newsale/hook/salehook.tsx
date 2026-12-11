@@ -330,7 +330,7 @@ export function useHook() {
                     state.syncCjt = !!val;
                   }
                 },
-                () => "在好业财创建销售订单"
+                () => "在畅捷通创建销售订单"
               )
             )
           ]);
@@ -558,8 +558,9 @@ export function useHook() {
     },
     {
       label: "操作",
-      width: 100,
-      slot: "operation"
+      width: 150,
+      slot: "operation",
+      fixed: "right"
     }
   ];
   //单据金额 = 所有行金额之和

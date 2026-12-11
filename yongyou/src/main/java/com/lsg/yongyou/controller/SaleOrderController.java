@@ -46,6 +46,8 @@ public class SaleOrderController {
     SystemSettingService systemSettingService;
     @Autowired
     OrderItemSaleDetailService orderItemSaleDetailService;
+    @Autowired
+    ItemBomService itemBomService;
 
 
     @GetMapping("/listSaledOrder")
@@ -59,8 +61,9 @@ public class SaleOrderController {
     }
 
     @GetMapping("/list")
-    public Result list(int currentPage, int pageSize, String startDate, String endDate,String orderCode, String warehouseName,
-                       String pathName,String soldToCustName , int synced,boolean syncChanjet) {
+    public Result list(int currentPage, int pageSize, String startDate, String endDate, String orderCode, String warehouseName,
+                       String pathName, String soldToCustName, int synced, boolean syncChanjet,
+                       @RequestParam(defaultValue = "-1") int cjtCreated) {
         //只有首页才同步并且是当天才进行同步
         Result result_rpc = Result.success();
         if (syncChanjet) {
@@ -92,8 +95,19 @@ public class SaleOrderController {
         if (!StrUtil.isEmptyIfStr(soldToCustName)) {
             queryWrapper.like(OrderSaleBean::getSoldToCustName, soldToCustName);
         }
-        if (synced != -1){
+        if (synced != -1) {
             queryWrapper.eq(OrderSaleBean::isSynced, synced); //-1:全部   0:未同步  1:已同步
+        }
+        if (cjtCreated != -1) {
+            //只查手工创建的单据: 是否已在畅捷通创建销售订单  -1:全部  0:未创建(未同步)  1:已创建(已同步)
+            queryWrapper.eq(OrderSaleBean::getSourceType, 0);
+            if (cjtCreated == 1) {
+                queryWrapper.eq(OrderSaleBean::getCjtCreated, true);
+            } else {
+                //历史数据cjtCreated可能为null, 一并视为未创建
+                queryWrapper.and(w -> w.eq(OrderSaleBean::getCjtCreated, false)
+                        .or().isNull(OrderSaleBean::getCjtCreated));
+            }
         }
         Page<OrderSaleBean> page = orderSaleService.page(new Page<>(currentPage, pageSize), queryWrapper);
         for (OrderSaleBean order : page.getRecords()) {
@@ -105,8 +119,8 @@ public class SaleOrderController {
 
     }
 
-    private void setChildren(OrderSaleBean order){
-        if (!StrUtil.isEmptyIfStr(order.getSplitOrderTime())){
+    private void setChildren(OrderSaleBean order) {
+        if (!StrUtil.isEmptyIfStr(order.getSplitOrderTime())) {
             //查找子集合
             List<OrderSaleBean> list_children = orderSaleService.lambdaQuery().eq(OrderSaleBean::getPid, order.getId()).list();
             order.setChildren(list_children);
@@ -117,7 +131,6 @@ public class SaleOrderController {
     }
 
 
-
     @GetMapping("/getById")
     public Result getById(long orderId) {
         OrderSaleBean orderSaleBean = orderSaleService.getById(orderId);
@@ -126,8 +139,8 @@ public class SaleOrderController {
 
         for (OrderItemSaleBean item : list) {
 //            if (item.isPigFlag()){
-            if (item.isLotCtrl()){
-                if (!StrUtil.isEmptyIfStr(item.getFinishTime())){
+            if (item.isLotCtrl()) {
+                if (!StrUtil.isEmptyIfStr(item.getFinishTime())) {
                     //查找批号
                     List<OrderItemSaleDetail> list_details = orderItemSaleDetailService.lambdaQuery().eq(OrderItemSaleDetail::getOrderItemSaleId, item.getId()).list();
                     String list_lotno = list_details.stream().map(OrderItemSaleDetail::getLotNo).collect(Collectors.joining(","));
@@ -152,7 +165,7 @@ public class SaleOrderController {
      * 生成下一个销售订单编码: SO-yyyyMMdd + 3位流水号(取当天已有编码的最大值+1)
      */
     private String getNextCode(String appkey) {
-        String prefix = "SO-" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+        String prefix = "SO-" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"))+"-";
         List<OrderSaleBean> list = orderSaleService.lambdaQuery()
                 .select(OrderSaleBean::getCode)
                 .eq(OrderSaleBean::getAppKey, appkey)
@@ -312,6 +325,8 @@ public class SaleOrderController {
         } else {
             orderSaleService.save(order);
         }
+        //2.将是分割品的取出来
+        List<String> list_cut_goods_code = itemBomService.lambdaQuery().eq(ItemBomBean::getAppKey, appkey).isNotNull(ItemBomBean::getPid).list().stream().map(ItemBomBean::getGoodsCode).toList();
 
         //3.保存明细
         SystemSettingBean systemSettingBean = systemSettingService
@@ -326,6 +341,11 @@ public class SaleOrderController {
             item.setSoldToCustName(order.getSoldToCustName());
             item.setPathName(order.getPathName());
             item.setIndex2(order.getIndex2());
+
+            //3.是否是分割品
+            item.setCutProduct(list_cut_goods_code.contains(item.getProductCode()));
+
+
             //行上没有仓库时, 取单据上的仓库
             if (StrUtil.isEmptyIfStr(item.getWarehouseCode())) {
                 item.setWarehouseCode(order.getWarehouseCode());
@@ -343,7 +363,7 @@ public class SaleOrderController {
 
 
     @GetMapping("/listGoods")
-    public Result listGoods(String startDate, String endDate, String productName,String warehouseName,String pathName,String soldToCustName) {
+    public Result listGoods(String startDate, String endDate, String productName, String warehouseName, String pathName, String soldToCustName) {
         String appkey = LansTools.getUser().getAppkey();
         LambdaQueryWrapper<OrderItemSaleBean> queryWrapper = new LambdaQueryWrapper<OrderItemSaleBean>().eq(OrderItemSaleBean::getAppKey, appkey);
         if (!StrUtil.isEmptyIfStr(startDate)) {
@@ -390,14 +410,14 @@ public class SaleOrderController {
                         finishCount++;
 //                        System.out.println(item.getProductName() + " " + item.getActualQuantity() + " " + item.getActualWeight());
                         //双单位
-                        if (item.isHasDoubleUnit()){
+                        if (item.isHasDoubleUnit()) {
                             bg_total_actualcount = bg_total_actualcount.add(new BigDecimal(item.getActualQuantity()));
                             bg_total_weightcount = bg_total_weightcount.add(new BigDecimal(item.getActualWeight()));
 
-                        }else if (item.isWeigh()){
+                        } else if (item.isWeigh()) {
                             bg_total_weightcount = bg_total_weightcount.add(new BigDecimal(item.getActualWeight()));
 
-                        }else{
+                        } else {
                             bg_total_actualcount = bg_total_actualcount.add(new BigDecimal(item.getActualQuantity()));
 
                         }
@@ -411,7 +431,7 @@ public class SaleOrderController {
                 item_first.setList_item_ids(String.join(",", list_item_ids));
 
                 //3.进度
-                item_first.setProgress(finishCount+"/"+list_goods.size());
+                item_first.setProgress(finishCount + "/" + list_goods.size());
                 list_result.add(item_first);
             }
 
@@ -457,6 +477,33 @@ public class SaleOrderController {
         order.setList_items(orderItemSaleService.list(new LambdaQueryWrapper<OrderItemSaleBean>()
                 .eq(OrderItemSaleBean::getOrderId, orderSaleId)));
         return rpcClient.createSaleOrder(LansTools.getUser(), order);
+    }
+
+    /**
+     * 删除销售订单(仅手工创建、且未与畅捷通同步创建销售订单的单据)
+     */
+    @GetMapping("/delete")
+    @Transactional(rollbackFor = Exception.class)
+    public Result delete(long orderSaleId) {
+        OrderSaleBean order = orderSaleService.getById(orderSaleId);
+        if (order == null) {
+            return Result.error("单据不存在:" + orderSaleId);
+        }
+        if (order.getSourceType() == null || order.getSourceType() != 0) {
+            return Result.error("只有手工创建的单据才能删除");
+        }
+        if (Boolean.TRUE.equals(order.getCjtCreated())) {
+            return Result.error("单据已在畅捷通创建销售订单, 不能删除");
+        }
+        //1.删除称重明细
+        orderItemSaleDetailService.remove(new LambdaQueryWrapper<OrderItemSaleDetail>()
+                .eq(OrderItemSaleDetail::getOrderSaleId, orderSaleId));
+        //2.删除单据明细
+        orderItemSaleService.remove(new LambdaQueryWrapper<OrderItemSaleBean>()
+                .eq(OrderItemSaleBean::getOrderId, orderSaleId));
+        //3.删除单据
+        orderSaleService.removeById(orderSaleId);
+        return Result.success("删除成功");
     }
 
 
@@ -525,7 +572,7 @@ public class SaleOrderController {
     }
 
     @PostMapping("/getOrderAndItemsByOrderIds")
-    public Result getOrderAndItemsByOrderIds(@RequestBody List<Long> list_order_ids){
+    public Result getOrderAndItemsByOrderIds(@RequestBody List<Long> list_order_ids) {
         List<OrderSaleBean> list = orderSaleService.lambdaQuery()
                 .in(OrderSaleBean::getId, list_order_ids)
                 .orderByAsc(OrderSaleBean::getCode) //使用升序
@@ -535,8 +582,8 @@ public class SaleOrderController {
             //需要获取批号
             for (OrderItemSaleBean item : list_items) {
 //                if (item.isPigFlag()){
-                if (item.isLotCtrl()){
-                    if (!StrUtil.isEmptyIfStr(item.getFinishTime())){
+                if (item.isLotCtrl()) {
+                    if (!StrUtil.isEmptyIfStr(item.getFinishTime())) {
                         //查找批号
                         List<OrderItemSaleDetail> list_details = orderItemSaleDetailService.lambdaQuery().eq(OrderItemSaleDetail::getOrderItemSaleId, item.getId()).list();
                         String list_lotno = list_details.stream().map(OrderItemSaleDetail::getLotNo).collect(Collectors.joining(","));
@@ -620,12 +667,13 @@ public class SaleOrderController {
 ////                itemSale.setVAvailSalesBaseQty(item.getVAvailSalesBaseQty());
 //                itemSale.setVAvailSalesBaseQty(item.getTransQty().toPlainString());
 //                itemSale.setWeigh(WeightCheckUtils.isWeightUnit(item.getProductBaseUomName()));
-////                if (!StrUtil.isEmptyIfStr(item.getDiscount())){
-////                    itemSale.setDiscount(Double.parseDouble(item.getDiscount())); //折扣率是字符串:80%
-////                }
-////                if (!StrUtil.isEmptyIfStr(item.getListPrice())){
-////                    itemSale.setListPrice(Double.parseDouble(item.getListPrice()));
-////                }
+
+    /// /                if (!StrUtil.isEmptyIfStr(item.getDiscount())){
+    /// /                    itemSale.setDiscount(Double.parseDouble(item.getDiscount())); //折扣率是字符串:80%
+    /// /                }
+    /// /                if (!StrUtil.isEmptyIfStr(item.getListPrice())){
+    /// /                    itemSale.setListPrice(Double.parseDouble(item.getListPrice()));
+    /// /                }
 //                itemSale.setIsFreeGift(item.getIsFreeGift());
 //                itemSale.setAppKey(user.getAppkey());
 //                itemSale.setOrderId(order.getId());//上级订单
@@ -636,7 +684,6 @@ public class SaleOrderController {
 //        return Result.success();
 //
 //    }
-
     @PostMapping("/updateDiscount")
     public Result updateDiscount(@RequestBody OrderItemSaleBean item) {
         //1.必须是已经分拣完的
@@ -769,7 +816,7 @@ public class SaleOrderController {
                 //2.创建拆分单
                 OrderSaleBean orderSaleBean_children = new OrderSaleBean();
                 //进行拷贝
-                BeanUtils.copyProperties(order_local, orderSaleBean_children, "id", "pid","splitOrderTime");
+                BeanUtils.copyProperties(order_local, orderSaleBean_children, "id", "pid", "splitOrderTime");
                 orderSaleBean_children.setCount(list_finish_items.size());
 //                long weight_count_children = list_finish_items.stream().filter(OrderItemSaleBean::isWeigh).count();
 //                orderSaleBean_children.setCountWeight(weight_count_children + "");
