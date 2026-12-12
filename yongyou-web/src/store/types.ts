@@ -42,6 +42,7 @@ export type userType = {
   nickname?: string;
   appName2?: string;
   orderTransType?: number;
+  userType?: number;
   roles?: Array<string>;
   permissions?: Array<string>;
   isRemembered?: boolean;

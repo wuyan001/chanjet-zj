@@ -5,6 +5,10 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.lsg.yongyou.bean.*;
+import com.lsg.yongyou.common.DocumentOrigin;
+import com.lsg.yongyou.common.UserType;
+import com.lsg.yongyou.dto.CreateSaleOrderRequest;
+import com.lsg.yongyou.dto.WarehouseOption;
 import com.lsg.yongyou.rpcclient.RpcClient;
 import com.lsg.yongyou.service.*;
 import com.lsg.yongyou.utils.DateUtils;
@@ -19,6 +23,9 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -43,6 +50,10 @@ public class SaleOrderController {
     SystemSettingService systemSettingService;
     @Autowired
     OrderItemSaleDetailService orderItemSaleDetailService;
+    @Autowired
+    GoodsService goodsService;
+    @Autowired
+    StorageService storageService;
 
 
     @GetMapping("/listSaledOrder")
@@ -57,7 +68,8 @@ public class SaleOrderController {
 
     @GetMapping("/list")
     public Result list(int currentPage, int pageSize, String startDate, String endDate,String orderCode, String warehouseName,
-                       String pathName,String soldToCustName , int synced,boolean syncChanjet) {
+                       String pathName,String soldToCustName , int synced,boolean syncChanjet,
+                       @RequestParam(required = false) String documentOrigin) {
         //只有首页才同步并且是当天才进行同步
         Result result_rpc = Result.success();
         if (syncChanjet) {
@@ -92,14 +104,94 @@ public class SaleOrderController {
         if (synced != -1){
             queryWrapper.eq(OrderSaleBean::isSynced, synced); //-1:全部   0:未同步  1:已同步
         }
+        if (!StrUtil.isEmptyIfStr(documentOrigin)) {
+            if (DocumentOrigin.HYC_PULL.equals(documentOrigin)) {
+                queryWrapper.and(w -> w.eq(OrderSaleBean::getDocumentOrigin, DocumentOrigin.HYC_PULL)
+                        .or()
+                        .isNull(OrderSaleBean::getDocumentOrigin));
+            } else if ("MANUAL".equalsIgnoreCase(documentOrigin)) {
+                queryWrapper.in(OrderSaleBean::getDocumentOrigin, DocumentOrigin.MANUAL_WEB, DocumentOrigin.MANUAL_ANDROID);
+            } else {
+                queryWrapper.eq(OrderSaleBean::getDocumentOrigin, documentOrigin);
+            }
+        }
         Page<OrderSaleBean> page = orderSaleService.page(new Page<>(currentPage, pageSize), queryWrapper);
         for (OrderSaleBean order : page.getRecords()) {
+            if (StrUtil.isEmptyIfStr(order.getDocumentOrigin())) {
+                order.setDocumentOrigin(DocumentOrigin.HYC_PULL);
+            }
             //获取他的子级,然后设置给他
             setChildren(order);
         }
         //没有路线的排在前面
         return Result.success(page, result_rpc.getMsg()); //将远程信息返回
 
+    }
+
+    /**
+     * 规范手工创建销售订单接口（Web 端与 Android 端共用；仅好业财产品可用）
+     */
+    @PostMapping("/create")
+    public Result create(@RequestBody CreateSaleOrderRequest request) {
+        User user = LansTools.getUser();
+        return rpcClient.createSaleOrder(user, request);
+    }
+
+    /**
+     * 获取当前租户手工建单能力配置与可选仓库列表（Web 端与 Android 端共用）
+     */
+    @GetMapping("/createConfig")
+    public Result createConfig() {
+        User user = LansTools.getUser();
+        String appKey = user.getAppkey();
+        SystemSettingBean setting = systemSettingService.getSystemSettingBean(appKey);
+        Map<String, Object> config = new HashMap<>();
+        config.put("supported", user.getType() == UserType.HYC);
+        config.put("userType", user.getType());
+        config.put("openDoubleUnit", setting != null && setting.isOpenDoubleUnit());
+        config.put("warehouses", listWarehouseOptions(appKey));
+        return Result.success(config);
+    }
+
+    /**
+     * 获取当前租户可选仓库列表（聚合本地货品默认仓与库存表仓库）
+     */
+    @GetMapping("/warehouses")
+    public Result warehouses() {
+        User user = LansTools.getUser();
+        return Result.success(listWarehouseOptions(user.getAppkey()));
+    }
+
+    private List<WarehouseOption> listWarehouseOptions(String appKey) {
+        Map<String, String> map = new LinkedHashMap<>();
+        List<Goods> goodsList = goodsService.listByAppKey(appKey);
+        if (goodsList != null) {
+            for (Goods g : goodsList) {
+                if (!StrUtil.isEmptyIfStr(g.getDefaultWarehouseCode())) {
+                    String name = !StrUtil.isEmptyIfStr(g.getDefaultWarehouseName())
+                            ? g.getDefaultWarehouseName()
+                            : g.getDefaultWarehouseCode();
+                    map.putIfAbsent(g.getDefaultWarehouseCode(), name);
+                }
+            }
+        }
+        List<StorageBean> storages = storageService.lambdaQuery()
+                .eq(StorageBean::getAppKey, appKey)
+                .list();
+        if (storages != null) {
+            for (StorageBean s : storages) {
+                if (!StrUtil.isEmptyIfStr(s.getWarehouseCode())) {
+                    String name = !StrUtil.isEmptyIfStr(s.getWarehouseName())
+                            ? s.getWarehouseName()
+                            : s.getWarehouseCode();
+                    map.putIfAbsent(s.getWarehouseCode(), name);
+                }
+            }
+        }
+        return map.entrySet().stream()
+                .map(e -> new WarehouseOption(e.getKey(), e.getValue()))
+                .sorted(Comparator.comparing(WarehouseOption::getWarehouseCode))
+                .toList();
     }
 
     private void setChildren(OrderSaleBean order){

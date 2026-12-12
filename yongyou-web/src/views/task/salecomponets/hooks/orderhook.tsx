@@ -39,6 +39,33 @@ export function useOrderHook() {
       showOverflowTooltip: true
     },
     {
+      label: "单据来源",
+      prop: "documentOrigin",
+      width: 110,
+      align: "center",
+      cellRenderer: ({ row }) => {
+        if (row.documentOrigin === "MANUAL_WEB") {
+          return (
+            <el-tag size="small" type="success">
+              Web手工
+            </el-tag>
+          );
+        }
+        if (row.documentOrigin === "MANUAL_ANDROID") {
+          return (
+            <el-tag size="small" type="warning">
+              移动端
+            </el-tag>
+          );
+        }
+        return (
+          <el-tag size="small" type="info">
+            好业财同步
+          </el-tag>
+        );
+      }
+    },
+    {
       label: "品种数",
       prop: "count",
       width: 90
@@ -158,8 +185,10 @@ export function useOrderHook() {
     orderCode: "",
     pathName: "",
     warehouseName: "",
-    synced: -1 // -1:全部 0:未同步 1:已同步
+    synced: -1, // -1:全部 0:未同步 1:已同步
+    documentOrigin: "" // "":全部 HYC_PULL:好业财同步 MANUAL_WEB:Web手工 MANUAL_ANDROID:移动端
   });
+  const canManualCreate = ref(false);
   const pagination = reactive<PaginationProps>({
     total: 0,
     pageSize: 100,
@@ -169,7 +198,18 @@ export function useOrderHook() {
   });
   const loading = ref(false);
   const list_data = ref([]);
+  const loadCreateConfig = async () => {
+    try {
+      const res = await http.get<any, any>("/ordersale/createConfig");
+      if (res.code === 200 && res.data) {
+        canManualCreate.value = Boolean(res.data.supported);
+      }
+    } catch {
+      canManualCreate.value = false;
+    }
+  };
   onMounted(() => {
+    loadCreateConfig();
     onSearch(true);
   });
   let lastClickTime2 = 0;
@@ -194,6 +234,7 @@ export function useOrderHook() {
         orderCode: form.orderCode,
         warehouseName: form.warehouseName,
         synced: form.synced,
+        documentOrigin: form.documentOrigin,
         syncChanjet: syncChanjet
       }
     });
@@ -250,6 +291,7 @@ export function useOrderHook() {
     loading,
     list_data,
     pagination,
-    form
+    form,
+    canManualCreate
   };
 }

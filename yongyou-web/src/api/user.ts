@@ -21,6 +21,7 @@ export type UserResult = {
     expires: Date;
     appName2: string;
     orderTransType?: number;
+    userType?: number;
   };
 };
 
