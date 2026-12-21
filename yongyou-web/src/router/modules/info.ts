@@ -30,16 +30,6 @@ export default {
       }
     },
     {
-      path: "/info/goodscategory/list",
-      name: "GoodsCategoryList",
-      component: () => import("@/views/info/goodscategory/list.vue"),
-      meta: {
-        title: "货品分类",
-        icon: "ep:document-remove",
-        roles: [RoleTags.ADMIN]
-      }
-    },
-    {
       path: "/info/bom/list",
       name: "BomList",
       component: () => import("@/views/info/bom/list.vue"),

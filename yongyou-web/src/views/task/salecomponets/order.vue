@@ -382,15 +382,15 @@ const exportFile2 = list_orders => {
   var rowIndex = 1;
   sheet.columns = [
     { header: "日期", width: 16 },
-    { header: "单据编码", width: 20 },
+    // { header: "单据编码", width: 20 },
     { header: "客户名称", width: 32 },
     { header: "商品名称", width: 32 },
-    { header: "规格", width: 10 },
+    // { header: "规格", width: 10 },
     { header: "预定单位", width: 10 },
     { header: "预定数量", width: 10 },
-    { header: "过称数量", width: 10 },
+    // { header: "过称数量", width: 10 },
     { header: "过称重量", width: 10 },
-    { header: "备注", width: 32 },
+    // { header: "备注", width: 32 },
     { header: "批号", width: 40 }
   ];
   rowIndex++;
@@ -407,7 +407,8 @@ const exportFile2 = list_orders => {
     horizontal: "center",
     vertical: "middle"
   };
-  sheet.mergeCells(1, 1, 1, 11);
+  // sheet.mergeCells(1, 1, 1, 11);
+  sheet.mergeCells(1, 1, 1, 7);
   rowIndex++;
 
   list_orders.forEach(order => {
@@ -417,6 +418,8 @@ const exportFile2 = list_orders => {
     const endRow = rowIndex + itemCount - 1;
 
     //日期--合并
+    // let columnIndex = 1;
+
     sheet.mergeCells(startRow, 1, endRow, 1);
     sheet.getCell(rowIndex, 1).alignment = {
       horizontal: "center",
@@ -424,37 +427,42 @@ const exportFile2 = list_orders => {
     };
     sheet.getCell(rowIndex, 1).value = order.bizDate;
     //编码--合并
+    // sheet.mergeCells(startRow, 2, endRow, 2);
+    // sheet.getCell(rowIndex, 2).alignment = {
+    //   horizontal: "center",
+    //   vertical: "middle"
+    // };
+    // sheet.getCell(rowIndex, 2).value = order.code;
+    //客户名称
+    // sheet.mergeCells(startRow, 3, endRow, 3);
     sheet.mergeCells(startRow, 2, endRow, 2);
+    // sheet.getCell(rowIndex, 3).alignment = {
     sheet.getCell(rowIndex, 2).alignment = {
       horizontal: "center",
       vertical: "middle"
     };
-    sheet.getCell(rowIndex, 2).value = order.code;
-    //客户名称
-    sheet.mergeCells(startRow, 3, endRow, 3);
-    sheet.getCell(rowIndex, 3).alignment = {
-      horizontal: "center",
-      vertical: "middle"
-    };
-    sheet.getCell(rowIndex, 3).value = order.soldToCustName;
+    // sheet.getCell(rowIndex, 3).value = order.soldToCustName;
+    sheet.getCell(rowIndex, 2).value = order.soldToCustName;
     //货品信息
     order.list_items.forEach(item => {
+      let columnIndex = 3;
       //商品名称
-      sheet.getCell(rowIndex, 4).value = item.productName;
+      // sheet.getCell(rowIndex, 4).value = item.productName;
+      sheet.getCell(rowIndex, columnIndex++).value = item.productName;
       //规格
-      sheet.getCell(rowIndex, 5).value = item.productSpecNo;
+      // sheet.getCell(rowIndex, 5).value = item.productSpecNo;
       //预定单位
-      sheet.getCell(rowIndex, 6).value = item.transUomName;
+      sheet.getCell(rowIndex, columnIndex++).value = item.transUomName;
       //预定数量
-      sheet.getCell(rowIndex, 7).value = item.transQty;
+      sheet.getCell(rowIndex, columnIndex++).value = item.transQty;
       //过称数量
-      sheet.getCell(rowIndex, 8).value = item.actualQuantity;
+      // sheet.getCell(rowIndex, 8).value = item.actualQuantity;
       //过称重量
-      sheet.getCell(rowIndex, 9).value = item.actualWeight;
+      sheet.getCell(rowIndex, columnIndex++).value = item.actualWeight;
       //备注
-      sheet.getCell(rowIndex, 10).value = item.comments;
+      // sheet.getCell(rowIndex, 10).value = item.comments;
       //批号
-      sheet.getCell(rowIndex, 11).value = item.lotNo;
+      sheet.getCell(rowIndex, columnIndex++).value = item.lotNo;
       rowIndex++;
     });
 

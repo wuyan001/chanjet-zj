@@ -21,13 +21,13 @@ spring:
     driver-class-name: com.mysql.jdbc.Driver
 
 
-    username: root
-    password: 123456
-    url: jdbc:mysql://localhost:3306/yongyou?characterEncoding=utf-8&allowMultiQueries=true&autoCommit=false
-
-#    username: root2
+#    username: root
 #    password: 123456
-#    url: jdbc:mysql://49.232.144.146:3306/yongyou?characterEncoding=utf-8&allowMultiQueries=true&autoCommit=false
+#    url: jdbc:mysql://localhost:3306/yongyou?characterEncoding=utf-8&allowMultiQueries=true&autoCommit=false
+
+    username: root2
+    password: 123456
+    url: jdbc:mysql://49.232.144.146:3306/yongyou?characterEncoding=utf-8&allowMultiQueries=true&autoCommit=false
 
 
 

@@ -48,27 +48,26 @@ export function useOrderItemHook() {
     editMap.value[index] = Object.assign({ ...row, editing: true });
   }
 
-  const updateDiscount = (row, index) => {
-    //进行修改折扣量的操作
-
-    // console.log(row.actualWeight);
-    loading.value = true;
-    http
-      .post<any, any>("/ordersale/updateDiscount", {
-        data: row
-      })
-      .then(res => {
-        if (res.code == 200) {
-          message("更新成功", { type: "success" });
-          editMap.value[index].editing = false;
-        } else {
-          message(res.msg, { type: "error" });
-        }
-      })
-      .finally(() => {
-        loading.value = false;
-      });
-  };
+  // const updateActualWeight = (row, index) => {
+  //   //进行修改折扣量的操作
+  //   console.log(row, index);
+  // loading.value = true;
+  // http
+  //   .post<any, any>("/ordersale/updateDiscount", {
+  //     data: row
+  //   })
+  //   .then(res => {
+  //     if (res.code == 200) {
+  //       message("更新成功", { type: "success" });
+  //       editMap.value[index].editing = false;
+  //     } else {
+  //       message(res.msg, { type: "error" });
+  //     }
+  //   })
+  //   .finally(() => {
+  //     loading.value = false;
+  //   });
+  // };
   const columns: TableColumnList = [
     {
       type: "index",
@@ -151,9 +150,35 @@ export function useOrderItemHook() {
     },
     {
       label: "过称重量",
-      width: 100,
+      width: 140,
       prop: "actualWeight",
       align: "left"
+      // cellRenderer: ({ row, index }) => (
+      //   <div
+      //     class="flex-bc w-full"
+      //     onMouseenter={() => onMouseenter(index, row)}
+      //     onMouseleave={() => onMouseleave(index)}
+      //   >
+      //     {!editing.value(index) ? (
+      //       <p class="w-full text-center">{row.actualWeight}</p>
+      //     ) : (
+      //       <>
+      //         <el-input v-model={row.actualWeight} type="number" size="small" />
+      //         <iconify-icon-offline
+      //           icon={Check}
+      //           class={iconClass.value(index)}
+      //           onClick={() => updateActualWeight(row, index)}
+      //         />
+      //       </>
+      //     )}
+      //     <iconify-icon-offline
+      //       v-show={activeIndex.value === index && !editing.value(index)}
+      //       icon={EditPen}
+      //       class={iconClass.value(index, true)}
+      //       onClick={() => onEdit(row, index)}
+      //     />
+      //   </div>
+      // )
     },
 
     {
@@ -169,6 +194,12 @@ export function useOrderItemHook() {
       prop: "warehouseName",
       showOverflowTooltip: true,
       align: "left"
+    },
+    {
+      label: "操作",
+      width: 80,
+      slot: "operation",
+      fixed: "right"
     }
     // {
     //   label: "结算量",
@@ -246,6 +277,7 @@ export function useOrderItemHook() {
     columns,
     onSearch,
     loading,
-    list_data
+    list_data,
+    order
   };
 }

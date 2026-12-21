@@ -22,6 +22,7 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -766,11 +767,28 @@ public class RpcTPlusSaleClient {
                 } else {
                     ts = "";
                 }
-
+                //依据类别获取需要的货品--设置
+                SystemSettingBean systemSettingBean = systemSettingService.getSystemSettingBean(appKey);
+                List<String> list_need_goodstypes = new ArrayList<>();
+                if (systemSettingBean != null &&  !StrUtil.isEmptyIfStr( systemSettingBean.getNeedGoodsTypes())){
+                    list_need_goodstypes = Arrays.asList(systemSettingBean.getNeedGoodsTypes().split(","));
+                }
 
                 ArrayList<Goods> list_goods = new ArrayList<>();
                 for (TPlusGoodsDto dto : list) {
                     Goods goods = new Goods();
+
+                    //类别
+                    TPlusGoodsDto.InventoryClassInfo inventoryClass = dto.getInventoryClass();
+                    if (inventoryClass != null) {
+                        if (list_need_goodstypes.contains(inventoryClass.getName())){
+                            goods.setParentName(inventoryClass.getName());
+                        }else{
+                            continue;
+                        }
+                    }else{
+                        continue;
+                    }
                     goods.setOtherId(dto.getID());
                     goods.setCode(dto.getCode());
                     goods.setName(dto.getName());
@@ -787,12 +805,7 @@ public class RpcTPlusSaleClient {
                         goods.setDefaultWarehouseName(warehouse.getName());
                         goods.setDefaultWarehouseCode(warehouse.getCode());
                     }
-                    //类别
-                    TPlusGoodsDto.InventoryClassInfo inventoryClass = dto.getInventoryClass();
-                    if (inventoryClass != null) {
-                        goods.setParentName(inventoryClass.getName());
-//                    goods.setParentCode(inventoryClass.getName()); //T+响应报文中--没有找到code
-                    }
+
                     goods.setBaseUomRetailPrice(dto.getRetailPriceNew());
                     TPlusGoodsDto.TaxRateInfo taxrate = dto.getTaxrate();
                     if (taxrate != null) {

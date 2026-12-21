@@ -10,9 +10,26 @@ const round2 = (val: number) => Math.round((Number(val) || 0) * 100) / 100;
 const zeroToEmpty = (val: any) => (Number(val) ? Number(val) : undefined);
 
 export function useHook() {
-  const bizDate = dayjs().format("YYYY-MM-DD");
   const time = dayjs().format("YYYYMMDD");
-  const expectedDeliveryDate = dayjs().add(1, "day").format("YYYY-MM-DD");
+  //单据创建日期设置: 1-默认(当天日期) 2-第二天
+  const pushDateType = ref(1);
+  //依据系统设置计算新建单据的默认日期,预计到货日期取单据日期第二天
+  const buildDefaultDates = () => {
+    const base = dayjs().add(pushDateType.value === 2 ? 1 : 0, "day");
+    return {
+      bizDate: base.format("YYYY-MM-DD"),
+      expectedDeliveryDate: base.add(1, "day").format("YYYY-MM-DD")
+    };
+  };
+  //读取系统设置中的单据创建日期类型
+  const loadSystemSetting = async () => {
+    try {
+      const res = await http.get<any, any>("/systemSetting/getSystemSetting");
+      pushDateType.value = Number(res.data?.pushDateType) === 2 ? 2 : 1;
+    } catch {
+      pushDateType.value = 1;
+    }
+  };
   const loading = ref(false);
   const submitting = ref(false);
   const { route, router } = useDetail();
@@ -24,13 +41,20 @@ export function useHook() {
   const list_warehouse = ref([]);
   const order = ref<any>({
     code: "SO-" + time + "-001",
-    bizDate: bizDate,
-    expectedDeliveryDate: expectedDeliveryDate,
+    ...buildDefaultDates(),
     sum: 0,
     comments: "中间件创建"
   });
-
+  const onAdd = () => {
+    list_items.value.push({
+      _rid: Date.now() + Math.random(),
+      transQty: 0,
+      amount: 0
+    });
+  };
   onMounted(async () => {
+    await loadSystemSetting();
+    if (!isEdit.value) resetNewOrder();
     await onSearch();
     await loadPage();
   });
@@ -47,6 +71,10 @@ export function useHook() {
   );
   const onSearch = async () => {
     loading.value = true;
+    //默认增加20个
+    for (let i = 0; i < 20; i++) {
+      onAdd();
+    }
     const req1 = http.get<any, any>("/org/list2");
     const req2 = http.get<any, any>("/warehouse/list2");
     const [res1, res2] = await Promise.all([req1, req2]);
@@ -54,12 +82,12 @@ export function useHook() {
     list_warehouse.value = res2.data;
     loading.value = false;
   };
-  const selectItemWarehouse = (row, code) => {
-    const customer = list_warehouse.value.find(item => item.code == code);
-    //清空选择时避免 customer 为空报错
-    row.warehouseName = customer ? customer.name : "";
-    row.warehouseCode = customer ? customer.code : "";
-  };
+  // const selectItemWarehouse = (row, code) => {
+  //   const customer = list_warehouse.value.find(item => item.code == code);
+  //   //清空选择时避免 customer 为空报错
+  //   row.warehouseName = customer ? customer.name : "";
+  //   row.warehouseCode = customer ? customer.code : "";
+  // };
   const list_goods_items = ref<any[]>([]);
   //远程搜索结果会被下次搜索覆盖, 缓存已搜索过的货品, 保证已选行数据不丢失
   const goodsCache = new Map<string, any>();
@@ -211,8 +239,7 @@ export function useHook() {
     list_items.value = [];
     order.value = {
       code: "SO-" + time + "-001",
-      bizDate: bizDate,
-      expectedDeliveryDate: expectedDeliveryDate,
+      ...buildDefaultDates(),
       sum: 0,
       comments: "中间件创建"
     };
@@ -496,6 +523,13 @@ export function useHook() {
       cellRenderer: ({ row }) =>
         row.productCode ? (
           <el-input-number
+            onkeydown={e => {
+              if (e.key == "Enter") {
+                e.preventDefault();
+                onAdd();
+              }
+            }}
+            class="product-code-input"
             modelValue={zeroToEmpty(row.transQty)}
             onUpdate:modelValue={val => {
               row.transQty = Number(val) || 0;
@@ -535,27 +569,27 @@ export function useHook() {
           <span>{(Number(row.amount) || 0).toFixed(2)}</span>
         ) : null
     },
-    {
-      label: "仓库",
-      width: 260,
-      cellRenderer: ({ row }) => (
-        <div>
-          <el-select
-            size="small"
-            v-model={row.warehouseCode}
-            clearable
-            onChange={val => selectItemWarehouse(row, val)}
-            placeholder="请选择"
-          >
-            {list_warehouse.value.map(item => {
-              return (
-                <el-option key={item.id} label={item.name} value={item.code} />
-              );
-            })}
-          </el-select>
-        </div>
-      )
-    },
+    // {
+    //   label: "仓库",
+    //   width: 260,
+    //   cellRenderer: ({ row }) => (
+    //     <div>
+    //       <el-select
+    //         size="small"
+    //         v-model={row.warehouseCode}
+    //         clearable
+    //         onChange={val => selectItemWarehouse(row, val)}
+    //         placeholder="请选择"
+    //       >
+    //         {list_warehouse.value.map(item => {
+    //           return (
+    //             <el-option key={item.id} label={item.name} value={item.code} />
+    //           );
+    //         })}
+    //       </el-select>
+    //     </div>
+    //   )
+    // },
     {
       label: "操作",
       width: 150,
@@ -574,8 +608,10 @@ export function useHook() {
     },
     { immediate: true }
   );
+
   return {
     order,
+    onAdd,
     loading,
     submitting,
     isEdit,

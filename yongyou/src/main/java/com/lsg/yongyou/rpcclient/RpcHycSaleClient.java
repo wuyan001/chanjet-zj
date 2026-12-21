@@ -23,6 +23,7 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -49,8 +50,6 @@ public class RpcHycSaleClient {
 //    BomService bomService;
     @Autowired
     ItemBomService itemBomService;
-    @Autowired
-    GoodsCategoryService goodsCategoryService;
     @Autowired
     OrderItemAssemblyService orderItemAssemblyService;
     @Autowired
@@ -164,8 +163,8 @@ public class RpcHycSaleClient {
                     //2.已删除的单据
                     List<OrderSaleBean> list_orders_deletes = list_range_local_order.stream().filter(order -> !list_order_ids_request.contains(order.getOtherKey())).toList();
 
-                    if (!list_orders_deletes.isEmpty()){
-                        System.out.println("将删除的单据数为:"+list_orders_deletes.size());
+                    if (!list_orders_deletes.isEmpty()) {
+                        System.out.println("将删除的单据数为:" + list_orders_deletes.size());
                     }
 
 
@@ -181,7 +180,6 @@ public class RpcHycSaleClient {
                     for (OrderSaleBean newOrder : list) {
                         //先查看本地是否已有此单据
                         OrderSaleBean order_Sale_local = orderSaleService.getOriOrderByOtherKey(newOrder.getId(), appKey);
-
 
 
 //                            //2.将是分割品的取出来
@@ -559,7 +557,14 @@ public class RpcHycSaleClient {
         orderDto.setRefBoName("SalesOrder");//来源单据（GoodsIssue:销货单，SalesOrder：销售订单）
         orderDto.setRefVoucherId(order.getOtherKey()); //来源单据id
 //        orderDto.setNeedRecommendPrice(true);  //是否需要自动取推荐价格，该参数传true时，明细行不传price和amount可根据系统设置的售价策略自动取价
-        orderDto.setBizDate(today_ymd); //日期
+        if (!StrUtil.isEmptyIfStr(order.getExpectedDeliveryDate())) {
+            orderDto.setBizDate(order.getExpectedDeliveryDate());
+        } else {
+            orderDto.setBizDate(today_ymd); //日期
+//            orderDto.setBizDate(DateUtils.get_ymd());
+        }
+
+
         String code = "SA-" + DateUtils.get_ymd2() + "-" + (500 + count_synced);//从500开始算起
         orderDto.setCode(code);//此处虚拟定的code--和好业财上生成的code不一样--没有对应关系
         orderDto.setBizTypeId(100266); //100266：普通销售  100933：直运销售
@@ -607,11 +612,6 @@ public class RpcHycSaleClient {
 
                     }
 
-//                    itemDto.setQuantity(detail.getActualWeight().toPlainString());//主数量---称重的
-//                    if (detail.getActualCount().compareTo(BigDecimal.ZERO) > 0) {
-//                        itemDto.setTrans2Qty(detail.getActualCount().toPlainString());//辅数量---不是称重的
-//
-//                    }
 
                     //获取称重单位
                     if (WeightCheckUtils.isWeightUnit(item.getTransUomName())) {
@@ -1018,10 +1018,40 @@ public class RpcHycSaleClient {
                         JSONArray json_goods = object_data.getJSONArray("rows");
                         List<HycGoodsDto> list = JSON.parseArray(json_goods.toString(), HycGoodsDto.class);
                         ArrayList<Goods> list_goods = new ArrayList<>();
-                        list.forEach(dto -> {
+
+                        //依据类别获取需要的货品--设置
+                        SystemSettingBean systemSettingBean = systemSettingService.getSystemSettingBean(appKey);
+                        List<String> list_need_goodstypes = new ArrayList<>();
+                        if (systemSettingBean != null && !StrUtil.isEmptyIfStr(systemSettingBean.getNeedGoodsTypes())) {
+                            list_need_goodstypes = Arrays.asList(systemSettingBean.getNeedGoodsTypes().split(","));
+                        }
+
+
+                        List<String> finalList_need_goodstypes = list_need_goodstypes;
+                        for (HycGoodsDto dto : list) {
+
+//                        list.forEach(dto -> {
+
+
                             //查询本有没有此数据
 
                             Goods goods = new Goods();
+
+
+                            //类别
+                            HycGoodsDto.ParentId parentId = dto.getParentId();
+                            if (parentId != null) {
+                                if (finalList_need_goodstypes.contains(parentId.getName())) {
+                                    goods.setParentName(parentId.getName());
+                                    goods.setParentCode(parentId.getCode());
+                                } else {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+
+
                             goods.setOtherId(dto.getId());
                             goods.setCode(dto.getCode());
                             goods.setLotCtrlEnabled(dto.getLotCtrlEnabled());//是否批次管理--进行同步
@@ -1043,7 +1073,6 @@ public class RpcHycSaleClient {
                             }
 
 
-
                             //仓库
                             HycGoodsDto.DefaultWarehouseId defaultWarehouse = dto.getDefaultWarehouseId();
                             if (defaultWarehouse != null) {
@@ -1051,12 +1080,7 @@ public class RpcHycSaleClient {
                                 goods.setDefaultWarehouseCode(defaultWarehouse.getCode());
                             }
 
-                            //类别
-                            HycGoodsDto.ParentId parentId = dto.getParentId();
-                            if (parentId != null) {
-                                goods.setParentName(parentId.getName());
-                                goods.setParentCode(parentId.getCode());
-                            }
+
                             goods.setBaseUomRetailPrice(dto.getBaseUomRetailPrice());
                             goods.setTaxRate(dto.getTaxRate());
                             goods.setAppKey(appKey);
@@ -1064,11 +1088,72 @@ public class RpcHycSaleClient {
                                 goods.setId(map_otherId_id.get(dto.getId()));
                             }
                             list_goods.add(goods);
-                        });
+                        }
+                        ;
                         //1.将旧的数据都删除掉---然后插入新的数据
                         //进行存储
                         goodsService.saveOrUpdateBatch(list_goods);
                         return Result.success();
+                    } else {
+                        System.out.println("请求单据失败：" + body);
+                        return Result.error(body);
+                    }
+                } else {
+                    System.out.println("请求单据失败：" + body);
+                    return Result.error(body);
+                }
+
+
+            } else {
+                System.out.println("刷新token失败：");
+                return result_token;
+            }
+        } catch (Exception e) {
+            if (e.toString().contains("openToken已失效")) {
+                tokenService.getToken_rpc(appKey);
+            }
+            return Result.error(e.toString());
+        }
+    }
+
+    public Result listGoodsCategory(String appKey) {
+        try {
+            //1.获取token
+            Result result_token = tokenService.getToken(appKey);
+            if (result_token.getCode() == 200) {
+                Token token = (Token) result_token.getData();
+                //2.获取货品
+                String uri = "accounting/openapi/cc/productCategory/list/" + token.getBookid();
+                YYParams params = new YYParams();
+                ResponseEntity<String> response = restClient.post().uri(uri).accept(MediaType.APPLICATION_JSON).header("openToken", token.getToken()).header("appKey", token.getAppKey()).header("appSecret", token.getAppSecret()).header("Content-Type", "application/json").body(params).retrieve().toEntity(String.class);
+                String body = response.getBody();
+                if (response.getStatusCode().is2xxSuccessful()) {
+                    JSONObject jsonObject = JSON.parseObject(body);
+                    Boolean success = jsonObject.getBoolean("success");
+                    if (success) {
+                        JSONObject object_data = jsonObject.getJSONObject("data");
+                        JSONArray json_goods = object_data.getJSONArray("rows");
+                        List<GoodsCategoryDto> list_result = new ArrayList<>();
+                        List<HycGoodsCategoryDto> list = JSON.parseArray(json_goods.toString(), HycGoodsCategoryDto.class);
+                        list.forEach(dto -> {
+                            //查询本有没有此数据
+                            GoodsCategoryDto goodsCategoryDto = new GoodsCategoryDto();
+                            goodsCategoryDto.setAppKey(appKey);
+
+                            goodsCategoryDto.setName(dto.getName());
+                            goodsCategoryDto.setOtherId(dto.getId());
+                            goodsCategoryDto.setCode(dto.getCode());
+                            //父级
+                            HycGoodsCategoryDto.ParentVO parentId = dto.getParentId();
+                            if (parentId != null) {
+                                goodsCategoryDto.setParentCode(parentId.getCode());
+                            }
+                            list_result.add(goodsCategoryDto);
+
+//                            goodsCategoryService.save(goodsCategoryBean);
+
+                        });
+                        return Result.success(list_result);
                     } else {
                         System.out.println("请求单据失败：" + body);
                         return Result.error(body);
@@ -1217,63 +1302,6 @@ public class RpcHycSaleClient {
         }
     }
 
-
-    public Result listGoodsCategory(String appKey) {
-        try {
-            //1.获取token
-            Result result_token = tokenService.getToken(appKey);
-            if (result_token.getCode() == 200) {
-                Token token = (Token) result_token.getData();
-                //2.获取货品
-                String uri = "accounting/openapi/cc/productCategory/list/" + token.getBookid();
-                YYParams params = new YYParams();
-                ResponseEntity<String> response = restClient.post().uri(uri).accept(MediaType.APPLICATION_JSON).header("openToken", token.getToken()).header("appKey", token.getAppKey()).header("appSecret", token.getAppSecret()).header("Content-Type", "application/json").body(params).retrieve().toEntity(String.class);
-                String body = response.getBody();
-                if (response.getStatusCode().is2xxSuccessful()) {
-                    JSONObject jsonObject = JSON.parseObject(body);
-                    Boolean success = jsonObject.getBoolean("success");
-                    if (success) {
-                        JSONObject object_data = jsonObject.getJSONObject("data");
-                        JSONArray json_goods = object_data.getJSONArray("rows");
-                        List<HycGoodsCategoryDto> list = JSON.parseArray(json_goods.toString(), HycGoodsCategoryDto.class);
-                        list.forEach(dto -> {
-                            //查询本有没有此数据
-                            GoodsCategoryBean goodsCategoryBean = new GoodsCategoryBean();
-                            goodsCategoryBean.setAppKey(appKey);
-
-                            goodsCategoryBean.setName(dto.getName());
-                            goodsCategoryBean.setOtherId(dto.getId());
-                            goodsCategoryBean.setCode(dto.getCode());
-                            //父级
-                            HycGoodsCategoryDto.ParentVO parentId = dto.getParentId();
-                            if (parentId != null) {
-                                goodsCategoryBean.setParentCode(parentId.getCode());
-                            }
-                            goodsCategoryService.save(goodsCategoryBean);
-
-                        });
-                        return Result.success();
-                    } else {
-                        System.out.println("请求单据失败：" + body);
-                        return Result.error(body);
-                    }
-                } else {
-                    System.out.println("请求单据失败：" + body);
-                    return Result.error(body);
-                }
-
-
-            } else {
-                System.out.println("刷新token失败：");
-                return result_token;
-            }
-        } catch (Exception e) {
-            if (e.toString().contains("openToken已失效")) {
-                tokenService.getToken_rpc(appKey);
-            }
-            return Result.error(e.toString());
-        }
-    }
 
     public Result generateAssemblyOrder(Long assemblyOrderId) {
         OrderAssembly orderAssembly = orderAssemblyService.getById(assemblyOrderId);

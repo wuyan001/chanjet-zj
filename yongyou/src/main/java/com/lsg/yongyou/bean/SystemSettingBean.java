@@ -30,6 +30,18 @@ public class SystemSettingBean {
     @TableField(value = "openDoubleUnit")
     private boolean openDoubleUnit = false;
 
+    /**
+     * 依据货品类别本地同步畅捷通商品-货品类别名称(逗号分隔)
+     */
+    @TableField(value = "needGoodsTypes")
+    private String needGoodsTypes;
+
+    /**
+     * 单据创建日期设置:1-默认(当天日期) 2-第二天
+     */
+    @TableField(value = "pushDateType")
+    private Integer pushDateType = 1;
+
 
     /**
      * 

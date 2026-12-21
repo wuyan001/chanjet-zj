@@ -16,6 +16,7 @@ export function useOrderHook() {
     {
       type: "selection",
       width: 60,
+      fixed: "left",
       align: "center",
       selectable: row => !row.synced
     },

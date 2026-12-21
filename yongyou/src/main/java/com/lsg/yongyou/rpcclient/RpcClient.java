@@ -5,10 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.lsg.yongyou.bean.*;
 import com.lsg.yongyou.common.OrderTransType;
 import com.lsg.yongyou.common.UserType;
-import com.lsg.yongyou.service.OrderItemSaleService;
-import com.lsg.yongyou.service.OrderPurchaseService;
-import com.lsg.yongyou.service.OrderSaleService;
-import com.lsg.yongyou.service.UserService;
+import com.lsg.yongyou.service.*;
 import com.lsg.yongyou.utils.LansTools;
 import com.lsg.yongyou.utils.Result;
 import com.lsg.yongyou.utils.ResultCode;
@@ -44,6 +41,10 @@ public class RpcClient {
     OrderItemSaleService orderItemSaleService;
     @Autowired
     private OrderPurchaseService orderPurchaseService;
+    @Autowired
+    SystemSettingService systemSettingService;
+    @Autowired
+    GoodsService goodsService;
 
     /**
      * 获取往来单位
@@ -117,7 +118,16 @@ public class RpcClient {
 
 
     }
-
+    /**
+     * 同步商品类别
+     */
+    public Result listGoodsCategory(String appKey) {
+        User user = userService.getAdminByAppKey(appKey);
+        return switch (user.getType()) {
+            case UserType.HYC -> rpcHycSaleClient.listGoodsCategory(appKey);
+            default -> Result.error("暂不支持此产品");
+        };
+    }
 
     /**
      * 同步货品
@@ -163,16 +173,7 @@ public class RpcClient {
     }
 
 
-    /**
-     * 同步商品类别
-     */
-    public Result listGoodsCategory(String appKey) {
-        User user = userService.getAdminByAppKey(appKey);
-        return switch (user.getType()) {
-            case UserType.HYC -> rpcHycSaleClient.listGoodsCategory(appKey);
-            default -> Result.error("暂不支持此产品");
-        };
-    }
+
 
     /**
      * 推送销售订单

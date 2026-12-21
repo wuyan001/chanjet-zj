@@ -95,6 +95,7 @@ public class MCustomerController {
         //获取路线
 //        String pathName = orgService.queryPahtByCode(order.getSoldToCustCode());
         List<OrderItemSaleBean> list_items = orderItemSaleService.list(new LambdaQueryWrapper<OrderItemSaleBean>().eq(OrderItemSaleBean::getOrderId, orderId));
+        //批次的呢---如何获取
 //        if (!StrUtil.isEmptyIfStr(pathName)) {
 //            order.setPathName(pathName);
 //            list_items.forEach(item -> {

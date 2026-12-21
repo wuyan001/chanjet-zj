@@ -18,8 +18,8 @@ import * as Pinia from 'pinia';
 import { $http } from '@lishugao/uni-request'
 
 uni.$http = $http
-// $http.baseUrl = 'http://192.168.0.102:5001/'
-$http.baseUrl = 'https://sort.lansdata.online:5001/'
+$http.baseUrl = 'http://192.168.1.7:5001/'
+// $http.baseUrl = 'https://sort.lansdata.online:5001/'
 $http.beforeRequest = options => {
 	uni.showLoading({
 		title: '加载中.....'

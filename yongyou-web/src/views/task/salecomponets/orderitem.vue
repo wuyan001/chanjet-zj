@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useOrderItemHook } from "./hooks/orderitemhook";
+import { message } from "@/utils/message";
+import ItemEditDialog from "./components/item-edit-dialog.vue";
+import ItemLotDialog from "./components/item-lot-dialog.vue";
 import { ref, h } from "vue";
 // import EditPen from "~icons/ep/edit-pen";
 import SearchIcon from "~icons/ri/search-line";
@@ -8,8 +11,32 @@ import SearchIcon from "~icons/ri/search-line";
 defineOptions({
   name: "OrderItem"
 });
-const { loading, columns, onSearch, list_data } = useOrderItemHook();
+const { loading, columns, onSearch, list_data, order } = useOrderItemHook();
 const ref_table = ref();
+
+const editDialogVisible = ref(false);
+const lotDialogVisible = ref(false);
+const currentRow = ref<Record<string, any>>({});
+
+// 已同步畅捷通订单不允许编辑
+const canEdit = (row: any) => !!row && !order.value?.synced;
+
+const onEdit = (row: any) => {
+  if (order.value?.synced) {
+    message("订单已同步畅捷通，禁止编辑", { type: "warning" });
+    return;
+  }
+  currentRow.value = row;
+  if (row.lotCtrl) {
+    lotDialogVisible.value = true;
+  } else {
+    editDialogVisible.value = true;
+  }
+};
+
+const onEditSuccess = () => {
+  onSearch();
+};
 
 const getSummaries = param => {
   const { columns, data } = param;
@@ -63,7 +90,7 @@ const getSummaries = param => {
         <!--          class="text-primary w-[24px] h-[24px]"-->
         <!--        />-->
       </template>
-      <template v-slot="{ size, dynamicColumns }">
+      <template #default="{ dynamicColumns }">
         <pure-table
           :ref="ref_table"
           :border="true"
@@ -81,10 +108,30 @@ const getSummaries = param => {
             color: 'var(--el-text-color-primary)'
           }"
         >
-          <template #operation="{ row }" />
+          <template #operation="{ row }">
+            <el-button
+              v-if="canEdit(row)"
+              type="primary"
+              link
+              size="small"
+              @click="onEdit(row)"
+            >
+              编辑
+            </el-button>
+          </template>
         </pure-table>
       </template>
     </PureTableBar>
+    <ItemEditDialog
+      v-model="editDialogVisible"
+      :row="currentRow"
+      @success="onEditSuccess"
+    />
+    <ItemLotDialog
+      v-model="lotDialogVisible"
+      :row="currentRow"
+      @success="onEditSuccess"
+    />
   </div>
 </template>
 

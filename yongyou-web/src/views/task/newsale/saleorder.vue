@@ -19,6 +19,7 @@ const {
   list_customer,
   list_warehouse,
   onSearch,
+  onAdd,
   submitOrder,
   columns
 } = useHook();
@@ -41,13 +42,13 @@ const selectWarehouse = code => {
   order.value.warehouseName = customer.name;
   order.value.warehouseCode = customer.code;
 };
-const onAdd = () => {
-  list_items.value.push({
-    _rid: Date.now() + Math.random(),
-    transQty: 0,
-    amount: 0
-  });
-};
+// const onAdd = () => {
+//   list_items.value.push({
+//     _rid: Date.now() + Math.random(),
+//     transQty: 0,
+//     amount: 0
+//   });
+// };
 </script>
 
 <template>
@@ -181,8 +182,8 @@ const onAdd = () => {
           <pure-table
             ref="tableRef"
             :border="true"
+            adaptive
             :columns="dynamicColumns"
-            style="height: 30vh"
             showOverflowTooltip
             align-whole="center"
             :loading="loading"
