@@ -557,12 +557,16 @@ public class RpcHycSaleClient {
         orderDto.setRefBoName("SalesOrder");//来源单据（GoodsIssue:销货单，SalesOrder：销售订单）
         orderDto.setRefVoucherId(order.getOtherKey()); //来源单据id
 //        orderDto.setNeedRecommendPrice(true);  //是否需要自动取推荐价格，该参数传true时，明细行不传price和amount可根据系统设置的售价策略自动取价
-        if (!StrUtil.isEmptyIfStr(order.getExpectedDeliveryDate())) {
-            orderDto.setBizDate(order.getExpectedDeliveryDate());
-        } else {
-            orderDto.setBizDate(today_ymd); //日期
+
+
+//        if (order.getSourceType() == 0){ //手工创建,那么
+//            orderDto.setBizDate(order.getBizDate());
+//        }else{
 //            orderDto.setBizDate(DateUtils.get_ymd());
-        }
+//        }
+
+//        orderDto.setBizDate(DateUtils.get_ymd());
+        orderDto.setBizDate(order.getBizDate()); //销货单的日期---和销售订单日期保持一致就算了
 
 
         String code = "SA-" + DateUtils.get_ymd2() + "-" + (500 + count_synced);//从500开始算起

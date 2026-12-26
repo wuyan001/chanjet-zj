@@ -237,9 +237,12 @@ export function useHook() {
   //新建单据时重置页面数据
   const resetNewOrder = () => {
     list_items.value = [];
+    //当前页面内重置时保留已选择的仓库, 退出页面后不保存
+    const { warehouseCode, warehouseName } = order.value || {};
     order.value = {
       code: "SO-" + time + "-001",
       ...buildDefaultDates(),
+      ...(warehouseCode ? { warehouseCode, warehouseName } : {}),
       sum: 0,
       comments: "中间件创建"
     };

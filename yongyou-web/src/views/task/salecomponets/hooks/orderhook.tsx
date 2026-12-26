@@ -10,6 +10,7 @@ export function useOrderHook() {
     {
       //用来放树形结构的折叠符号
       width: 40,
+      fixed: "left",
       align: "center"
     },
 
@@ -30,6 +31,7 @@ export function useOrderHook() {
       label: "客户名称",
       prop: "soldToCustName",
       width: 220,
+      fixed: "left",
       showOverflowTooltip: true,
       align: "left"
     },
@@ -122,7 +124,7 @@ export function useOrderHook() {
       label: "分拣进度",
       align: "left",
       width: 100,
-
+      fixed: "right",
       // prop:"finishCount",
       formatter: row => row.finishCount.toString() + " / " + row.count
     },
@@ -130,6 +132,7 @@ export function useOrderHook() {
       label: "同步Chanjet",
       align: "left",
       width: 100,
+      fixed: "right",
 
       cellRenderer: ({ row }) => (
         <div>
@@ -181,6 +184,7 @@ export function useOrderHook() {
     {
       label: "操作",
       width: 170,
+      fixed: "right",
       slot: "operation"
     }
   ];
